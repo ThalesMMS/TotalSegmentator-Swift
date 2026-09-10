@@ -15,12 +15,12 @@ public enum Resampling {
         }
         return try resize(input, shape: shape, order: order)
     }
-    public static func resize(_ input: Tensor, shape: [Int], order: Int = 0) throws -> Tensor {
+    public static func resize(_ input: Tensor, shape: [Int], order: Int = 0, gridMode: Bool = false) throws -> Tensor {
         guard input.rank == shape.count, (0...5).contains(order) else { throw TSError.invalid("Invalid resize rank/order") }
         _ = try checkedCount(shape)
         var output = input
         for axis in 0..<input.rank where output.shape[axis] != shape[axis] {
-            output = try resizeAxis(output, axis: axis, length: shape[axis], order: order)
+            output = try resizeAxis(output, axis: axis, length: shape[axis], order: order, gridMode: gridMode)
         }
         return output
     }
@@ -93,7 +93,7 @@ public enum Resampling {
             return result
         }
     }
-    private static func resizeAxis(_ input: Tensor, axis: Int, length: Int, order: Int) throws -> Tensor {
+    private static func resizeAxis(_ input: Tensor, axis: Int, length: Int, order: Int, gridMode: Bool) throws -> Tensor {
         var shape = input.shape; shape[axis] = length
         var output = try Tensor(shape: shape)
         let oldLength = input.shape[axis]
@@ -103,8 +103,10 @@ public enum Resampling {
         let solver = order > 1 ? SplineSolver(count: oldLength + 2*pad, order: order) : nil
         var samples = [[(Int,Double)]]()
         for i in 0..<length {
-            let coordinate = (length == 1 ? 0 : Double(i) * Double(oldLength-1) / Double(length-1)) + Double(pad)
-            if order == 0 { samples.append([(min(oldLength-1, Int(floor(coordinate+0.5))),1)]); continue }
+            let position = gridMode ? (Double(i) + 0.5) * Double(oldLength) / Double(length) - 0.5
+                : (length == 1 ? 0 : Double(i) * Double(oldLength-1) / Double(length-1))
+            let coordinate = position + Double(pad)
+            if order == 0 { samples.append([(max(0, min(oldLength-1, Int(floor(coordinate+0.5)))),1)]); continue }
             let start = (order % 2 == 1 ? Int(floor(coordinate)) : Int(floor(coordinate+0.5))) - order/2
             samples.append((0...order).map { k in
                 let index = start+k

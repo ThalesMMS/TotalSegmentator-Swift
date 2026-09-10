@@ -1,54 +1,53 @@
-# Matriz de migração — snapshot b9e0de67059799e93e63a9f09bbfd99a300312d9
+# Matriz de migração — continuação 0.2
 
-Esta matriz separa o que foi escrito do que foi efetivamente validado. Não representa percentuais de conclusão derivados de linhas de código.
+Base histórica: `b9e0de67059799e93e63a9f09bbfd99a300312d9`.
+A matriz descreve funcionalidades, não porcentagens calculadas a partir de linhas de código.
 
-| Módulo original | Destino / implementação | Situação e lacunas |
+| Módulo / função original | Implementação atual | Limitações restantes |
 |---|---|---|
-| `label_maps/*`, `map_to_binary.py` | `LabelCatalog.swift`, `Resources/labels.json`, adapters | Dados dos oito exports passam nos SHA-256 tipados originais; aliases relevantes preservados |
-| `cropping.py` | `Cropping.swift`, `Tensor.swift`, `Geometry.swift`, adapter | Bounding box, recortes e uncrop; testes sintéticos. Interop completa com nibabel real não executada aqui |
-| `postprocessing.py` | `Morphology.swift`, adapter | Maior componente, intervalos `(lower, upper]`, multilabel, morfologia e pele. Mensagens debug/progress não reproduzidas integralmente |
-| `resampling.py` | `Resampling.swift`, adapter | CPU splines 0–5 `nearest`, mudanças de espaçamento/affine. CUDA/MPS são apenas contratos de seleção mockados; não há kernels GPU |
-| `resample_nnunet.py` | — | NÃO PORTADO: separate-z, lógica anisotrópica e interpolação por classes |
-| `alignment.py` | `Geometry.swift` | Núcleo de orientação implementado; módulo Python de compatibilidade não incluído |
-| `nifti_ext_header.py` | `NIfTI.swift` | XML de labels básico nativo. Não há adaptação integral do módulo Python nem preservação de todas as extensões/campos de header |
-| `serialization_utils.py` | `BinaryIO.swift`, `NIfTI.swift` | Leitura/escrita binária e gzip; pickle/blosc, encoder recursivo e todos os helpers Python NÃO PORTADOS |
-| `statistics.py` | `Statistics.swift`, adapter | Volume e média/mediana; testes do caminho int16. Casos patológicos de normalização diferem: imagens constantes são rejeitadas |
-| `statistics.py` — radiomics | — | NÃO PORTADO: PyRadiomics, features geométricas/texturais |
-| `dicom_io.py` — projeção | `ROIProjection.swift`, adapter | Geometria de planos RAS/LPS, brush masks RAW e manifesto; fixture numérica equivalente ao cenário axial/sagital/coronal original |
-| `dicom_io.py` — formatos clínicos | — | NÃO PORTADO: decodificação DICOM, DICOM→NIfTI e RTSTRUCT. DICOM SEG não implementado |
-| `nnunet.py` | `NeuralKernels.swift`, `GraphModel.swift`, `SlidingWindow.swift` | Executor de grafo congelado e patches. NÃO é port completo de nnUNetPredictor nem de toda a orquestração original |
-| `python_api.py` | adapter com erro explícito; API adicional `predict_preprocessed` | `totalsegmentator(...)` NÃO IMPLEMENTADO. A nova API inferior não substitui a API original |
-| `custom_trainers.py` | — | NÃO PORTADO: treinamento/custom trainers |
-| `config.py` | — | NÃO PORTADO: configuração, política completa de pesos/licenças, ambiente e telemetria |
-| `download_pretrained_weights.py` | — | NÃO PORTADO; nenhum peso real foi obtido/convertido nesta sessão |
-| `libs.py` | — | NÃO PORTADO integralmente: downloads/utilitários/task management |
-| `map_to_total.py` | — | NÃO PORTADO |
-| `registration.py` | — | NÃO PORTADO |
-| `preview.py`, `vtk_utils.py` | — | NÃO PORTADO |
-| `excel.py` | — | NÃO PORTADO |
-| `bin/*` | validação de dispositivo e CLI RPC nova | CLI TotalSegmentator completa NÃO PORTADA. O shim bloqueia uso silencioso do executável Python anterior |
-| `python_bridge/` do plugin | novos adapters isolados | Bridge existente não substituído; os novos adapters servem aos testes e ao núcleo implementado |
-| Plugin Swift/Objective-C e recursos | — | Não alterados, não compilados, não integrados ao novo pacote |
+| `label_maps/*`, `map_to_binary.py` | LabelCatalog + dados históricos + adapters | Oito exports preservados por hashes; não representam automaticamente o registro de tarefas instalado 2.18.0 |
+| `cropping.py` | Cropping, Tensor, Geometry + adapters | Núcleo e testes sintéticos; sem toda a interoperabilidade real de header/nibabel |
+| `postprocessing.py` | Morphology + adapters | Componentes, intervalos, multilabel, morfologia, pele; nem todos os pipelines de tarefas estão conectados |
+| `resampling.py` | Resampling + adapters | Splines 0–5, zoom legacy, half-grid adicional; somente CPU |
+| `resample_nnunet.py` | **Novo NNUNetResampling** | Separate-z e reamostragem por classe; nem todos os helpers/imports ou backends otimizados foram portados |
+| `alignment.py` | Geometry | Núcleo de orientação; módulo Python completo ausente |
+| `nifti_ext_header.py` | **Adapter novo + XML nativo** | Labels/CDATA e arquivos; não preserva todos os campos/extensões, cores simplificadas; nibabel real não testado |
+| `serialization_utils.py` | BinaryIO, NIfTI, SHA256 | Gzip e I/O; pickle/blosc e demais encoders ausentes |
+| `statistics.py` | Statistics + adapter + **pipeline/sidecars** | Volume, média/mediana; radiomics ausente; normalização de intensidades da API ainda não conectada |
+| `dicom_io.py` — projeção | ROIProjection + adapter | Brush RAW/manifest; não integrado no host |
+| `dicom_io.py` — entrada | **Novos DICOMFile/DICOMSeries + adapter** | Subconjunto clássico CT/MR Part 10 LE não comprimido; sem enhanced, compression, ZIP, undefined-length SQ ou geometrias irregulares/tilt |
+| `dicom_io.py` — saída | — | RTSTRUCT/DICOM SEG não implementados |
+| `nnunet.py` | GraphModel, NeuralKernels, SlidingWindow e **Preprocessing/Pipeline** | Bundle exportado executável; não é implementação integral de nnUNetPredictor ou nnUNet_predict_image; sem pesos reais validados |
+| `python_api.py` | **API histórica-shaped funcional no subconjunto** | Requer bundle explícito e CPU; flags ausentes falham; sem registro/seleção automática completa de tarefas |
+| `bin/TotalSegmentator.py` | **Shim para nova CLI nativa segment** | Subconjunto de flags, no-overwrite e sidecars próprios; não é CLI original integral |
+| `custom_trainers.py` | Conversão offline de grafo congelado | Treinamento/custom trainers não portados |
+| `config.py` | TaskBundle/proveniência limitados | Licenciamento, download de pesos, configuração/telemetria completa e gestão de ambiente não portados |
+| `download_pretrained_weights.py` | — | Nenhum download/conversão de pesos reais foi realizado |
+| `libs.py`, `map_to_total.py` | Funcionalidades isoladas no pipeline | Não portados integralmente |
+| `registration.py` | — | Não portado |
+| `preview.py`, `vtk_utils.py` | — | Não portados |
+| `excel.py` | — | Não portado |
+| `python_bridge/` e plugin Swift/Objective-C | Adapters standalone novos | Bridge do plugin não substituído; sem build, assinatura ou validação em Horos/OsiriX |
 
-## Ausências que impedem a aceitação do pedido completo
+## Aceite ainda pendente
 
-O teste de aceitação solicitado é executar a suíte original sobre resultados recém-gerados pela implementação Swift. Nesta entrega faltam etapas essenciais para isso, sobretudo a orquestração `python_api`/nnU-Net, o preprocessing de cada modelo, a ingestão/exportação DICOM e a integração no plugin. A pequena rede do teste não utiliza pesos do TotalSegmentator.
+O pipeline agora produz predições novas sem Python com modelos sintéticos/exportados compatíveis.
+Isso remove um bloqueio da etapa anterior, mas não conclui a aceitação pedida: faltam pesos reais,
+configurações completas de tarefas/crop/cascade, variantes de formatos, funcionalidades adicionais,
+paridade com a distribuição instalada e a execução de todos os testes originais no corpus clínico.
 
-Não se pode concluir equivalência clínica a partir dos testes de kernels, dos hashes dos catálogos ou dos testes de seleção de backend. Também não se deve usar uma predição antiga como se tivesse sido gerada por este backend.
+Há 414 casos aprovados nesta seleção, sendo apenas 13 originais. Testes próprios não substituem a suíte original.
+Os três arquivos originais foram mantidos byte a byte. Não foram removidas assertions, diminuídas tolerâncias
+ou transformadas falhas em skips para certificar uma tarefa não implementada.
 
-## Limitações técnicas deliberadamente explícitas
+## Validação e portabilidade
 
-O tensor genérico usa Double e cópias por valor; o objetivo é auditar a semântica, não obter throughput de produção. O RPC usa base64 e pode multiplicar o pico de memória para imagens grandes. Não existe pool de workers, cache persistente de redes entre requisições do adapter ou backend Metal/CoreML.
+A build atual foi em debug, Linux x86_64 / Swift 6.2.1. Os registros de release em `validation/previous`
+são históricos da etapa anterior, não validação release da continuação. macOS 14 declarado no manifest
+não equivale a uma compilação no macOS. O runtime atual é CPU Double, sem benchmark de volumes grandes.
+DICOM foi testado com fixtures binárias independentes; a API NIfTI foi testada com objetos de teste,
+porque nibabel/pydicom/nnunetv2 não estavam instalados. Não há validação com scanners ou modelos clínicos.
 
-NIfTI-1 usa suporte escalar limitado aos tipos implementados. Leitura de qform existe, mas a suíte diferencial atual concentra-se em sform; o tratamento integral de headers/extensões e o corpus real de geometria do plugin não foram certificados.
-
-O grafo de rede aceita somente os operadores explicitamente implementados. O exportador falha para redes com operadores desconhecidos, control flow dependente de dados, múltiplos inputs e outros contratos não suportados. Gaussian blending é uma implementação de referência; equivalência bit a bit com as otimizações/precisões do nnU-Net não foi demonstrada.
-
-O backend é local e destinado a entradas confiáveis de desenvolvimento. Não foi auditado como parser de arquivos hostis, serviço de rede ou componente médico de produção.
-
-## Referência histórica versus runtime instalado
-
-**A pasta `totalsegmentator/` da raiz é um backend histórico de referência. O plugin não executa essa pasta: ele instala e executa a distribuição TotalSegmentator 2.18.0 fixada pelos manifests do ambiente.** Essa distinção está documentada em `BACKEND_UPGRADE_2_18_0.md` no commit de referência. Portanto, mesmo uma tradução integral da pasta raiz não substituiria automaticamente o runtime instalado. A integração no plugin e a paridade com a distribuição 2.18.0 precisam ser tratadas separadamente.
-
-Os **45 mapas de classes** desta entrega são os dados da pasta histórica, validados pelos testes dessa pasta. Não devem ser confundidos com as **45 tarefas expostas pelo plugin atualizado**: o mesmo número não prova que os registros ou os modelos sejam equivalentes.
-
+NIfTI, DICOM, XML e safetensors não foram auditados como fronteira para dados hostis.
+A restauração preserva a affine do volume lógico; a escrita NIfTI-1 usa campos float32 e não preserva
+integralmente os headers originais. Não usar este pacote como componente assistencial validado.

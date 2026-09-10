@@ -1,0 +1,39 @@
+{
+  "baseline_archive": "TotalSegmentator-Swift-parcial(1).zip",
+  "baseline_sha256": "e28848093837cdeeec1d7c9dc910d962a967e5a7b28a25147d01dc1eeee70d9e",
+  "added": [
+    "Sources/TotalSegmentatorCore/DICOMFile.swift",
+    "Sources/TotalSegmentatorCore/DICOMSeries.swift",
+    "Sources/TotalSegmentatorCore/NNUNetResampling.swift",
+    "Sources/TotalSegmentatorCore/PipelineRPC.swift",
+    "Sources/TotalSegmentatorCore/Preprocessing.swift",
+    "Sources/TotalSegmentatorCore/SHA256.swift",
+    "Sources/TotalSegmentatorCore/SegmentationCLI.swift",
+    "Sources/TotalSegmentatorCore/SegmentationOutput.swift",
+    "Sources/TotalSegmentatorCore/SegmentationPipeline.swift",
+    "Sources/TotalSegmentatorCore/TaskBundle.swift",
+    "adapters/totalsegmentator/nifti_ext_header.py",
+    "python_tests/test_dicom_native.py",
+    "python_tests/test_export_and_api.py",
+    "python_tests/test_pipeline.py",
+    "python_tests/test_pipeline_reference.py",
+    "scripts/run_demo.sh",
+    "tools/export_nnunet_bundle.py",
+    "tools/nnunet_plan.py"
+  ],
+  "modified": [
+    "Sources/TotalSegmentatorCore/NIfTI.swift",
+    "Sources/TotalSegmentatorCore/RPC.swift",
+    "Sources/TotalSegmentatorCore/Resampling.swift",
+    "Sources/TotalSegmentatorRPC/main.swift",
+    "adapters/totalsegmentator/__init__.py",
+    "adapters/totalsegmentator/bin/TotalSegmentator.py",
+    "adapters/totalsegmentator/dicom_io.py",
+    "adapters/totalsegmentator/python_api.py",
+    "adapters/totalsegmentator/resampling.py",
+    "scripts/run_upstream.py",
+    "scripts/test.sh"
+  ],
+  "deleted": [],
+  "original_tests_altered": false
+}

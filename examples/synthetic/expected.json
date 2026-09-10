@@ -1,0 +1,38 @@
+{
+  "synthetic_only": true,
+  "shape": [
+    6,
+    7,
+    5
+  ],
+  "affine": [
+    [
+      -1.0,
+      0.0,
+      0.0,
+      10.0
+    ],
+    [
+      0.0,
+      2.0,
+      0.0,
+      -20.0
+    ],
+    [
+      0.0,
+      0.0,
+      3.0,
+      30.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "rule": "foreground = input intensity > 0",
+  "foreground_voxels": 106,
+  "background_voxels": 104,
+  "trained_totalsegmentator_weights": false
+}

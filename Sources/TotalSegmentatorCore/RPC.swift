@@ -23,7 +23,13 @@ public final class NativeRPC {
             return ["protocol":Self.version,"backend":"swift-native","python_runtime":false,
                 "upstream_commit":"b9e0de67059799e93e63a9f09bbfd99a300312d9",
                 "complete_totalsegmentator_replacement":false,
-                "operations":["validate_device","catalog","select_labels","bbox","crop","uncrop","reorient","components","largest_blob","remove_small_blobs","filter_labels","morphology","outside_mask","skin","resample","change_spacing","read_nifti","write_nifti","sample_plane","roi_manifest","statistics","dice","predict_graph","spacing_plan","legacy_affine_spacing","remove_negative","sanitize_path","affine_inverse","touches_border"]] as [String:Any]
+                "operations":["read_dicom","dicom_to_nifti","label_xml","parse_label_xml","segment","nnunet_preprocess","nnunet_resample","nnunet_normalize","sha256","validate_device","catalog","select_labels","bbox","crop","uncrop","reorient","components","largest_blob","remove_small_blobs","filter_labels","morphology","outside_mask","skin","resample","change_spacing","read_nifti","write_nifti","sample_plane","roi_manifest","statistics","dice","predict_graph","spacing_plan","legacy_affine_spacing","remove_negative","sanitize_path","affine_inverse","touches_border"]] as [String:Any]
+        case "label_xml": return try NIfTI.labelXML(mapping(r["mapping"])).base64EncodedString()
+        case "parse_label_xml":
+            guard let data = Data(base64Encoded:try string(r,"base64")) else { throw TSError.invalid("Expected base64 XML") }
+            return try NIfTI.parseLabelXML(data).reduce(into:[String:String]()) { $0[String($1.key)] = $1.value }
+        case "segment": return try segmentRequest(r)
+        case "nnunet_preprocess", "nnunet_resample", "nnunet_normalize", "sha256": return try preprocessingRequest(op,r)
         case "legacy_affine_spacing":
             var matrix = try affine(r["affine"])
             let zoom = number(r,"zoom",0.5)
@@ -45,7 +51,7 @@ public final class NativeRPC {
                 _ = try checkedCount(target)
                 for axis in 0..<min(3,shape.count) { zoom[axis] = Double(target[axis])/Double(shape[axis]) }
             }
-            return try ["zoom":zoom,"affine":affine(r["affine"]).rescaled(zoom:zoom).values,"unchanged":zoom.allSatisfy({ $0 == 1 })] as [String:Any]
+            return try ["zoom":zoom,"new_spacing":zip(spacing,zoom).map { $0 / $1 },"affine":affine(r["affine"]).rescaled(zoom:zoom).values,"unchanged":zoom.allSatisfy({ $0 == 1 })] as [String:Any]
         case "predict_graph":
             let model = try GraphModel(directory:URL(fileURLWithPath:string(r,"model_directory")))
             let input = try tensor(r["data"])
@@ -86,6 +92,16 @@ public final class NativeRPC {
             return try encode(Resampling.zoom(tensor(r["data"]),factors:doubles(r,"zoom"),order:integer(r,"order",0)))
         case "change_spacing":
             return try encode(Resampling.changeSpacing(volume(r),spacing:doubles(r,"spacing"),targetShape:r["shape"] as? [Int],order:integer(r,"order",0),removeNegative:r["remove_negative"] as? Bool ?? false,forceAffine:r["force_affine"] == nil ? nil : affine(r["force_affine"])))
+        case "read_dicom", "dicom_to_nifti":
+            let result = try DICOMSeries.read(directory:URL(fileURLWithPath:string(r,"path")))
+            if op == "dicom_to_nifti" {
+                let output = URL(fileURLWithPath:try string(r,"output"))
+                guard !FileManager.default.fileExists(atPath:output.path) else { throw TSError.invalid("Refusing to overwrite DICOM conversion output") }
+                try NIfTI.write(result.volume,to:output,datatype:"float32")
+                return result.provenance
+            }
+            var value = encode(result.volume); value["source"] = result.provenance
+            return value
         case "read_nifti": return try encode(NIfTI.read(URL(fileURLWithPath:string(r,"path"))))
         case "write_nifti":
             let path = try string(r,"path")

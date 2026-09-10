@@ -1,0 +1,17 @@
+
+==================================== ERRORS ====================================
+________________ ERROR collecting python_tests/test_pipeline.py ________________
+ImportError while importing test module '/mnt/data/work/TotalSegmentator-Swift/python_tests/test_pipeline.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+python_tests/test_pipeline.py:19: in <module>
+    from export_torch_graph import export_model
+E   ImportError: cannot import name 'export_model' from 'export_torch_graph' (/mnt/data/work/TotalSegmentator-Swift/tools/export_torch_graph.py)
+=========================== short test summary info ============================
+ERROR python_tests/test_pipeline.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 1.23s

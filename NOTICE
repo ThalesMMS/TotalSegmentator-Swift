@@ -16,3 +16,10 @@ label maps and is validated against the original typed-data SHA-256 checks.
 
 No trained model weights, clinical data, OsiriX/Horos SDKs, or proprietary frameworks
 are redistributed here. Model licenses/permissions remain separate from this code.
+
+Continuation 0.2 adds native preprocessing/resampling and frozen-model inference
+orchestration, guided by the nnU-Net reference project (MIC-DKFZ and contributors,
+Apache-2.0) and the cited DICOM standard sections. See docs/SOURCES.md.
+All new implementations and modifications are identified as experimental in README.
+The packaged tiny synthetic demonstration has manually specified weights; it is not
+trained TotalSegmentator intellectual property and carries no clinical claims.

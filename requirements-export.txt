@@ -1,0 +1,4 @@
+# Conversion only. Not installed/validated as a full nnU-Net environment in this session.
+# Provision an environment compatible with the model that produced the checkpoint.
+-r requirements-tests.txt
+nnunetv2>=2.3,<3

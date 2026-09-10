@@ -21,3 +21,39 @@ Convenções: limites de bbox são semiabertos `[start,end)`; arrays de imagens 
 As operações disponíveis e o marcador explícito `complete_totalsegmentator_replacement: false` são publicados por `--capabilities`. O protocolo não deve ser confundido com a CLI original TotalSegmentator. Um formato/operação não suportado precisa ser tratado como falha, não como saída vazia válida.
 
 Operações que escrevem arquivos aceitam caminhos locais. `write_nifti` e `roi_manifest` podem substituir arquivos no destino fornecido; use diretórios exclusivos por execução. O executável não deve receber solicitações de terceiros não confiáveis sem uma camada adicional de validação e isolamento.
+
+## Continuação 0.2: pipeline completo do bundle
+
+A ressalva acima sobre dados já preparados aplica-se a `predict_graph`. A nova operação `segment`
+faz preparação e restauração nativas, a partir de **uma** das alternativas `data`/`affine`,
+`input` (arquivo NIfTI ou diretório DICOM suportado) ou `inputs` (lista de canais em arquivos/diretórios).
+É obrigatório passar `model_directory`; `task` e os flags fast/fastest precisam corresponder ao manifesto.
+Opções não reconhecidas são recusadas. `return_data=false` evita enviar o volume de saída por JSON;
+a CLI usa essa opção e escreve arquivos nativamente.
+
+```json
+{
+  "protocol": 1,
+  "id": 1,
+  "operation": "segment",
+  "input": "examples/synthetic/input.nii.gz",
+  "model_directory": "examples/synthetic/model",
+  "task": "synthetic",
+  "output": "/tmp/a-new-segmentation.nii.gz",
+  "ml": true,
+  "device": "cpu",
+  "return_data": false
+}
+```
+
+O resultado inclui `provenance`, `segmentation` quando solicitado e `statistics` quando ativado.
+A escrita pelo pipeline tem a política de não sobrescrever descrita em README.
+`read_dicom` recebe `path` do diretório e retorna `data`, `affine`, `mapping` e `source`.
+`dicom_to_nifti` recebe `path` e `output`, recusa arquivo de saída existente e retorna metadados da fonte.
+
+Operações adicionais: `nnunet_preprocess`, `nnunet_normalize`, `nnunet_resample`, `sha256`,
+`label_xml` e `parse_label_xml`. Os testes Python contêm exemplos executáveis desses contratos.
+`label_xml` retorna XML como base64; `parse_label_xml` recebe XML em base64 e retorna o mapa de labels.
+
+O protocolo atual não implementa cancelamento remoto de uma requisição em curso.
+A biblioteca possui CancellationToken entre etapas/patches; a ligação a sinais, UI e ciclo de vida do plugin não foi feita.

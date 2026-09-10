@@ -58,12 +58,23 @@ def resample_img_cucim(img, zoom=0.5, order=0, nr_cpus=-1):
     raise UnsupportedOperation("No Swift cuCIM backend. Do not report GPU acceleration from a monkeypatched test.")
 
 def resample_img_nnunet(data, mask=None, original_spacing=1.0, target_spacing=2.0, order_data=3, order_seg=0):
-    raise UnsupportedOperation("nnU-Net's separate-z resampling/label interpolation is not yet ported")
+    def spacing(value):
+        result=[float(value)]*3 if np.isscalar(value) else list(map(float,value))
+        if len(result)!=3: raise ValueError('Spacing must contain three values')
+        return result
+    original=spacing(original_spacing); target=spacing(target_spacing)
+    def convert(array, order, segmentation):
+        if array is None: return None
+        array=np.asarray(array)
+        if array.ndim!=3: raise ValueError('nnU-Net array adapter expects XYZ data')
+        result=unpack(call('nnunet_resample',data=pack(array[None]),current_spacing=original,
+            target_spacing=target,is_segmentation=segmentation,
+            settings=dict(order=int(order),order_z=0,separate_z='auto',anisotropy_threshold=3.)))[0]
+        return result.astype(array.dtype)
+    return convert(data,order_data,False),convert(mask,order_seg,True)
 
 def change_spacing(img_in, new_spacing=1.25, target_shape=None, order=0, nr_cpus=1,
                    nnunet_resample=False, dtype=None, remove_negative=False, force_affine=None):
-    if nnunet_resample:
-        raise UnsupportedOperation("nnU-Net separate-z resampling is not implemented")
     data = img_in.get_fdata()
     spacing = list(img_in.header.get_zooms())[:3]
     requested = [float(new_spacing)]*3 if np.isscalar(new_spacing) else list(map(float,new_spacing))
@@ -73,7 +84,10 @@ def change_spacing(img_in, new_spacing=1.25, target_shape=None, order=0, nr_cpus
         return img_in
     zoom = plan["zoom"]
     use_mock_gpu = cupy_available and cucim_available and _cuda_available()
-    if use_mock_gpu and data.ndim != 3:
+    if nnunet_resample:
+        if data.ndim!=3: raise ValueError('nnU-Net image adapter requires 3D input')
+        _,output=resample_img_nnunet(None,data,spacing,plan['new_spacing'],order_data=order,order_seg=order)
+    elif use_mock_gpu and data.ndim != 3:
         _maybe_print_once(f"gpu_skipped_{data.ndim}d_input", f"[TotalSegmentator] GPU resampling skipped for {data.ndim}D input; using CPU resampling for spacing changes.")
         output = resample_img(data, zoom=zoom, order=order, nr_cpus=nr_cpus)
     elif use_mock_gpu:

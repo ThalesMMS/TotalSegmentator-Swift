@@ -27,5 +27,8 @@ def load_volumetric_roi_manifest(manifest_path):
 def save_mask_as_rtstruct(*args, **kwargs):
     raise UnsupportedOperation("DICOM RTSTRUCT encoding has not been ported; no fake artifact or Python fallback is generated")
 
-def dcm_to_nifti(*args, **kwargs):
-    raise UnsupportedOperation("DICOM transfer-syntax decoding/conversion is not implemented in this native backend")
+def dcm_to_nifti(input_path, output_path, tmp_dir=None, verbose=False):
+    """Native classic CT/MR directory conversion; ZIP/compressed/enhanced inputs fail explicitly."""
+    if not isinstance(input_path,(str,Path)) or not Path(input_path).is_dir():
+        raise UnsupportedOperation("Native DICOM input must be a directory, not a ZIP, stream or raw dataset")
+    call("dicom_to_nifti",path=str(input_path),output=str(output_path))

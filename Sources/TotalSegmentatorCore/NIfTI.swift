@@ -106,10 +106,7 @@ public enum NIfTI {
         }
         var extensionData = Data()
         if !volume.labels.isEmpty {
-            let entries = volume.labels.keys.sorted().map { key in
-                "<Label Key=\"\(key)\" Red=\"0\" Green=\"0\" Blue=\"0\" Alpha=\"1\">\(xmlEscaped(volume.labels[key]!))</Label>"
-            }.joined()
-            let xml = Data("<?xml version=\"1.0\" encoding=\"UTF-8\"?><CaretExtension><VolumeInformation Index=\"0\"><LabelTable>\(entries)</LabelTable></VolumeInformation></CaretExtension>".utf8)
+            let xml = labelXML(volume.labels)
             let size = ((xml.count+8+15)/16)*16
             extensionData = Data(repeating: 0, count: size)
             BinaryIO.put(UInt64(size),in:&extensionData,at:0,bytes:4)
@@ -158,6 +155,19 @@ public enum NIfTI {
         let data = try encode(volume,datatype:datatype)
         try BinaryIO.write(url.pathExtension.lowercased() == "gz" ? BinaryIO.gzip(data) : data,to:url)
     }
+    public static func labelXML(_ labels: [Int:String]) -> Data {
+        let entries = labels.keys.sorted().map { key in
+            "<Label Key=\"\(key)\" Red=\"0\" Green=\"0\" Blue=\"0\" Alpha=\"1\">\(xmlEscaped(labels[key]!))</Label>"
+        }.joined()
+        return Data("<?xml version=\"1.0\" encoding=\"UTF-8\"?><CaretExtension><VolumeInformation Index=\"0\"><LabelTable>\(entries)</LabelTable><VolumeType>Label</VolumeType></VolumeInformation></CaretExtension>".utf8)
+    }
+    public static func parseLabelXML(_ data: Data) throws -> [Int:String] {
+        let parser = XMLParser(data:data)
+        parser.shouldResolveExternalEntities = false
+        let delegate = LabelXMLDelegate(); parser.delegate = delegate
+        guard parser.parse(), parser.parserError == nil else { throw TSError.invalid("Malformed NIfTI label XML") }
+        return delegate.labels
+    }
     private static func xmlEscaped(_ value: String) -> String {
         value.replacingOccurrences(of:"&",with:"&amp;").replacingOccurrences(of:"<",with:"&lt;")
             .replacingOccurrences(of:">",with:"&gt;").replacingOccurrences(of:"\"",with:"&quot;")
@@ -169,6 +179,9 @@ private final class LabelXMLDelegate: NSObject, XMLParserDelegate {
     private var text = ""
     func parser(_ parser: XMLParser, didStartElement elementName: String, namespaceURI: String?, qualifiedName qName: String?, attributes attributeDict: [String:String]) {
         if elementName == "Label" { key = Int(attributeDict["Key"] ?? ""); text = "" }
+    }
+    func parser(_ parser: XMLParser, foundCDATA CDATABlock: Data) {
+        if key != nil { text += String(decoding:CDATABlock,as:UTF8.self) }
     }
     func parser(_ parser: XMLParser, foundCharacters string: String) { if key != nil { text += string } }
     func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?, qualifiedName qName: String?) {

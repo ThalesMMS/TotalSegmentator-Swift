@@ -3,14 +3,15 @@
 
 No files are patched or skipped. Unimplemented imports/operations fail normally.
 This is NOT an end-to-end certification command: upstream E2E assertions can inspect
-old prediction outputs. Fresh output provenance from a full Swift pipeline is still
-required and currently unavailable.
+old prediction outputs. Fresh output provenance is emitted by the bounded exported-model Swift pipeline.
+Complete task/model/corpus compatibility is NOT established by this runner.
 """
 from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -34,7 +35,12 @@ def main():
         raise SystemExit("The original Python package was imported. Refusing to run.")
     assert call("capabilities")["backend"]=="swift-native"
     # Prevent subprocess calls from silently selecting the original TotalSegmentator CLI.
+    shim = ROOT/"adapters/cli/TotalSegmentator"
+    if not os.access(shim,os.X_OK):
+        parser.error(f"CLI shim is not executable. Run: chmod +x '{shim}'")
     os.environ["PATH"]=str(ROOT/"adapters/cli")+os.pathsep+os.environ.get("PATH","")
+    if Path(shutil.which("TotalSegmentator") or "").resolve() != shim.resolve():
+        parser.error("The native CLI shim is not first on PATH; refusing upstream execution")
     os.environ["PYTHONPATH"]=str(ROOT/"adapters")+os.pathsep+os.environ.get("PYTHONPATH","")
     os.chdir(repo)
     sys.path.insert(1,str(repo))

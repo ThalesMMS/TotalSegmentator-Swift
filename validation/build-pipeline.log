@@ -1,0 +1,17 @@
+Building for debugging...
+[0/6] Write sources
+[1/6] Write swift-version--1BA0962812E73E12.txt
+[3/10] Emitting module TotalSegmentatorCore
+[4/12] Compiling TotalSegmentatorCore SHA256.swift
+[5/12] Compiling TotalSegmentatorCore SegmentationCLI.swift
+[6/12] Compiling TotalSegmentatorCore SegmentationOutput.swift
+[7/13] Compiling TotalSegmentatorCore PipelineRPC.swift
+[8/13] Compiling TotalSegmentatorCore SegmentationPipeline.swift
+[9/13] Compiling TotalSegmentatorCore TaskBundle.swift
+[10/14] Wrapping AST for TotalSegmentatorCore for debugging
+[12/16] Compiling TotalSegmentatorRPC main.swift
+[13/16] Emitting module TotalSegmentatorRPC
+[14/17] Wrapping AST for TotalSegmentatorRPC for debugging
+[15/17] Write Objects.LinkFileList
+[16/17] Linking ts-swift
+Build complete! (1.49s)

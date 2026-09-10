@@ -1,0 +1,35 @@
+{
+  "format": "ts-swift-graph-v1",
+  "input": "input_1",
+  "output": "_0",
+  "input_layout": "NCDHW",
+  "nodes": [
+    {
+      "name": "_0",
+      "inputs": [
+        "input_1"
+      ],
+      "op": "conv3d",
+      "stride": [
+        1,
+        1,
+        1
+      ],
+      "padding": [
+        0,
+        0,
+        0
+      ],
+      "dilation": [
+        1,
+        1,
+        1
+      ],
+      "groups": 1,
+      "weight": "0.weight",
+      "bias": "0.bias"
+    }
+  ],
+  "export_torch_version": "2.10.0+cpu",
+  "warning": "Frozen-network export only. Not proof of TotalSegmentator task or clinical equivalence."
+}

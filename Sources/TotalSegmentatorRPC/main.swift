@@ -2,10 +2,17 @@ import Foundation
 import TotalSegmentatorCore
 
 let rpc = NativeRPC()
-if CommandLine.arguments.contains("--help") {
+if CommandLine.arguments.dropFirst().first == "segment" {
+    do { try SegmentationCLI.run(Array(CommandLine.arguments.dropFirst(2))) }
+    catch {
+        FileHandle.standardError.write(Data(("ts-swift: \(error)\n").utf8))
+        exit(1)
+    }
+} else if CommandLine.arguments.contains("--help") {
     print("""
     ts-swift — native Swift volume-processing RPC
     Usage: ts-swift [--capabilities | --request request.json]
+    Segmentation: ts-swift segment --help
     Without arguments: one JSON request and response per line on stdin/stdout.
     This experimental backend is NOT a certified replacement for TotalSegmentator.
     Unsupported operations return explicit errors; no Python fallback is used.

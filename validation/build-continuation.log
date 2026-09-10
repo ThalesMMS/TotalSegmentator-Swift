@@ -1,0 +1,29 @@
+Building for debugging...
+[0/8] Copying labels.json
+[1/8] Write sources
+[3/8] Write swift-version--1BA0962812E73E12.txt
+[5/18] Emitting module TotalSegmentatorCore
+[6/26] Compiling TotalSegmentatorCore BinaryIO.swift
+[7/26] Compiling TotalSegmentatorCore Cropping.swift
+[8/26] Compiling TotalSegmentatorCore Errors.swift
+[9/26] Compiling TotalSegmentatorCore Geometry.swift
+[10/26] Compiling TotalSegmentatorCore GraphModel.swift
+[11/26] Compiling TotalSegmentatorCore LabelCatalog.swift
+[12/26] Compiling TotalSegmentatorCore Morphology.swift
+[13/26] Compiling TotalSegmentatorCore NIfTI.swift
+[14/26] Compiling TotalSegmentatorCore NeuralKernels.swift
+[15/26] Compiling TotalSegmentatorCore ROIProjection.swift
+[16/26] Compiling TotalSegmentatorCore RPC.swift
+[17/26] Compiling TotalSegmentatorCore Resampling.swift
+[18/26] Compiling TotalSegmentatorCore SafeTensors.swift
+[19/26] Compiling TotalSegmentatorCore SlidingWindow.swift
+[20/26] Compiling TotalSegmentatorCore Statistics.swift
+[21/26] Compiling TotalSegmentatorCore Tensor.swift
+[22/26] Compiling TotalSegmentatorCore resource_bundle_accessor.swift
+[23/27] Wrapping AST for TotalSegmentatorCore for debugging
+[25/29] Emitting module TotalSegmentatorRPC
+[26/29] Compiling TotalSegmentatorRPC main.swift
+[27/30] Wrapping AST for TotalSegmentatorRPC for debugging
+[28/30] Write Objects.LinkFileList
+[29/30] Linking ts-swift
+Build complete! (13.78s)
