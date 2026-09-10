@@ -1,0 +1,8 @@
+.build/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+validation/*.pid
+validation/*.exit
+exported_model/

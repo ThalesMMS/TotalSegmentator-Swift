@@ -1,0 +1,18 @@
+TotalSegmentator Swift experimental partial port
+
+Based on public interfaces, algorithms, label data and selected unchanged tests from:
+ThalesMMS/TotalSegmentator-OsiriX-Horos-Plugin-dev
+Snapshot: b9e0de67059799e93e63a9f09bbfd99a300312d9
+
+Original source includes attribution to:
+Thales Matheus Mendonça Santos — November 2025
+and the TotalSegmentator project/contributors.
+
+The source repository carries Apache License 2.0. A copy accompanies this package.
+Selected original test files retain their complete original comments and bytes.
+Other Swift and adapter files are NEW implementations produced for this migration,
+not unmodified upstream files. The anatomical JSON data is derived from the source
+label maps and is validated against the original typed-data SHA-256 checks.
+
+No trained model weights, clinical data, OsiriX/Horos SDKs, or proprietary frameworks
+are redistributed here. Model licenses/permissions remain separate from this code.

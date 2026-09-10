@@ -1,0 +1,9 @@
+{
+  "repository": "ThalesMMS/TotalSegmentator-OsiriX-Horos-Plugin-dev",
+  "commit": "b9e0de67059799e93e63a9f09bbfd99a300312d9",
+  "files": {
+    "test_device_type.py": "70e1779ce2db3ee75225c9a858f7c65d97661c9e",
+    "test_map_to_binary.py": "68905cb0cb904e7b29b9866e8ba1e8266679fede",
+    "test_resampling_backend_selection.py": "7f53759d64643d2a0ce0a232ea25085b7adafa0b"
+  }
+}
