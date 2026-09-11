@@ -5,6 +5,7 @@ public struct TaskModel: Codable, Sendable {
     public var folds: [String]
     public var channel_labels: [Int]
     public var preprocessing: PreprocessingPlan
+    public var cascade_inputs: [CascadeInput]?
 }
 
 /// Versioned, explicit export contract. Unknown nnU-Net behavior is rejected by the exporter.
@@ -20,6 +21,7 @@ public struct TaskManifest: Codable, Sendable {
     public var outer_int32: Bool?
     public var largest_components: [Int]?
     public var artifact_sha256: [String:String]?
+    public var dependencies: [TaskDependency]?
 
     public func validate() throws {
         guard format == "ts-swift-task-v1", !task.isEmpty, ["standard","fast","fastest"].contains(profile),
@@ -32,6 +34,14 @@ public struct TaskManifest: Codable, Sendable {
             guard ROIProjection.safePathComponent(name) == name, name != "provenance", name != "statistics",
                   filenames.insert(name.lowercased()).inserted else { throw TSError.invalid("Unsafe/ambiguous label filename: \(name)") }
         }
+        var dependencyNames = Set<String>()
+        for dependency in dependencies ?? [] {
+            try dependency.validate()
+            guard dependencyNames.insert(dependency.name).inserted else { throw TSError.invalid("Repeated dependency name") }
+        }
+        guard (dependencies ?? []).filter({ $0.use == "crop" }).count <= 1 else {
+            throw TSError.invalid("Only one crop dependency is allowed; combine masks in a precursor model")
+        }
         var names = Set<String>(), covered = Set<Int>()
         for model in models {
             guard !model.name.isEmpty, names.insert(model.name).inserted, !model.folds.isEmpty,
@@ -43,6 +53,14 @@ public struct TaskManifest: Codable, Sendable {
             }
             for relative in model.folds { try Self.validateRelativePath(relative) }
             try model.preprocessing.validate()
+            var cascadeNames = Set<String>()
+            for cascade in model.cascade_inputs ?? [] {
+                guard let dependency = dependencies?.first(where: { $0.name == cascade.dependency && $0.use == "cascade" }),
+                      cascadeNames.insert(cascade.dependency).inserted, !cascade.labels.isEmpty,
+                      Set(cascade.labels).count == cascade.labels.count,
+                      Set(cascade.labels).isSubset(of:Set(dependency.labels)) else { throw TSError.invalid("Invalid cascade channel mapping") }
+                try cascade.resampling.validate()
+            }
             covered.formUnion(model.channel_labels.filter { $0 != 0 })
         }
         guard covered == ids else { throw TSError.invalid("Every task label must be produced by at least one model") }
@@ -51,18 +69,21 @@ public struct TaskManifest: Codable, Sendable {
         if let artifact_sha256 {
             for (path,hash) in artifact_sha256 {
                 try Self.validateRelativePath(path)
-                guard hash.count == 64, hash.allSatisfy({ $0.isHexDigit && !$0.isUppercase }) else {
-                    throw TSError.invalid("Invalid artifact SHA-256")
-                }
+                try Self.validateHash(hash)
             }
             for model in models { for fold in model.folds { for file in ["graph.json","weights.safetensors"] {
                 guard artifact_sha256[fold+"/"+file] != nil else { throw TSError.invalid("Missing artifact hash for \(fold)/\(file)") }
             } } }
         }
     }
+    public static func validateHash(_ hash: String) throws {
+        guard hash.utf8.count == 64, hash.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }) else {
+            throw TSError.invalid("Invalid artifact SHA-256")
+        }
+    }
     public static func validateRelativePath(_ path: String) throws {
         let pieces = path.split(separator:"/",omittingEmptySubsequences:false)
-        guard !path.isEmpty, !path.hasPrefix("/"), !path.contains("\\"),
+        guard !path.isEmpty, !path.hasPrefix("/"), !path.contains("\\"), !path.contains("\0"),
               !pieces.contains(where: { $0 == ".." || $0 == "." || $0.isEmpty }) else {
             throw TSError.invalid("Bundle paths must be relative and cannot traverse directories")
         }
@@ -76,7 +97,8 @@ public struct TaskBundle {
     public let manifestHash: String
     public init(directory: URL) throws {
         root = directory.standardizedFileURL.resolvingSymlinksInPath()
-        let path = root.appendingPathComponent("task.json")
+        let path = root.appendingPathComponent("task.json").resolvingSymlinksInPath()
+        guard path.path.hasPrefix(root.path+"/") else { throw TSError.invalid("Task manifest symlink escapes bundle root") }
         let data = try Data(contentsOf:path)
         manifest = try JSONDecoder().decode(TaskManifest.self,from:data)
         try manifest.validate()

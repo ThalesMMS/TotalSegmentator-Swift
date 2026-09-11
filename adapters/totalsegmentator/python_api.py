@@ -15,22 +15,28 @@ def totalsegmentator(input, output=None, ml=False, nr_thr_resamp=1, nr_thr_savin
     v1_order=False, fastest=False, roi_subset_robust=None, stats_aggregation="mean",
     remove_small_blobs=False, statistics_normalized_intensities=False,
     robust_crop=False, higher_order_resampling=False, save_probabilities=None,
-    *, native_model_directory=None):
+    *, native_model_directory=None, native_model_root=None, native_dicom_reference=None):
     """Return a nibabel Nifti1Image produced by Swift, using an explicitly exported bundle.
 
     This does not auto-download/convert TotalSegmentator weights. Select device='cpu'.
     Unsupported non-default flags raise before running native inference.
     """
-    model=native_model_directory or os.environ.get('TS_SWIFT_MODEL_DIR')
-    if not model:
+    if native_model_directory is not None and native_model_root is not None:
+        raise ValueError('Choose either native_model_directory or native_model_root')
+    model = native_model_directory
+    registry = native_model_root
+    if model is None and registry is None:
+        model = os.environ.get('TS_SWIFT_MODEL_DIR')
+        if not model: registry = os.environ.get('TS_SWIFT_MODEL_ROOT')
+    if not model and not registry:
         raise UnsupportedOperation('Full TotalSegmentator task orchestration requires an exported native model bundle. '
-            'Set native_model_directory or TS_SWIFT_MODEL_DIR. No original Python backend will be invoked.')
+            'Set native_model_directory/TS_SWIFT_MODEL_DIR or native_model_root/TS_SWIFT_MODEL_ROOT. No original Python backend will be invoked.')
     unsupported={
         'nora_tag':nora_tag not in ('None',None), 'preview':preview,'radiomics':radiomics,
         'crop_path':crop_path is not None,'body_seg':body_seg,'force_split':force_split,
-        'output_type':output_type!='nifti','test':test!=0,'license_number':license_number is not None,
+        'output_type':output_type not in ('nifti','dicom','rtstruct','dicom_seg'),'test':test!=0,'license_number':license_number is not None,
         'v1_order':v1_order,'roi_subset_robust':roi_subset_robust is not None,
-        'remove_small_blobs':remove_small_blobs,'statistics_normalized_intensities':statistics_normalized_intensities,
+        'remove_small_blobs':remove_small_blobs,
         'robust_crop':robust_crop,'higher_order_resampling':higher_order_resampling,'save_probabilities':save_probabilities is not None}
     if any(unsupported.values()):
         raise UnsupportedOperation('Unsupported native API options: '+', '.join(k for k,v in unsupported.items() if v))
@@ -41,9 +47,14 @@ def totalsegmentator(input, output=None, ml=False, nr_thr_resamp=1, nr_thr_savin
         raise ValueError('Thread counts must be positive integers')
     # Required for the original API return type, not for native file I/O.
     import nibabel as nib
-    args={'model_directory':str(model),'task':task,'ml':bool(ml),'fast':bool(fast),'fastest':bool(fastest),
+    args={'task':task,'ml':bool(ml),'fast':bool(fast),'fastest':bool(fastest),
           'statistics':bool(statistics),'exclude_border':bool(statistics_exclude_masks_at_border),
-          'statistics_metric':stats_aggregation,'device':'cpu'}
+          'statistics_metric':stats_aggregation,'device':'cpu',
+          'normalized_intensities':bool(statistics_normalized_intensities),
+          'output_format':'rtstruct' if output_type=='dicom' else output_type}
+    if model is not None: args['model_directory']=str(model)
+    else: args['model_root']=str(registry)
+    if native_dicom_reference is not None: args['reference_directory']=str(native_dicom_reference)
     if isinstance(input,(str,Path)): args['input']=str(input)
     elif isinstance(input,nib.Nifti1Image): args.update(image_args(input))
     else: raise TypeError('input must be a NIfTI path or nibabel.Nifti1Image')
@@ -51,7 +62,7 @@ def totalsegmentator(input, output=None, ml=False, nr_thr_resamp=1, nr_thr_savin
     if output is not None and not skip_saving: args['output']=str(output)
     if not quiet:
         warnings.warn('Experimental native CPU backend: exported-model inference, not full TotalSegmentator parity. '
-                      'Thread-count arguments are compatibility hints; this reference executor is serial.',RuntimeWarning,stacklevel=2)
+                      'Thread-count arguments are compatibility hints; BLAS threading is controlled by the system library.',RuntimeWarning,stacklevel=2)
     result=call('segment',**args)
     image=image_result(result['segmentation'],dtype=np.uint16)
     # Attach the same native label XML that is written to disk, using representation conversion only.

@@ -19,11 +19,26 @@ public final class NativeRPC {
     }
     private func dispatch(_ op: String, _ r: [String:Any]) throws -> Any {
         switch op {
+        case "historical_task_recipe":
+            return try HistoricalTasks.recipe(task:string(r,"task"),profile:string(r,"profile"),reference:string(r,"reference"))
+        case "model_registry", "resolve_model": return try registryRequest(op,r)
+        case "validate_bundle":
+            let bundle = try TaskBundle(directory:URL(fileURLWithPath:string(r,"path")))
+            try TaskDependencies.preflight(bundle,checkLicense:false)
+            return ["manifest_sha256":bundle.manifestHash,"task":bundle.manifest.task,"profile":bundle.manifest.profile,
+                    "artifact_hashes_verified":bundle.manifest.artifact_sha256 != nil,"inference_executed":false]
+        case "mask_contours", "dicom_label", "write_rtstruct", "write_dicom_seg": return try dicomExportRequest(op,r)
         case "capabilities":
             return ["protocol":Self.version,"backend":"swift-native","python_runtime":false,
                 "upstream_commit":"b9e0de67059799e93e63a9f09bbfd99a300312d9",
                 "complete_totalsegmentator_replacement":false,
-                "operations":["read_dicom","dicom_to_nifti","label_xml","parse_label_xml","segment","nnunet_preprocess","nnunet_resample","nnunet_normalize","sha256","validate_device","catalog","select_labels","bbox","crop","uncrop","reorient","components","largest_blob","remove_small_blobs","filter_labels","morphology","outside_mask","skin","resample","change_spacing","read_nifti","write_nifti","sample_plane","roi_manifest","statistics","dice","predict_graph","spacing_plan","legacy_affine_spacing","remove_negative","sanitize_path","affine_inverse","touches_border"]] as [String:Any]
+                "convolution_backend":NeuralKernels.convolutionBackendDescription,
+                "dicom_input":"classic CT/MR: LE, BE, Deflate, RLE; directory or ZIP32",
+                "dicom_output":["RTSTRUCT","BINARY SEG"],
+                "checkpoint_architectures":["PlainConvUNet","ResidualEncoderUNet/BasicBlockD"],
+                "nnunet_resampling_backends":["spline","torch-cpu"],
+                "historical_recipe_reference":HistoricalTasks.reference,
+                "operations":["historical_task_recipe","nnunet_build_graph","validate_bundle","model_registry","resolve_model","mask_contours","dicom_label","write_rtstruct","write_dicom_seg","read_dicom","dicom_to_nifti","label_xml","parse_label_xml","segment","nnunet_preprocess","nnunet_resample","nnunet_normalize","sha256","validate_device","catalog","select_labels","bbox","crop","uncrop","reorient","components","largest_blob","remove_small_blobs","filter_labels","morphology","outside_mask","skin","resample","change_spacing","read_nifti","write_nifti","sample_plane","roi_manifest","statistics","dice","predict_graph","spacing_plan","legacy_affine_spacing","remove_negative","sanitize_path","affine_inverse","touches_border"]] as [String:Any]
         case "label_xml": return try NIfTI.labelXML(mapping(r["mapping"])).base64EncodedString()
         case "parse_label_xml":
             guard let data = Data(base64Encoded:try string(r,"base64")) else { throw TSError.invalid("Expected base64 XML") }
@@ -93,7 +108,9 @@ public final class NativeRPC {
         case "change_spacing":
             return try encode(Resampling.changeSpacing(volume(r),spacing:doubles(r,"spacing"),targetShape:r["shape"] as? [Int],order:integer(r,"order",0),removeNegative:r["remove_negative"] as? Bool ?? false,forceAffine:r["force_affine"] == nil ? nil : affine(r["force_affine"])))
         case "read_dicom", "dicom_to_nifti":
-            let result = try DICOMSeries.read(directory:URL(fileURLWithPath:string(r,"path")))
+            let source = try DICOMInputDirectory(path:URL(fileURLWithPath:string(r,"path")))
+            defer { withExtendedLifetime(source) {} }
+            let result = try DICOMSeries.read(directory:source.url)
             if op == "dicom_to_nifti" {
                 let output = URL(fileURLWithPath:try string(r,"output"))
                 guard !FileManager.default.fileExists(atPath:output.path) else { throw TSError.invalid("Refusing to overwrite DICOM conversion output") }
@@ -102,6 +119,10 @@ public final class NativeRPC {
             }
             var value = encode(result.volume); value["source"] = result.provenance
             return value
+        case "nnunet_build_graph":
+            let specification = try decode(PlainUNetSpecification.self,r["architecture"])
+            let tensors = try SafeTensors.read(URL(fileURLWithPath:string(r,"weights")))
+            return try NNUNetArchitecture.build(specification,weights:tensors,patch:integers(r,"patch_size"))
         case "read_nifti": return try encode(NIfTI.read(URL(fileURLWithPath:string(r,"path"))))
         case "write_nifti":
             let path = try string(r,"path")

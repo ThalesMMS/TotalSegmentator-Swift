@@ -16,5 +16,6 @@ python -m pytest -q -s \
   python_tests/upstream/test_device_type.py \
   python_tests/upstream/test_map_to_binary.py::TestMapToBinaryCompatibility \
   python_tests/upstream/test_resampling_backend_selection.py \
+  python_tests/upstream/test_dicom_io_volumetric_roi_projection.py \
   python_tests/test_*.py \
   --junitxml=validation/pytest-junit.xml "$@"

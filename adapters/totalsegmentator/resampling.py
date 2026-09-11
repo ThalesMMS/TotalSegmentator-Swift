@@ -76,7 +76,7 @@ def resample_img_nnunet(data, mask=None, original_spacing=1.0, target_spacing=2.
 def change_spacing(img_in, new_spacing=1.25, target_shape=None, order=0, nr_cpus=1,
                    nnunet_resample=False, dtype=None, remove_negative=False, force_affine=None):
     data = img_in.get_fdata()
-    spacing = list(img_in.header.get_zooms())[:3]
+    spacing = list(map(float, img_in.header.get_zooms()[:3]))
     requested = [float(new_spacing)]*3 if np.isscalar(new_spacing) else list(map(float,new_spacing))
     plan = call("spacing_plan", affine=np.asarray(img_in.affine).tolist(), spacing=spacing,
                 new_spacing=requested, shape=list(data.shape), target_shape=None if target_shape is None else list(map(int,target_shape)))

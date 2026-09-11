@@ -29,13 +29,17 @@ extension NativeRPC {
         default: throw TSError.unsupported("Preprocessing operation \(op)")
         }
     }
-    private func readInput(_ path: String, options: inout SegmentationOptions) throws -> Volume {
+    private func readInput(_ path: String, options: inout SegmentationOptions, storage: inout [DICOMInputDirectory]) throws -> Volume {
         let url = URL(fileURLWithPath:path)
         var directory: ObjCBool = false
         _ = FileManager.default.fileExists(atPath:url.path,isDirectory:&directory)
-        if directory.boolValue {
-            let result = try DICOMSeries.read(directory:url)
+        if directory.boolValue || url.pathExtension.lowercased() == "zip" {
+            let source = try DICOMInputDirectory(path:url)
+            storage.append(source)
+            let result = try DICOMSeries.read(directory:source.url)
+            if let archive = source.provenance { options.sourceMetadata.append(archive) }
             options.sourceMetadata.append(result.provenance)
+            if options.referenceDirectory == nil { options.referenceDirectory = source.url }
             return result.volume
         }
         options.sourceMetadata.append(["format":"nifti"])
@@ -43,9 +47,8 @@ extension NativeRPC {
     }
     public func segmentRequest(_ r: [String:Any], progress: ((String,Int,Int) -> Void)? = nil) throws -> [String:Any] {
         let supported: Set<String> = ["protocol","operation","id","data","affine","input","inputs","model_directory","task",
-            "fast","fastest","roi_subset","ml","output","statistics","exclude_border","statistics_metric","tta","device","return_data"]
+            "fast","fastest","roi_subset","ml","output","statistics","exclude_border","statistics_metric","tta","device","return_data","output_format","reference_directory","model_root","normalized_intensities"]
         guard Set(r.keys).isSubset(of:supported) else { throw TSError.unsupported("Unknown segmentation option: \(Set(r.keys).subtracting(supported).sorted())") }
-        let bundle = try TaskBundle(directory:URL(fileURLWithPath:string(r,"model_directory")))
         var options = SegmentationOptions()
         options.task = r["task"] as? String ?? "total"
         options.fast = r["fast"] as? Bool ?? false; options.fastest = r["fastest"] as? Bool ?? false
@@ -56,12 +59,31 @@ extension NativeRPC {
         options.statisticsMetric = r["statistics_metric"] as? String ?? "mean"
         options.tta = r["tta"] as? Bool ?? false; options.device = r["device"] as? String ?? "cpu"
         if let path = r["output"] as? String { options.output = URL(fileURLWithPath:path) }
+        options.outputFormat = r["output_format"] as? String ?? "nifti"
+        options.normalizedIntensities = r["normalized_intensities"] as? Bool ?? false
+        if let path = r["reference_directory"] as? String { options.referenceDirectory = URL(fileURLWithPath:path) }
+        guard !(options.fast && options.fastest) else { throw TSError.invalid("fast and fastest are mutually exclusive") }
+        let bundle: TaskBundle
+        var registryHash: String?
+        guard (r["model_directory"] != nil) != (r["model_root"] != nil) else { throw TSError.invalid("Provide exactly one of model_directory or model_root") }
+        if let root = r["model_root"] as? String {
+            let registry = try ModelRegistry(directory:URL(fileURLWithPath:root))
+            bundle = try registry.resolve(task:options.task,profile:options.fastest ? "fastest" : (options.fast ? "fast" : "standard"))
+            registryHash = registry.hash
+        } else { bundle = try TaskBundle(directory:URL(fileURLWithPath:string(r,"model_directory"))) }
         let sources = [r["data"] != nil,r["input"] != nil,r["inputs"] != nil].filter { $0 }.count
         guard sources == 1 else { throw TSError.invalid("Provide exactly one of data, input or inputs") }
+        var storage = [DICOMInputDirectory]()
+        defer { withExtendedLifetime(storage) {} }
+        if let reference = options.referenceDirectory, reference.pathExtension.lowercased() == "zip" {
+            let expanded = try DICOMInputDirectory(path:reference)
+            storage.append(expanded); options.referenceDirectory = expanded.url
+        }
         let images: [Volume]
-        if let path = r["input"] as? String { images = [try readInput(path,options:&options)] }
-        else if let paths = r["inputs"] as? [String], !paths.isEmpty { images = try paths.map { try readInput($0,options:&options) } }
+        if let path = r["input"] as? String { images = [try readInput(path,options:&options,storage:&storage)] }
+        else if let paths = r["inputs"] as? [String], !paths.isEmpty { images = try paths.map { try readInput($0,options:&options,storage:&storage) } }
         else { images = [try volume(r)] }
+        if let registryHash { options.sourceMetadata.append(["registry_sha256":registryHash]) }
         let result = try SegmentationPipeline.run(images:images,bundle:bundle,options:options,progress:progress)
         var response: [String:Any] = ["provenance":result.provenance]
         if r["return_data"] as? Bool ?? true { response["segmentation"] = encode(result.segmentation) }

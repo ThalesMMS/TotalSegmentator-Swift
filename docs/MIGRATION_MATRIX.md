@@ -1,53 +1,42 @@
-# Matriz de migração — continuação 0.2
+# Matriz de migração — 0.4 experimental
 
-Base histórica: `b9e0de67059799e93e63a9f09bbfd99a300312d9`.
-A matriz descreve funcionalidades, não porcentagens calculadas a partir de linhas de código.
+Base histórica: `b9e0de67059799e93e63a9f09bbfd99a300312d9`. Não é uma porcentagem baseada em linhas.
+A pasta histórica do repositório não equivale à distribuição 2.18.0 usada pelo plugin.
 
-| Módulo / função original | Implementação atual | Limitações restantes |
+| Área original | Estado atual | Pendência material |
 |---|---|---|
-| `label_maps/*`, `map_to_binary.py` | LabelCatalog + dados históricos + adapters | Oito exports preservados por hashes; não representam automaticamente o registro de tarefas instalado 2.18.0 |
-| `cropping.py` | Cropping, Tensor, Geometry + adapters | Núcleo e testes sintéticos; sem toda a interoperabilidade real de header/nibabel |
-| `postprocessing.py` | Morphology + adapters | Componentes, intervalos, multilabel, morfologia, pele; nem todos os pipelines de tarefas estão conectados |
-| `resampling.py` | Resampling + adapters | Splines 0–5, zoom legacy, half-grid adicional; somente CPU |
-| `resample_nnunet.py` | **Novo NNUNetResampling** | Separate-z e reamostragem por classe; nem todos os helpers/imports ou backends otimizados foram portados |
-| `alignment.py` | Geometry | Núcleo de orientação; módulo Python completo ausente |
-| `nifti_ext_header.py` | **Adapter novo + XML nativo** | Labels/CDATA e arquivos; não preserva todos os campos/extensões, cores simplificadas; nibabel real não testado |
-| `serialization_utils.py` | BinaryIO, NIfTI, SHA256 | Gzip e I/O; pickle/blosc e demais encoders ausentes |
-| `statistics.py` | Statistics + adapter + **pipeline/sidecars** | Volume, média/mediana; radiomics ausente; normalização de intensidades da API ainda não conectada |
-| `dicom_io.py` — projeção | ROIProjection + adapter | Brush RAW/manifest; não integrado no host |
-| `dicom_io.py` — entrada | **Novos DICOMFile/DICOMSeries + adapter** | Subconjunto clássico CT/MR Part 10 LE não comprimido; sem enhanced, compression, ZIP, undefined-length SQ ou geometrias irregulares/tilt |
-| `dicom_io.py` — saída | — | RTSTRUCT/DICOM SEG não implementados |
-| `nnunet.py` | GraphModel, NeuralKernels, SlidingWindow e **Preprocessing/Pipeline** | Bundle exportado executável; não é implementação integral de nnUNetPredictor ou nnUNet_predict_image; sem pesos reais validados |
-| `python_api.py` | **API histórica-shaped funcional no subconjunto** | Requer bundle explícito e CPU; flags ausentes falham; sem registro/seleção automática completa de tarefas |
-| `bin/TotalSegmentator.py` | **Shim para nova CLI nativa segment** | Subconjunto de flags, no-overwrite e sidecars próprios; não é CLI original integral |
-| `custom_trainers.py` | Conversão offline de grafo congelado | Treinamento/custom trainers não portados |
-| `config.py` | TaskBundle/proveniência limitados | Licenciamento, download de pesos, configuração/telemetria completa e gestão de ambiente não portados |
-| `download_pretrained_weights.py` | — | Nenhum download/conversão de pesos reais foi realizado |
-| `libs.py`, `map_to_total.py` | Funcionalidades isoladas no pipeline | Não portados integralmente |
-| `registration.py` | — | Não portado |
-| `preview.py`, `vtk_utils.py` | — | Não portados |
-| `excel.py` | — | Não portado |
-| `python_bridge/` e plugin Swift/Objective-C | Adapters standalone novos | Bridge do plugin não substituído; sem build, assinatura ou validação em Horos/OsiriX |
+| `label_maps`, `map_to_binary` | Catálogos históricos preservados por hashes e adapters | Não reproduz automaticamente o registro instalado 2.18.0 |
+| `cropping` | Crop/uncrop, margem física, preservação da affine; nibabel real testado | Sem preservação integral do header original |
+| `postprocessing` | Componentes/morfologia/pele/filtragem; largest component e dependências de máscara no pipeline | Nem todas as receitas/flags de tarefas conectadas |
+| `resampling`, `resample_nnunet` | Splines 0–5, separate-z, máscaras categóricas; backend Swift torch-style comparado a PyTorch | GPU e assinaturas/variantes auxiliares não portadas |
+| `alignment` | Orientação/permutação/inversão de volumes | Módulo/API completos não portados |
+| NIfTI/headers | Leitura/escrita NIfTI-1, gzip, qform/sform e XML; nibabel real | NIfTI-2 e preservação completa de extensões/unidades/metadados |
+| `serialization_utils` | Gzip/bytes/SHA-256 e conversão de representações | Pickle/blosc e restantes helpers não portados |
+| `statistics` | Volume, média/mediana, exclusão de bordas, normalização de intensidade, sidecars | Radiomics e saída/semântica integral original |
+| DICOM — entrada | CT/MR clássico Part 10, LE/BE/Deflate/RLE, SQs e ZIP nativos | JPEG/JPEG-LS/JPEG2000, enhanced/multiframe, LUTs, tilt/irregularidade |
+| DICOM — saída | RTSTRUCT com XOR e BINARY SEG nativos; referências físicas e terminologia fornecida/local | Auditoria IOD completa, leitores independentes externos e aceitação em hosts |
+| Brush ROIs | Projeção nativa RAW/manifest + um teste original adicional com nibabel real | Importação/atualização/reslice no host |
+| Kernels da rede | Grafos 3D, convoluções/transpostas CBLAS, referência Swift, normas/ativações/pooling/residual | GPU/Metal/CoreML/CUDA, arquiteturas/operadores ainda não suportados |
+| Inferência nnU-Net | Preparação, patches, TTA, ensemble, resampling de logits, restauração e partes | Pesos anatômicos reais, outras variantes de planos/operadores e paridade end-to-end |
+| Dependências | Crop preliminar, máscara posterior e canais one-hot de cascata | Tradução automática das receitas originais, `previous_stage` no exportador automático |
+| Seleção de tarefas | Registro offline, composição hash-locked e importação local de seis receitas históricas total/total_mr | Registro instalado 2.18.0 completo, demais tarefas, downloads |
+| API/CLI | Subconjunto nativo funcional, mais ZIP/DICOM/registro/estatísticas | Todas as flags/semânticas originais, incluindo saídas derivadas/force_split |
+| `config`, downloads | Manifestos, hashes, proveniência, restrições explícitas | Gestão completa de ambiente, downloads, licenciamento e telemetria |
+| `custom_trainers` | Grafo nativo de PlainConvUNet/ResidualEncoderUNet; checkpoint direto, quatro nomes de treinadores revisados | Treinamento e execução de custom trainers não portados |
+| `libs`, `map_to_total` | Funções isoladas | Módulos completos não portados |
+| `registration` | Não portado | Registro de imagens |
+| `preview`, `vtk_utils`, `excel` | Não portados | Previews/VTK/planilhas |
+| `python_bridge` e plugin | Adapters standalone, sem substituir o bridge existente | Integração nativa, build macOS, assinatura, Horos/OsiriX |
 
-## Aceite ainda pendente
+## Evidência e aceite
 
-O pipeline agora produz predições novas sem Python com modelos sintéticos/exportados compatíveis.
-Isso remove um bloqueio da etapa anterior, mas não conclui a aceitação pedida: faltam pesos reais,
-configurações completas de tarefas/crop/cascade, variantes de formatos, funcionalidades adicionais,
-paridade com a distribuição instalada e a execução de todos os testes originais no corpus clínico.
+865 casos na seleção final: 14 originais e 851 próprios. Quatro arquivos originais verificados por hash,
+sem alterar assertions. Um teste próprio antigo de formato não suportado foi atualizado porque DICOM
+passou a ser suportado. Nenhuma falha da suíte original foi transformada em skip para alegar conclusão.
+Os testes antigos acoplados aos mocks internos de `rt_utils` não foram certificados como passando no writer Swift.
 
-Há 414 casos aprovados nesta seleção, sendo apenas 13 originais. Testes próprios não substituem a suíte original.
-Os três arquivos originais foram mantidos byte a byte. Não foram removidas assertions, diminuídas tolerâncias
-ou transformadas falhas em skips para certificar uma tarefa não implementada.
-
-## Validação e portabilidade
-
-A build atual foi em debug, Linux x86_64 / Swift 6.2.1. Os registros de release em `validation/previous`
-são históricos da etapa anterior, não validação release da continuação. macOS 14 declarado no manifest
-não equivale a uma compilação no macOS. O runtime atual é CPU Double, sem benchmark de volumes grandes.
-DICOM foi testado com fixtures binárias independentes; a API NIfTI foi testada com objetos de teste,
-porque nibabel/pydicom/nnunetv2 não estavam instalados. Não há validação com scanners ou modelos clínicos.
-
-NIfTI, DICOM, XML e safetensors não foram auditados como fronteira para dados hostis.
-A restauração preserva a affine do volume lógico; a escrita NIfTI-1 usa campos float32 e não preserva
-integralmente os headers originais. Não usar este pacote como componente assistencial validado.
+A build normal e a limpa foram em Linux x86_64 / Swift 6.2.1 / debug. nibabel real foi instalado e usado;
+pydicom/nnunetv2 não. A seleção inteira não equivale ao corpus clínico original ou à suíte completa.
+Foram convertidos checkpoints de pequenas redes treinadas em dados sintéticos. Não foram executados
+pesos anatômicos do TotalSegmentator, Dice do corpus original, importação no host ou aprovação assistencial.
+Os limites de formatos e parsers são deliberados; esta biblioteca não passou por auditoria de arquivos hostis.

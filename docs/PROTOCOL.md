@@ -57,3 +57,18 @@ Operações adicionais: `nnunet_preprocess`, `nnunet_normalize`, `nnunet_resampl
 
 O protocolo atual não implementa cancelamento remoto de uma requisição em curso.
 A biblioteca possui CancellationToken entre etapas/patches; a ligação a sinais, UI e ciclo de vida do plugin não foi feita.
+
+## Operações acrescentadas na etapa 0.4
+
+- `nnunet_build_graph`: recebe `architecture` (especificação normalizada 3D), `weights`
+  (arquivo safetensors) e `patch_size`. Constrói e valida o grafo em Swift; retorna um
+  `ts-swift-graph-v1`. Não interpreta Python nem carrega pickle.
+- `historical_task_recipe`: recebe `reference="historical-b9e0de6"`, `task=total|total_mr`
+  e `profile=standard|fast|fastest`. Retorna metadados/partes/classes, nunca predições nem pesos.
+- `nnunet_resample` mantém o contrato anterior e aceita em `settings` os campos opcionais
+  `backend="torch"`, `mode`, `aniso_axis_mode`, `memefficient_seg_resampling`. A omissão do
+  backend preserva o comportamento spline anterior. Ver `CHECKPOINT_CONVERSION.md`.
+
+`validate_bundle` e o preflight de inferência agora conferem **todos** os artefatos declarados
+no mapa SHA-256, inclusive os registros de conversão/proveniência adicionados pelo importador.
+A validação dos hashes não executa inferência nem estabelece paridade clínica ou autenticidade.

@@ -33,7 +33,7 @@ Campos opcionais:
 - `largest_components`: labels globais cujo foreground será filtrado para a maior componente.
 - `artifact_sha256`: hash hexadecimal dos caminhos `fold/graph.json` e `fold/weights.safetensors`.
 
-O exportador preenche os hashes. A execução com ROI subset valida os arquivos dos modelos efetivamente carregados.
+O exportador preenche os hashes. O preflight valida os grafos e pesos declarados dos modelos e dependências antes da inferência, inclusive quando o ROI subset não executará todas as partes.
 O hash do manifesto fica na proveniência, mas não implica assinatura, licença ou autenticidade do fornecedor.
 
 ## Plano de preparação por modelo
@@ -77,7 +77,7 @@ são copiados como proveniência da conversão. `conversion.json` declara que a 
 
 Nenhuma tabela automática de tarefas TotalSegmentator foi inferida a partir do nome do diretório.
 Modelos de tarefas com cropped input ou cascade não podem ser usados como full-series substitutos só por terem sido exportados.
-A montagem automática de uma tarefa de várias partes e de suas etapas de coarse crop ainda não está implementada.
+A etapa 0.3 acrescenta composição explícita por `tools/compose_task_bundle.py`, registro de tarefas e execução de dependências. A tradução automática de todas as receitas de tarefas TotalSegmentator continua ausente; consulte `TASK_COMPOSITION.md`.
 O runtime aceita múltiplas partes explicitadas no manifesto; sua configuração continua sendo responsabilidade da conversão validada.
 
 ## Critério para um modelo real
@@ -86,3 +86,15 @@ Converter um arquivo e compilar o grafo não comprovam paridade. Para cada task/
 os canais, os IDs de saída, orientações, recortes, espaçamentos, normalizadores, parâmetros de janelas e folds,
 e gerar novas predições pelo Swift sobre o corpus original. Essas predições precisam passar nos testes originais
 sem copiar as segmentações de referência para a saída. Esse aceite não foi executado nesta entrega.
+
+
+## Extensões 0.3
+
+`dependencies` declara bundles filhos de crop/mask/cascade, com hashes de manifestos e labels selecionados.
+`models[].cascade_inputs` declara a ordem dos canais one-hot e seu resampling. Detalhes, restrições e exemplos
+estão em `TASK_COMPOSITION.md`. Modelos restritos podem ser verificados estruturalmente sem inferência,
+mas a chamada `segment` continua bloqueada até haver autorização implementada.
+
+Os kernels podem usar CBLAS/Accelerate ou a referência escalar por
+`TS_SWIFT_CONVOLUTION_BACKEND=reference`. Ambos executam em CPU com Double.
+A API de gráficos, o formato safetensors e o manifesto permanecem compatíveis com a etapa anterior.

@@ -1,0 +1,24 @@
+{
+  "demo_directory": "/tmp/ts-swift-dicom-demo.cwLCtV",
+  "synthetic_only": true,
+  "nibabel_version": "5.5.0.dev129+g1d7baa6d0",
+  "nifti_shape": [
+    5,
+    4,
+    3
+  ],
+  "foreground_voxels": 30,
+  "seg_bits_equal_nifti_mask": true,
+  "rtstruct_rasterized_equal_nifti_mask": true,
+  "pydicom_used": false,
+  "dicom_validator": "Independent Python struct-based test decoder, not full IOD validation",
+  "test_suite_counted_cases": 0,
+  "artifacts": {
+    "segmentation_dicom_seg.dcm": "27a363956d9c54cb19c6a4d97f77d5f7df2d05b8c2cbcb36c1e0df54dd41c412",
+    "segmentation_rtstruct.dcm": "02e257749c7341e4a1fad1bc3868d0bcd5d9502762f520b91ce933dfadcd57a9",
+    "segmentation_nifti.nii.gz": "d0b7285958b0d4e1f493a8f449966dfa8ab9f665749902e2a6329fcf2ea588fb",
+    "segmentation_dicom_seg.dcm.provenance.json": "af1d1cf6aeb570bb04a05ff819d2dd89dadd197a8825f1cb829e9a8d51fc737a",
+    "segmentation_nifti.nii.gz.provenance.json": "3626018156c0e29a628b31b540d7c14a3f51ea2a3ff5357030f14ccc274c3af4",
+    "segmentation_rtstruct.dcm.provenance.json": "b28621fc400c6d1433dcff33b0fde367f7175b5933e53bb78cd28ccd3d599641"
+  }
+}

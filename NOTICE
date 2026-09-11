@@ -23,3 +23,13 @@ Apache-2.0) and the cited DICOM standard sections. See docs/SOURCES.md.
 All new implementations and modifications are identified as experimental in README.
 The packaged tiny synthetic demonstration has manually specified weights; it is not
 trained TotalSegmentator intellectual property and carries no clinical claims.
+
+Continuation 0.4 adds new/modified native nnU-Net architecture construction,
+torch-style resampling and offline checkpoint/task import tools. The adapted
+PyTorch-only oracle in python_tests/reference/plain_unet.py follows inspected
+MIC-DKFZ dynamic-network-architectures v0.4.2 (Apache-2.0) source and is explicitly
+modified/reduced; it is not the upstream package. Attribution: Fabian Isensee,
+MIC-DKFZ and contributors. Source identities are recorded in docs/SOURCES.md.
+All new code, fixtures and documentation in this continuation are identified as
+experimental migration work, not an upstream-authorized or clinically validated
+TotalSegmentator release.

@@ -4,6 +4,7 @@
   "files": {
     "test_device_type.py": "70e1779ce2db3ee75225c9a858f7c65d97661c9e",
     "test_map_to_binary.py": "68905cb0cb904e7b29b9866e8ba1e8266679fede",
-    "test_resampling_backend_selection.py": "7f53759d64643d2a0ce0a232ea25085b7adafa0b"
+    "test_resampling_backend_selection.py": "7f53759d64643d2a0ce0a232ea25085b7adafa0b",
+    "test_dicom_io_volumetric_roi_projection.py": "efc313d14471fddc1af81978fa1c30c25ea267d7"
   }
 }

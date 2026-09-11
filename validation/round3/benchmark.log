@@ -1,0 +1,42 @@
+{
+  "description": "Synthetic single Conv3D, includes process startup, graph load and JSON transport; excludes Python encoding/decoding",
+  "shape": [
+    1,
+    8,
+    16,
+    16,
+    16
+  ],
+  "output_channels": 16,
+  "kernel": [
+    3,
+    3,
+    3
+  ],
+  "precision": "float64",
+  "machine": "x86_64",
+  "os": "Linux",
+  "seconds": {
+    "reference": [
+      0.9804905580003833,
+      0.9327703870003461,
+      0.9571163650002745
+    ],
+    "blas": [
+      0.34649213900001996,
+      0.35477230200012855,
+      0.3532534340001803
+    ]
+  },
+  "median_seconds": {
+    "reference": 0.9571163650002745,
+    "blas": 0.3532534340001803
+  },
+  "maximum_absolute_error_vs_torch": {
+    "reference": 1.5543122344752192e-15,
+    "blas": 1.1102230246251565e-15
+  },
+  "ratio_reference_over_blas": 2.709432585444551,
+  "clinical_volume_benchmark": false,
+  "macos_benchmark": false
+}

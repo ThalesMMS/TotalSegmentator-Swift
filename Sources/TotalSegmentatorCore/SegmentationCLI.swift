@@ -6,6 +6,10 @@ public enum SegmentationCLI {
             print("""
             ts-swift segment -i input.nii.gz|dicom-directory -o output --model exported_bundle [options]
             Native CPU inference; an exported task.json, graphs and weights are required.
+              --model-root DIR     Registry directory; or set TS_SWIFT_MODEL_ROOT
+              --output-type TYPE   nifti (default), rtstruct or dicom_seg
+              --reference DIR      Source DICOM directory for DICOM output (inferred for DICOM input)
+              --normalized-intensities Normalize intensities for statistics
               --task NAME          Must match the bundle's task (default: total)
               --model DIRECTORY    Exported bundle; or set TS_SWIFT_MODEL_DIR
               --ml, -ml            Write multilabel .nii/.nii.gz instead of per-label masks
@@ -32,6 +36,10 @@ public enum SegmentationCLI {
             switch flag {
             case "-i","--input": key="input";request[key]=try value()
             case "-o","--output": key="output";request[key]=try value()
+            case "--model-root": key="model_root";request[key]=try value()
+            case "--output-type": key="output_format";request[key]=try value()
+            case "--reference": key="reference_directory";request[key]=try value()
+            case "--normalized-intensities": key="normalized_intensities";request[key]=true
             case "--model": key="model_directory";request[key]=try value()
             case "--task","-ta": key="task";request[key]=try value()
             case "--device": key="device";request[key]=try value()
@@ -50,8 +58,11 @@ public enum SegmentationCLI {
             }
             guard seen.insert(key).inserted else { throw TSError.invalid("Repeated CLI option \(flag)") }
         }
-        if request["model_directory"] == nil { request["model_directory"] = ProcessInfo.processInfo.environment["TS_SWIFT_MODEL_DIR"] }
-        guard request["input"] != nil, request["output"] != nil, request["model_directory"] != nil else {
+        if request["model_directory"] == nil && request["model_root"] == nil {
+            request["model_directory"] = ProcessInfo.processInfo.environment["TS_SWIFT_MODEL_DIR"]
+            if request["model_directory"] == nil { request["model_root"] = ProcessInfo.processInfo.environment["TS_SWIFT_MODEL_ROOT"] }
+        }
+        guard request["input"] != nil, request["output"] != nil, (request["model_directory"] != nil || request["model_root"] != nil) else {
             throw TSError.invalid("Input, output and exported model bundle are required; see ts-swift segment --help")
         }
         let response = try NativeRPC().segmentRequest(request) { name,done,total in

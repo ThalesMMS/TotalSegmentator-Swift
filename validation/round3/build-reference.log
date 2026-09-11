@@ -1,0 +1,40 @@
+[0/1] Planning build
+Building for debugging...
+[0/6] Write sources
+[1/6] Write swift-version--1BA0962812E73E12.txt
+[3/9] Emitting module TotalSegmentatorCore
+[4/9] Compiling TotalSegmentatorCore DICOMMetadata.swift
+/mnt/data/work3/TotalSegmentator-Swift/Sources/TotalSegmentatorCore/DICOMMetadata.swift:48:13: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+46 |     /// sRGB -> D50 PCS Lab (Bradford-adapted matrix); DICOM unsigned Lab encoding.
+47 |     public static func cielab(_ rgb: [Int]) -> [Int] {
+48 |         let linear = rgb.map { Double($0)/255 }.map { $0 <= 0.04045 ? $0/12.92 : pow(($0+0.055)/1.055,2.4) }
+   |             `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+49 |         let r = linear[0], g = linear[1], b = linear[2]
+50 |         let xyz = [(0.4360747*r+0.3850649*g+0.1430804*b)/0.96422,
+
+/mnt/data/work3/TotalSegmentator-Swift/Sources/TotalSegmentatorCore/DICOMMetadata.swift:53:13: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+51 |                    0.2225045*r+0.7168786*g+0.0606169*b,
+52 |                    (0.0139322*r+0.0971045*g+0.7141733*b)/0.82521]
+53 |         let f = xyz.map { $0 > 216.0/24389 ? pow($0,1.0/3) : (24389.0/27*$0+16)/116 }
+   |             `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+54 |         let lab = [(116*f[1]-16)/100,(500*(f[0]-f[1])+128)/255,(200*(f[1]-f[2])+128)/255]
+55 |         return lab.map { Int((min(1,max(0,$0))*65535).rounded(.toNearestOrEven)) }
+[5/9] Compiling TotalSegmentatorCore DICOMReference.swift
+/mnt/data/work3/TotalSegmentator-Swift/Sources/TotalSegmentatorCore/DICOMMetadata.swift:48:13: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+46 |     /// sRGB -> D50 PCS Lab (Bradford-adapted matrix); DICOM unsigned Lab encoding.
+47 |     public static func cielab(_ rgb: [Int]) -> [Int] {
+48 |         let linear = rgb.map { Double($0)/255 }.map { $0 <= 0.04045 ? $0/12.92 : pow(($0+0.055)/1.055,2.4) }
+   |             `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+49 |         let r = linear[0], g = linear[1], b = linear[2]
+50 |         let xyz = [(0.4360747*r+0.3850649*g+0.1430804*b)/0.96422,
+
+/mnt/data/work3/TotalSegmentator-Swift/Sources/TotalSegmentatorCore/DICOMMetadata.swift:53:13: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+51 |                    0.2225045*r+0.7168786*g+0.0606169*b,
+52 |                    (0.0139322*r+0.0971045*g+0.7141733*b)/0.82521]
+53 |         let f = xyz.map { $0 > 216.0/24389 ? pow($0,1.0/3) : (24389.0/27*$0+16)/116 }
+   |             `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+54 |         let lab = [(116*f[1]-16)/100,(500*(f[0]-f[1])+128)/255,(200*(f[1]-f[2])+128)/255]
+55 |         return lab.map { Int((min(1,max(0,$0))*65535).rounded(.toNearestOrEven)) }
+[6/10] Compiling TotalSegmentatorCore DICOMSeries.swift
+[7/12] Compiling TotalSegmentatorCore PipelineRPC.swift
+[8/12] Compiling TotalSegmentatorCore RPC.swift

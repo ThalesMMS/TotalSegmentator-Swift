@@ -1,0 +1,29 @@
+{
+  "python": "3.13.5",
+  "system": "Linux-6.18.35-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "swift": "Swift version 6.2.1 (swift-6.2.1-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "python_packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "torch": "2.10.0+cpu",
+    "safetensors": "0.7.0",
+    "scikit-image": "0.26.0",
+    "pytest": "9.0.2",
+    "nibabel": "5.5.0.dev129+g1d7baa6d0",
+    "pydicom": null,
+    "nnunetv2": null,
+    "dynamic-network-architectures": null
+  },
+  "blas": "/usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1",
+  "nibabel_provenance": {
+    "repository": "nipy/nibabel",
+    "commit": "1d7baa6d0eba263156669f7f9e7b643a66b4a98c",
+    "run": 33701120134,
+    "artifact": 9873586854,
+    "artifact_sha256": "5276d1c7f11d2a9cf907db6bdbf93bd187a7788633bb150609be55e5a42b35a8",
+    "wheel": "nibabel-5.5.0.dev129+g1d7baa6d0-py3-none-any.whl",
+    "wheel_sha256": "460af81ddcb0c0e0c3a411ce0c73afebd2272099c82f08862bc6345554d537d4",
+    "development_build": true
+  }
+}

@@ -1,221 +1,255 @@
-# Relatório de continuação — TotalSegmentator em Swift
+# TotalSegmentator em Swift — entrega 0.4
 
 **Data:** 10 de setembro de 2026.  
-**Estado:** pipeline nativo funcional para bundles explicitamente exportados; migração integral ainda não concluída.  
-**Base:** pacote parcial enviado pelo usuário, com referência histórica ao commit
-`b9e0de67059799e93e63a9f09bbfd99a300312d9` de `ThalesMMS/TotalSegmentator-OsiriX-Horos-Plugin-dev`.
+**Estado:** implementação parcial experimental; não é uma substituição integral nem um plugin instalado.  
+**Entrada:** pacote `TotalSegmentator-Swift-03(1).zip` fornecido pelo usuário.  
+**Referência histórica:** `ThalesMMS/TotalSegmentator-OsiriX-Horos-Plugin-dev`, commit
+`b9e0de67059799e93e63a9f09bbfd99a300312d9`.
 
-## 1. Resultado desta etapa
+## Resultado desta continuação
 
-A entrega anterior possuía kernels e um executor de redes, mas a função `totalsegmentator(...)`
-falhava incondicionalmente. Nesta continuação foi implementado o encadeamento nativo:
-entrada de volume, preparação por plano, execução dos modelos, restauração geométrica,
-combinação das partes, filtragem das classes e escrita das saídas.
+Foram acrescentados um construtor de arquiteturas nnU-Net em Swift, conversão direta de
+checkpoints, reamostragem nativa compatível com as operações PyTorch implementadas e um
+importador de pesos locais para seis configurações históricas de total/total_mr.
 
-**Agora é possível executar uma segmentação NIfTI→NIfTI ou DICOM clássico suportado→NIfTI,
-com um bundle de rede compatível, sem iniciar Python no runtime.** A demonstração incluída
-contém uma rede artificial com pesos manuais; não é o TotalSegmentator treinado.
+A seleção de validação passou de **683 para 865 casos**, com **zero falhas, erros ou skips**
+na build de trabalho e em uma build limpa independente. São **14 casos originais e 851 próprios**;
+a suíte original completa continua sem aprovação. Os quatro arquivos originais incluídos
+permanecem byte a byte iguais aos blobs verificados; suas assertions não foram alteradas.
 
-A API Python original-shaped passa a chamar esse fluxo quando recebe um bundle explícito e
-opções suportadas. O resultado não é obtido pelo backend Python anterior. O erro explícito
-continua para funções ausentes, pesos/bundles não configurados, formatos não suportados e
-solicitações GPU. A biblioteca Swift é utilizável diretamente ou pelo executável local `ts-swift`.
+O código nativo contém **43 arquivos Swift / 4.434 linhas** em `Sources/`, contra
+40 arquivos / 4.053 linhas na etapa 0.3. Contagens não incluem `Package.swift`, JSON de classes,
+adapters ou ferramentas Python. Não devem ser interpretadas como percentual de migração.
 
-**Não foi atendido ainda o aceite integral de fazer toda a suíte original passar sobre
-predições novas com os pesos reais do TotalSegmentator.** Não foram criados commits, branches,
-pull requests, alterações remotas, workflows CI ou bundles instaláveis do plugin.
+**Não foram obtidos nem executados pesos anatômicos treinados do TotalSegmentator.** Foram
+convertidos checkpoints de redes pequenas treinadas com dados sintéticos. nnunetv2 e a
+biblioteca oficial dynamic-network-architectures não estavam instalados; a referência de
+arquitetura é uma adaptação PyTorch dos arquivos upstream consultados. O predictor oficial
+não foi executado. Não houve alteração, commit, push ou PR no repositório remoto.
 
-## 2. Implementação adicionada
+## 1. Novas implementações
 
-| Área | Implementação nesta continuação |
-|---|---|
-| Preparação | `Preprocessing.swift`: XYZ→ZYX, transpose do plano, máscara não nula, preenchimento de cavidades, recorte, normalização por canal e rastreamento de geometria |
-| Normalização | CT usando estatísticas de treinamento, Z-score com/sem máscara, identidade, 0–1 e RGB/255 |
-| Reamostragem nnU-Net | `NNUNetResampling.swift`: half-pixel, separate-z, critério anisotrópico, interpolação por classe e reamostragem de logits antes de argmax |
-| Orquestração | `SegmentationPipeline.swift`: modelo/fold, patches, TTA, restauração, classes globais, partes, ROI subset e estatísticas |
-| Contrato de modelos | `TaskBundle.swift`: manifesto versionado, validação de mapas/perfis/caminhos, hashes de arquivos carregados e bloqueio de tarefas restritas |
-| Saídas | `SegmentationOutput.swift`: NIfTI multilabel ou máscaras individuais, staging/no-overwrite, proveniência e sidecar de estatísticas |
-| CLI/RPC | `SegmentationCLI.swift` e `PipelineRPC.swift`: leitura de arquivos, diretórios DICOM e múltiplos canais; execução nativa |
-| Integridade | `SHA256.swift`: implementação nativa testada contra hashlib; identificação do manifesto/artefatos |
-| DICOM | `DICOMFile.swift`/`DICOMSeries.swift`: subconjunto estrito clássico CT/MR, Part 10 LE não comprimido, pixels signed/unsigned, rescale e ordenação física |
-| Conversão offline | `tools/nnunet_plan.py` e `tools/export_nnunet_bundle.py`: tradução de metadados suportados, exportação de folds, hashes e proveniência |
-| Adapters | API principal, CLI, separate-z, DICOM→NIfTI, XML de labels e NIfTI multilabel encaminhados ao Swift |
+### 1.1 Construção do grafo em Swift
 
-A árvore `Sources/` contém **27 arquivos Swift e 2.703 linhas**, contra 17 arquivos e 1.655
-linhas na entrega anterior. Esses valores excluem `Package.swift` e dados JSON. A diferença
-líquida de linhas não é uma estimativa percentual de conclusão funcional.
+`NNUNetArchitecture.swift` constrói grafos nativos a partir de uma especificação de arquitetura
+normalizada e tensores safetensors. O Swift não interpreta Python, pickle ou nomes dinâmicos
+de módulos. O construtor implementa:
 
-Todos os testes permanecem em Python. Nenhum dos três arquivos originais incluídos foi alterado;
-nenhuma assertion original foi enfraquecida e não há encaminhamento do cálculo ao código Python
-original para fazer uma operação não portada passar.
+- PlainConvUNet 3D, incluindo encoder, transposições convolucionais, concatenação dos skips,
+  decoder e cabeça final de segmentação.
+- ResidualEncoderUNet 3D com BasicBlockD: stem, residual conv1/conv2, avgpool/projeção do skip,
+  soma e decoder convencional.
+- Convoluções com e sem bias, InstanceNorm/BatchNorm nos modos suportados, ReLU/LeakyReLU,
+  ausência de normalização e dropout em modo eval.
+- Validação de shapes, strides, divisibilidade dos patches, número de classes, parâmetros
+  ausentes/inesperados, aliases divergentes e variâncias negativas.
+- Verificação das cabeças de deep supervision presentes no checkpoint; somente a cabeça
+  final é usada na inferência.
 
-## 3. Validação executada
+O runtime permanece uma implementação CPU com kernels em Double e CBLAS no Linux.
+Os limites das arquiteturas são intencionais. Não há substituição silenciosa de GroupNorm,
+GELU, BottleneckD, squeeze-excitation, decoder residual ou arquitetura desconhecida.
 
-Comando final de regressão:
+### 1.2 Conversor direto de checkpoints
+
+`tools/export_nnunet_checkpoint.py` lê `plans.json`, `dataset.json` e os checkpoints de folds.
+`tools/checkpoint_metadata.py` traduz planos antigos/modernos, normaliza nomes conhecidos de
+pesos e remove duplicações de aliases idênticos e contadores válidos exclusivos de treinamento.
+
+A extração usa **`torch.load(weights_only=True)`**, sem fallback para `weights_only=False`.
+O conversor não importa nnunetv2, DNA ou a classe do treinador. Ele escreve safetensors e
+pede ao executável Swift que construa o grafo. Antes de publicar o diretório final, confere
+contratos, hashes e compatibilidade dos folds. O bundle inclui planos/dataset, arquitetura,
+versão PyTorch, SHA-256 dos arquivos de origem e relatório de conversão.
+
+Quatro nomes de treinadores foram revisados: nnUNetTrainer, nnUNetTrainerNoMirroring,
+nnUNetTrainer_2000epochs_NoMirroring e nnUNetTrainer_4000epochs_NoMirroring. As variantes
+NoMirroring consultadas alteram treinamento/espelhamento, não a construção da rede. Um nome
+não prova que um fork manteve esse comportamento; autenticação do fornecedor e paridade
+numérica continuam necessárias. Treinadores não revisados são recusados.
+
+O exportador anterior pelo predictor oficial continua disponível como rota separada e
+exige seu próprio ambiente e autorização explícita de checkpoints confiáveis. Ele não foi
+usado como fallback oculto nesta continuação.
+
+### 1.3 Reamostragem nnU-Net com convenções PyTorch
+
+`TorchResampling.swift` acrescenta interpolação float32 com align_corners=False, nearest,
+nearest-exact, separate-z e as duas políticas categóricas do código nnU-Net consultado.
+A política baseada em argmax reproduz a quantização intermediária de scores em Float16;
+a política de menor uso de memória reproduz a atribuição sequencial por limiar.
+
+Os planos podem selecionar `backend="torch"`. Omissão desse campo preserva o backend spline
+anterior; portanto, modelos já exportados não mudam silenciosamente de interpolador.
+O tradutor reconhece `resample_torch_fornnunet` e valida seus argumentos aceitos.
+
+Os testes encontraram uma diferença de arredondamento no cálculo das coordenadas, capaz de
+mudar rótulos no limiar 0,5. Foi corrigida usando operação fused multiply-add em float32 no
+cálculo half-pixel, e os casos categóricos passaram. A evidência é comparação a PyTorch em
+casos sintéticos, não uma prova de equivalência bit a bit em todos os volumes/processadores.
+
+### 1.4 Importação das tarefas históricas total e total_mr
+
+`HistoricalTasks.swift` fornece as receitas abaixo a partir do snapshot histórico citado.
+`tools/import_totalsegmentator_weights.py` localiza modelos locais, exige uma única versão
+não ambígua de cada Dataset, valida classes/IDs/nomes/treinador/configuração, converte fold 0
+e monta o bundle final. Não faz download ou gera pesos substitutos.
+
+| Tarefa | Perfil | Dataset IDs | Espaçamento externo | Step fraction |
+|---|---|---|---|---|
+| total | standard | 291, 292, 293, 294, 295 | 1,5 mm | 0,8 |
+| total | fast | 297 | 3 mm | 0,5 |
+| total | fastest | 298 | 6 mm | 0,5 |
+| total_mr | standard | 850, 851 | 1,5 mm | 0,5 |
+| total_mr | fast | 852 | 3 mm | 0,5 |
+| total_mr | fastest | 853 | 6 mm | 0,5 |
+
+Todos esses perfis usam configuração 3d_fullres, orientação canônica e conversão externa
+para int32. A opção **`--reference historical-b9e0de6` é obrigatória**. As receitas não são
+o registro da distribuição 2.18.0 instalada pelo plugin. Tampouco implementam todas as flags,
+opções de recorte e pós-processamento da API Python original.
+
+Os IDs globais são remapeados pelos nomes anatômicos. Planos, classes, arquitetura e hashes
+dos checkpoints são preservados em `provenance/`; `import.json` identifica receita e origem
+e declara que a paridade anatômica não foi validada. Os arquivos de entrada não são alterados.
+
+### 1.5 Integridade dos bundles
+
+O preflight Swift e o verificador de composição agora conferem todos os artefatos declarados
+no mapa SHA-256, inclusive arquivos de proveniência. Antes, o preflight concentrava-se em
+grafo e pesos. A corrupção de um registro de conversão agora provoca erro antes da inferência.
+Esses hashes provam correspondência ao manifesto, não autenticidade do modelo ou licença.
+
+## 2. Testes executados
+
+| Seleção | Quantidade |
+|---|---:|
+| Casos da etapa 0.3 reexecutados | 683 |
+| Novos testes de reamostragem PyTorch | 82 |
+| Novos testes de checkpoints e arquiteturas | 72 |
+| Novos testes de receitas/importação histórica | 28 |
+| **Total** | **865** |
+
+O total contém **14 casos originais e 851 próprios**. Não foram acrescentados novos arquivos
+originais nesta etapa. Nenhum teste original com falha foi transformado em skip para produzir
+esse resultado. As contagens das execuções normal e limpa são repetições da mesma seleção,
+não dois conjuntos distintos.
+
+A reamostragem foi comparada com PyTorch usando canais, eixos anisotrópicos, aumentos/reduções,
+dimensões degeneradas, convenções nearest e políticas de segmentação. Os testes de arquitetura
+cobrem combinações de normalização/bias/dropout/ordem de ativação, encoders residuais, folds,
+planos herdados/legados e rejeições de pesos/metadados incompatíveis.
+
+Os seis perfis históricos foram exercitados com **fixtures de nomes e mapas completos, mas
+redes pequenas e pesos sintéticos**, verificando combinação das partes e resultado voxel a
+voxel contra a referência PyTorch. Isso testa a mecânica de importação/execução/remapeamento;
+não testa a capacidade de segmentação dos modelos clínicos correspondentes aos Dataset IDs.
+
+O teste de checkpoint com um objeto pickle não permitido foi rejeitado por weights_only,
+sem criação do arquivo marcador. Não há fallback inseguro. Isso não constitui auditoria
+completa contra arquivos hostis, deserialização maliciosa ou ataques de consumo de recursos.
+
+### Comandos de validação
 
 ```bash
-OMP_NUM_THREADS=1 bash scripts/test.sh
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 bash scripts/test.sh
+
+swift build --scratch-path /mnt/data/ts-swift-04-clean -j 2
+# A mesma seleção pytest foi executada com TS_SWIFT_BIN apontando para a build limpa.
 ```
 
-Uma segunda compilação em diretório de build vazio também foi concluída, e o binário dessa
-build limpa passou nos mesmos 414 casos (`clean-build.log`, `clean-tests.log`, `clean-pytest-junit.xml`).
+A build limpa concluiu em 23,93 s no ambiente da sessão. A seleção pytest normal registrou
+38,10 s e a limpa 38,61 s. São durações observadas de testes sintéticos, não estimativas de
+inferência de exames ou desempenho em macOS.
 
-Resultado: **414 passed**, **zero falhas, zero erros e zero skips** na seleção executada.
+## 3. Demonstração de checkpoint treinado sintético
 
-| Grupo | Casos aprovados |
+`tools/validate_checkpoint_demo.py` gera uma pequena rede PlainConvUNet com 2.804 parâmetros,
+executa três passos de Adam sobre dados aleatórios, salva um checkpoint .pth, converte-o
+pela rota direta e executa a CLI Swift com **PATH=/nonexistent**.
+
+| Resultado observado | Valor |
 |---|---:|
-| Originais: dispositivos | 2 |
-| Originais: mapas e compatibilidade de exports | 5 |
-| Originais: seleção de backend, com mocks | 6 |
-| Próprios da etapa anterior: kernels, redes e adapters | 159 |
-| Novos: preparação, pipeline, orientações e arquivos | 108 |
-| Novos: exportador, API, SHA-256, XML e adapters | 57 |
-| Novos: pipeline U-Net diferencial, labels, múltiplos canais e estatísticas | 17 |
-| Novos: DICOM sintético | 60 |
-| **Total** | **414** |
+| Nós do grafo convertido | 29 |
+| Volume sintético | 8 × 8 × 8 |
+| Erro absoluto máximo dos logits contra PyTorch | 9,5167266 × 10⁻⁷ |
+| Voxels com rótulo diferente | 0 |
+| Código de saída da CLI nativa | 0 |
 
-São **13 testes originais + 401 testes próprios**. A continuação acrescentou **242 casos**
-aos 172 da etapa anterior. O número 414 **não** é o tamanho nem a aprovação da suíte
-completa do repositório original.
+A comparação dos logits usa a referência PyTorch adaptada; a saída NIfTI da CLI é lida com
+nibabel real. Os resultados são novos, gerados nessa execução. Não são uma cópia de máscaras
+esperadas de exames. **Esses pesos não são anatômicos e a demonstração não mede Dice clínico.**
+Os checkpoints gerados durante a validação não são incluídos como modelos clínicos no ZIP.
 
-### Evidências específicas
+Reprodução, com requisitos de teste instalados e um diretório de saída novo:
 
-Foram testadas as **48 combinações de permutação/inversão dos eixos** em inferência com
-restauração exata da máscara e affine lógica. Também foram executadas seis configurações
-de uma **U-Net 3D sintética completa**, com recorte, normalização CT, interpolação,
-patches/espelhamento e restauração; suas máscaras coincidiram exatamente com uma referência
-independente PyTorch/SciPy/scikit-image nos casos testados.
+```bash
+OMP_NUM_THREADS=1 python tools/validate_checkpoint_demo.py \
+  --output-dir /tmp/novo-checkpoint-demo
+```
 
-O teste já existente de logits da pequena U-Net registrou nesta sessão erro absoluto máximo
-**`2.93718894e-07`** contra PyTorch. É um resultado desse modelo/caso sintético, não uma medida
-de segmentação clínica ou dos pesos reais do TotalSegmentator.
+## 4. Ambiente efetivamente validado
 
-Houve inferência file-to-file NIfTI e DICOM com `PATH=/nonexistent`: o processo nativo não
-precisou localizar Python, ferramentas DICOM externas ou uma instalação de TotalSegmentator.
-O modelo usado nesses testes foi artificial, de modo deliberado e identificado.
+Linux x86_64, Swift **6.2.1**, build **debug**, Python **3.13.5**, torch **2.10.0+cpu**,
+NumPy **2.3.5**, SciPy **1.17.0**, pytest **9.0.2**, safetensors **0.7.0**,
+scikit-image **0.26.0**, nibabel **5.5.0.dev129+g1d7baa6d0**.
 
-Os testes do exportador exercitaram pesos/estado PyTorch reais, múltiplos folds, tradução de
-planos e rejeições, usando **um objeto de teste com a interface do predictor**. Não houve
-nnunetv2 instalado, inicialização oficial a partir de checkpoint treinado, conversão de um
-modelo TotalSegmentator real ou inferência de referência original sobre pacientes.
+Não estavam instalados pydicom, nnunetv2 ou dynamic-network-architectures. Nibabel real foi
+instalado a partir do artefato oficial já presente na conversa; sua proveniência de download
+continua no histórico da etapa 0.3. O caminho CBLAS no Linux foi usado. O caminho condicional
+Accelerate, macOS, Xcode, assinatura, Horos e OsiriX não foram executados.
 
-A adaptação a `Nifti1Image` foi testada com objetos simulados. **Nibabel não estava instalado**;
-não se apresenta essa simulação como interoperabilidade real com nibabel. Os testes de
-arquivos NIfTI usam leitores/bytes independentes com struct/gzip/NumPy. Os 60 testes DICOM
-usam fixtures binários construídos independentemente; não pydicom nem arquivos de scanners.
+A conectividade externa de pacotes/downloads no container não permitiu instalar o ambiente
+oficial nem obter pesos anatômicos nesta sessão. Não se presume uma validação que dependeria
+desses artefatos. Não foram enviados dados de pacientes ou modelos privados a serviços externos.
 
-Os seis casos originais com mocks CUDA/MPS são testes de contrato do adapter, não evidência
-GPU. O caso original que mede a árvore completa não é contado numa árvore standalone com
-diretórios ausentes; uma verificação própria cobre os fontes realmente entregues.
-
-### Integridade dos testes originais
-
-| Arquivo | Git blob SHA-1 conferido |
-|---|---|
-| `test_device_type.py` | `70e1779ce2db3ee75225c9a858f7c65d97661c9e` |
-| `test_map_to_binary.py` | `68905cb0cb904e7b29b9866e8ba1e8266679fede` |
-| `test_resampling_backend_selection.py` | `7f53759d64643d2a0ce0a232ea25085b7adafa0b` |
-
-O log inclui a verificação `UNCHANGED` para os três arquivos. O runner para checkout completo
-exige que o shim CLI nativo seja executável e esteja antes da CLI original no PATH; também
-verifica importações do backend original. O runner não foi usado para certificar a suíte
-completa do repositório nesta sessão.
-
-## 4. Escopo DICOM
-
-Foram implementados CT Image Storage e MR Image Storage **clássicos**, single-frame,
-Part 10, Explicit/Implicit VR Little Endian, pixels monocromáticos nativos 8/16 bits,
-tratamento de BitsStored/HighBit/PixelRepresentation e slope/intercept por slice.
-São exigidos ao menos dois planos e uma série/estudo/frame coerentes. A ordenação usa
-posição/orientação física, não nomes ou InstanceNumber. PixelSpacing linha/coluna é
-aplicado aos eixos corretos e LPS é convertido para RAS.
-
-Compressed/deflated/big endian, enhanced/multiframe, ZIP, sem Part 10, mosaicos/localizadores,
-LUTs não lineares, real-world mapping, undefined-length sequences e geometrias irregulares
-ou inclinadas/sheared são recusados. Há limites explícitos de tamanho e dimensão, mas o
-parser não foi auditado como barreira para arquivos hostis. Não há promessa de aceitar
-qualquer exame CT/MR real.
-
-A consistência geométrica não certifica completude da aquisição. Remoções periódicas de
-slices que mantenham espaçamento uniforme, por exemplo, não podem ser reconhecidas apenas
-pela lista recebida. O sidecar armazena UIDs de fonte, não PatientName; isso **não** o torna
-necessariamente anônimo.
-
-## 5. O que continua pendente
-
-A aprovação integral depende de configurar/converter os **pesos reais**, executar as tarefas
-nas variantes corretas e obter novas predições no corpus original, incluindo os limiares
-Dice exigidos. Ainda faltam registro/seleção automática completos de tarefas, coarse crop,
-body/cascade, variantes robust/force-split, opções não conectadas, download/gestão de pesos,
-autorização de licenças e compatibilidade de todas as interfaces/importações Python.
-
-RTSTRUCT, DICOM SEG, formas DICOM não suportadas, PyRadiomics, registro, previews/VTK,
-ferramentas adicionais e treinamento não estão concluídos. O bridge do plugin não foi
-substituído. Não foram compilados, assinados, instalados ou testados bundles em Horos/OsiriX.
-Não houve validação da distribuição instalada TotalSegmentator 2.18.0 nem do ambiente
-Python 3.11/3.12 do plugin.
-
-A raiz histórica e o backend instalado são distintos, conforme a documentação do repositório.
-Os catálogos históricos preservados não garantem paridade com o catálogo/runtime instalado.
-Veja `docs/MIGRATION_MATRIX.md` para a situação por módulo.
-
-## 6. Limitações de runtime e saída
-
-O executor é CPU serial de referência, com preparação float32 e kernels/acumuladores Double.
-Não há backend Metal/MPS/CUDA/CoreML, teste de throughput em volumes clínicos grandes ou
-previsão de tempo de inferência. JSON/base64, tensors e pesos podem elevar muito o pico
-de memória. O adapter lança um processo novo por chamada; ele não é um serviço persistente
-com cache de redes.
-
-O pipeline recusa sobrescrita, escreve em staging e tenta reverter publicações em erros
-normais. A publicação de vários sidecars **não** é uma transação atômica contra encerramento
-abrupto. NIfTI-1 não preserva integralmente headers/extensões; os campos de affine em disco
-usam precisão float32. O XML de labels é básico e não reproduz toda a apresentação de cores
-histórica. Nomeação de sidecars difere de alguns caminhos originais.
-
-Os hashes são verificados contra o manifesto, não contra uma autoridade ou assinatura.
-Bundles marcados como restritos são recusados. Uma exportação bem-sucedida não comprova
-que o usuário possui licença nem que o modelo seja clinicamente equivalente.
-
-## 7. Ambiente e reprodução
-
-Build atual: **debug, Swift 6.2.1, Linux x86_64, Swift language mode 5**.
-Não houve build macOS nesta continuação. Evidências release em `validation/previous/`
-pertencem ao pacote anterior e não devem ser usadas como validação desta versão.
-
-Python 3.13.5; NumPy 2.3.5; SciPy 1.17.0; pytest 9.0.2; PyTorch 2.10.0+cpu;
-safetensors 0.7.0; scikit-image 0.26.0. Nibabel, pydicom e nnunetv2 ausentes.
-Tentativas de obter dependências adicionais foram bloqueadas pela rede; não foram
-substituídas por alegações de validação real.
+## 5. Uso com pesos locais compatíveis
 
 ```bash
 cd TotalSegmentator-Swift
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements-tests.txt
-OMP_NUM_THREADS=1 bash scripts/test.sh
-bash scripts/run_demo.sh
+swift build -j 2
+python -m pip install -r requirements-direct-export.txt
+export TS_SWIFT_BIN="$PWD/.build/debug/ts-swift"
+
+python tools/import_totalsegmentator_weights.py \
+  --weights /caminho/para/diretorios_Dataset \
+  --reference historical-b9e0de6 \
+  --task total --profile fast \
+  --output native_models/total_fast
+
+.build/debug/ts-swift segment \
+  -i input.nii.gz -o segmentation_nova.nii.gz --ml \
+  --model native_models/total_fast --task total --fast --device cpu
 ```
 
-A demonstração precisa apenas de Swift/zlib; a instalação Python é necessária para rodar
-os testes e os adapters. A documentação de modelos está em `docs/MODEL_BUNDLE.md`.
-As fontes normativas e técnicas consultadas estão em `docs/SOURCES.md`.
+O caminho de pesos é ilustrativo e precisa conter os diretórios Dataset correspondentes,
+com planos, dataset e checkpoints compatíveis. O programa falha quando um modelo está ausente
+ou seus metadados divergem; não executa a versão Python original. O guia completo está em
+`docs/CHECKPOINT_CONVERSION.md`.
 
-O ZIP não contém `.build`, binários Linux, ambientes virtuais, frameworks proprietários,
-pesos treinados TotalSegmentator ou dados clínicos. Contém um pequeno modelo **artificial**
-identificado em `examples/synthetic/`, necessário para a demonstração sem dependências Python.
+## 6. Aceite ainda pendente
 
-## 8. Arquivos de evidência
+O pedido integral continua não atendido: não há todos os módulos/flags portados, nem aprovação
+da suíte original completa sobre uma versão equivalente. As principais pendências são execução
+e comparação dos pesos anatômicos reais, corpus end-to-end original, demais tarefas/variantes,
+integração do bridge e plugin, build/assinatura/validação macOS e aceite nos hosts.
 
-- `validation/final-tests.log`: build, hashes originais e regressão atual.
-- `validation/pytest-junit.xml`: casos e contagens da execução atual.
-- `validation/results.json` e `environment.txt`: ambiente e limitações estruturadas.
-- `validation/pipeline-reference.log`, `dicom-tests.log`, `export-api.log`: validações focadas.
-- `validation/demo.log`: execução nativa da demonstração fornecida.
-- `validation/previous/`: evidências históricas da entrega anterior.
-- `MANIFEST.sha256`: integridade dos arquivos distribuídos nesta continuação.
+Também continuam pendentes GPU/Metal/CoreML/CUDA, licenciamento/downloads, radiomics, registro,
+previews e utilitários restantes. DICOM mantém as restrições da etapa 0.3: sem JPEG/JPEG-LS/
+JPEG2000 ou enhanced/multiframe, e sem auditoria IOD externa completa/aceitação de scanners.
 
-**Conclusão:** foi removido o bloqueio de orquestração e acrescentada entrada DICOM limitada,
-com pipeline nativo executável, adapters funcionais e 414 casos aprovados nesta seleção.
-Ainda não há substituto integral validado do TotalSegmentator, dos seus modelos clínicos
-ou do plugin OsiriX/Horos.
+O loader seguro de checkpoints não é uma sandbox nem proteção completa contra esgotamento de
+memória. Conversões com vários folds podem consumir memória significativa. As redes Swift
+usam Double e não têm equivalência bit a bit geral demonstrada com nnU-Net/PyTorch.
+
+## 7. Evidências incluídas
+
+O diretório vigente é `validation/round4/`: full-tests.log/xml, clean-build.log, clean-tests.log/xml,
+upstream-integrity.log, checkpoint-demo.json/log, checkpoint-demo-native-cli.log, results.json,
+environment.json e capabilities.json. Logs com prefixo development registram falhas intermediárias
+já corrigidas; não são o resultado final de aceite. round3/round2/previous e docs/history preservam
+resultados antigos; não devem ser somados à validação atual.
+
+O ZIP contém o código, adapters, testes Python, ferramentas, documentação e evidências. Não contém
+.build, ambientes virtuais, SDKs proprietários ou pesos treinados anatômicos. MANIFEST.sha256 identifica
+os arquivos distribuídos. Não houve escrita no repositório remoto.

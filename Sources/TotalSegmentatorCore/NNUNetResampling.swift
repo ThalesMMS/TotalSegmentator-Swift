@@ -2,6 +2,10 @@
 import Foundation
 
 public struct NNUNetResampling: Codable, Sendable {
+    public var backend: String?
+    public var mode: String?
+    public var aniso_axis_mode: String?
+    public var memefficient_seg_resampling: Bool?
     public var order: Int
     public var order_z: Int
     public var separate_z: String
@@ -11,6 +15,13 @@ public struct NNUNetResampling: Codable, Sendable {
         self.order = order; order_z = orderZ; separate_z = separateZ; anisotropy_threshold = threshold
     }
     public func validate() throws {
+        guard backend == nil || backend == "spline" || backend == "torch" else { throw TSError.unsupported("Unknown resampling backend") }
+        if backend == "torch" {
+            guard ["linear","nearest","nearest-exact"].contains(mode ?? "linear"),
+                  ["linear","nearest","nearest-exact"].contains(aniso_axis_mode ?? "nearest-exact") else {
+                throw TSError.unsupported("Unsupported torch resampling mode")
+            }
+        }
         guard (0...5).contains(order), (0...5).contains(order_z),
               ["auto","always","never"].contains(separate_z), anisotropy_threshold > 0,
               anisotropy_threshold.isFinite else { throw TSError.invalid("Invalid nnU-Net resampling settings") }
@@ -51,6 +62,11 @@ public struct NNUNetResampling: Codable, Sendable {
         let axis = try separateAxis(current:current,target:target)
         let oldShape = Array(data.shape.dropFirst())
         if oldShape == shape { return data }
+        if backend == "torch" {
+            return try TorchResampling.resample(data,shape:shape,axis:axis,mode:mode ?? "linear",
+                axisMode:aniso_axis_mode ?? "nearest-exact",isSegmentation:isSegmentation,
+                memoryEfficient:memefficient_seg_resampling ?? false)
+        }
         var output = try Tensor(shape:[data.shape[0]] + shape)
         let oldCount = oldShape.reduce(1,*)
         for channel in 0..<data.shape[0] {

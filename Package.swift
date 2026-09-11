@@ -10,7 +10,9 @@ let package = Package(
     ],
     targets: [
         .systemLibrary(name: "CZlib", pkgConfig: "zlib", providers: [.apt(["zlib1g-dev"]), .brew(["zlib"])]),
-        .target(name: "TotalSegmentatorCore", dependencies: ["CZlib"], resources: [.process("Resources")]),
+        .systemLibrary(name: "CBLAS", pkgConfig: "blas", providers: [.apt(["libblas-dev"])]),
+        .target(name: "TotalSegmentatorCore", dependencies: ["CZlib", .target(name: "CBLAS", condition: .when(platforms: [.linux]))],
+                resources: [.process("Resources")], linkerSettings: [.linkedFramework("Accelerate", .when(platforms: [.macOS]))]),
         .executableTarget(name: "TotalSegmentatorRPC", dependencies: ["TotalSegmentatorCore"])
     ],
     swiftLanguageVersions: [.v5]

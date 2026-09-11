@@ -1,0 +1,63 @@
+{
+  "status": "partial_migration_functional_exported_model_pipeline",
+  "version": "0.2.0-swift-experimental",
+  "date": "2026-09-10",
+  "reference_repository": "ThalesMMS/TotalSegmentator-OsiriX-Horos-Plugin-dev",
+  "reference_commit": "b9e0de67059799e93e63a9f09bbfd99a300312d9",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.35-x86_64-with-glibc2.41",
+  "swift": "Swift version 6.2.1 (swift-6.2.1-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pytest": "9.0.2",
+    "torch": "2.10.0+cpu",
+    "safetensors": "0.7.0",
+    "scikit-image": "0.26.0"
+  },
+  "absent_dependencies": [
+    "nibabel",
+    "pydicom",
+    "nnunetv2",
+    "dynamic-network-architectures"
+  ],
+  "build_configuration": "debug",
+  "build_exit": 0,
+  "test_exit": 0,
+  "executed_tests": {
+    "tests": 414,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "original_test_cases": 13,
+  "custom_test_cases": 401,
+  "added_test_cases_this_continuation": 242,
+  "swift_source_files": 27,
+  "swift_source_lines": 2703,
+  "full_upstream_suite_executed": false,
+  "real_totalsegmentator_weights_exported": false,
+  "clinical_inference_executed": false,
+  "full_plugin_runtime_2_18_0_parity_verified": false,
+  "macos_build_executed": false,
+  "horos_osirix_integration_executed": false,
+  "python_nifti_object_interop": "fake objects only; nibabel absent",
+  "nnunet_export_validation": "real PyTorch state/graph; predictor-shaped fixture; official checkpoint initialization not executed",
+  "dicom_validation": "independently constructed Part10 fixtures, not scanner/pydicom corpus",
+  "synthetic_unet_logits_max_absolute_error": 2.93718894e-07,
+  "synthetic_unet_full_pipeline_exact_mask_cases": 6,
+  "axis_permutation_flip_cases": 48,
+  "native_dicom_test_cases": 60,
+  "clinical_equivalence_claimed": false,
+  "runtime_gpu_backend": false,
+  "remote_repository_writes": false,
+  "note": "13 unchanged original cases plus custom tests; six original GPU-selection tests use mocks. Historical validation is in validation/previous.",
+  "clean_build_exit": 0,
+  "clean_test_exit": 0,
+  "clean_executed_tests": {
+    "tests": 414,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+}

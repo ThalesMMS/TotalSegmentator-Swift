@@ -27,10 +27,21 @@ def executable() -> Path:
     raise FileNotFoundError(f"Build the native backend first: swift build --package-path '{ROOT}' -c release")
 
 
+def _json_representation(value):
+    # nibabel returns NumPy scalars for pixdim; serialize representations, not algorithms.
+    if isinstance(value, np.generic):
+        return value.item()
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+    if isinstance(value, os.PathLike):
+        return os.fspath(value)
+    raise TypeError(f"Unsupported RPC JSON representation: {type(value).__name__}")
+
+
 def call(operation: str, **arguments):
     request = {"protocol": 1, "id": 1, "operation": operation, **arguments}
     result = subprocess.run(
-        [str(executable())], input=json.dumps(request, allow_nan=False)+"\n",
+        [str(executable())], input=json.dumps(request, allow_nan=False, default=_json_representation)+"\n",
         text=True, capture_output=True, timeout=float(os.environ.get("TS_SWIFT_TIMEOUT", "120")),
         check=False,
     )

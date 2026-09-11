@@ -19,7 +19,7 @@ public enum Cropping {
               marginMM.allSatisfy({ $0 >= 0 && $0.isFinite }) else { throw TSError.invalid("Invalid crop mask/margins") }
         let spacing = volume.affine.spacing
         guard spacing.allSatisfy({ $0 > 0 }) else { throw TSError.invalid("Invalid voxel spacing") }
-        let addon = (0..<3).map { Int(marginMM[$0] / spacing[$0]) }
+        let addon = (0..<3).map { Int(min(Double(mask.shape[$0]),marginMM[$0] / spacing[$0])) }
         let bounds = try boundingBox(mask, outsideValue: 0, addon: addon)
         return (try volume.cropped(bounds), bounds)
     }

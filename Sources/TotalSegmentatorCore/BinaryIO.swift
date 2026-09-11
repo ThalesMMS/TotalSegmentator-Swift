@@ -48,6 +48,38 @@ public enum BinaryIO {
         }
         return output
     }
+    /// RFC1951 stream, used by ZIP and Deflated Explicit VR Little Endian DICOM.
+    public static func inflateRaw(_ input: Data, limit: Int, allowNullPadding: Bool = false) throws -> Data {
+        guard input.count <= Int(UInt32.max), limit > 0 else { throw TSError.io("Invalid raw deflate limits") }
+        var stream = z_stream()
+        guard inflateInit2_(&stream,-15,ZLIB_VERSION,Int32(MemoryLayout<z_stream>.size)) == Z_OK else {
+            throw TSError.io("Cannot initialize raw deflate decoder")
+        }
+        defer { inflateEnd(&stream) }
+        var result = Data()
+        try input.withUnsafeBytes { source in
+            stream.next_in = UnsafeMutablePointer(mutating:source.bindMemory(to:Bytef.self).baseAddress)
+            stream.avail_in = uInt(input.count)
+            var status: Int32 = Z_OK
+            repeat {
+                var buffer = [UInt8](repeating:0,count:65536)
+                status = buffer.withUnsafeMutableBufferPointer { target in
+                    stream.next_out = target.baseAddress; stream.avail_out = uInt(target.count)
+                    return inflate(&stream,Z_NO_FLUSH)
+                }
+                guard status == Z_OK || status == Z_STREAM_END else { throw TSError.io("Invalid/truncated raw deflate stream") }
+                let count = buffer.count-Int(stream.avail_out)
+                guard count <= limit-result.count else { throw TSError.io("Raw deflate output exceeds safety limit") }
+                result.append(contentsOf:buffer.prefix(count))
+                if status == Z_OK && count == 0 && stream.avail_in == 0 { throw TSError.io("Truncated raw deflate stream") }
+            } while status != Z_STREAM_END
+            let extra = Int(stream.avail_in)
+            guard extra == 0 || (allowNullPadding && extra == 1 && input.last == 0) else {
+                throw TSError.io("Trailing bytes after raw deflate stream")
+            }
+        }
+        return result
+    }
     public static func gzip(_ input: Data) throws -> Data {
         guard input.count <= Int(UInt32.max) else { throw TSError.io("Input too large for this gzip encoder") }
         var stream = z_stream()

@@ -26,6 +26,30 @@ def _positive_three(values, label, integer=False):
 
 
 def resampling_settings(configuration: dict, name: str) -> dict:
+    if configuration.get(name) == 'resample_torch_fornnunet':
+        kwargs = dict(configuration.get(name+'_kwargs', {}))
+        allowed = {'is_seg','num_threads','device','memefficient_seg_resampling','force_separate_z',
+                   'separate_z_anisotropy_threshold','mode','aniso_axis_mode'}
+        if set(kwargs)-allowed:
+            raise NotImplementedError(f'Unsupported {name} parameters: {sorted(set(kwargs)-allowed)}')
+        if kwargs.get('is_seg', False) is not False:
+            raise NotImplementedError('Data/logit resampling must use is_seg=False')
+        if kwargs.get('device', 'cpu') not in ('cpu', None):
+            raise NotImplementedError('Only CPU torch resampling has been validated')
+        force = kwargs.get('force_separate_z', None)
+        if force is not None and type(force) is not bool:
+            raise ValueError('force_separate_z must be boolean or null')
+        threshold = kwargs.get('separate_z_anisotropy_threshold', 3.)
+        if not isinstance(threshold, (float,int)) or not math.isfinite(threshold) or threshold <= 0:
+            raise ValueError('Invalid anisotropy threshold')
+        mode = kwargs.get('mode', 'linear'); axis_mode = kwargs.get('aniso_axis_mode', 'nearest-exact')
+        if mode not in ('linear','nearest','nearest-exact') or axis_mode not in ('linear','nearest','nearest-exact'):
+            raise NotImplementedError('Unsupported torch interpolation mode')
+        efficient = kwargs.get('memefficient_seg_resampling', False)
+        if type(efficient) is not bool: raise ValueError('memefficient_seg_resampling must be boolean')
+        return {'backend':'torch','mode':mode,'aniso_axis_mode':axis_mode,'memefficient_seg_resampling':efficient,
+                'order':1,'order_z':0,'separate_z':'auto' if force is None else ('always' if force else 'never'),
+                'anisotropy_threshold':threshold}
     if configuration.get(name) != 'resample_data_or_seg_to_shape':
         raise NotImplementedError(f'{name}: only resample_data_or_seg_to_shape has a validated native implementation')
     kwargs = dict(configuration.get(name+'_kwargs', {}))

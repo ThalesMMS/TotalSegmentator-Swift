@@ -3,6 +3,7 @@ import Foundation
 public struct DICOMSeriesResult {
     public let volume: Volume
     public let provenance: [String:Any]
+    public let references: [DICOMReferenceSlice]
 }
 
 public enum DICOMSeries {
@@ -49,6 +50,9 @@ public enum DICOMSeries {
         let length = sqrt(dot(crossProduct,crossProduct))
         let normal = crossProduct.map { $0/length }
         for slice in slices {
+            for tag: UInt32 in [0x00100010,0x00100020,0x00100030,0x00100040] {
+                guard try slice.file.textAttribute(tag) == first.file.textAttribute(tag) else { throw TSError.invalid("DICOM source patient identity differs between slices") }
+            }
             guard slice.series == first.series, slice.study == first.study, slice.frame == first.frame,
                   slice.sopClass == first.sopClass else { throw TSError.invalid("DICOM folder mixes series/studies/frames of reference or SOP classes") }
             guard slice.rows == first.rows, slice.columns == first.columns,
@@ -83,12 +87,14 @@ public enum DICOMSeries {
             affine[axis,3] = origin[axis]*ras
         }
         return DICOMSeriesResult(volume:Volume(data:volume,affine:affine),provenance:[
-            "format":"classic-dicom-little-endian","series_instance_uid":first.series,
+            "format":"classic-dicom","series_instance_uid":first.series,
             "study_instance_uid":first.study,"frame_of_reference_uid":first.frame,
             "sop_instance_uids":slices.map(\.instance),"slice_count":slices.count,
             "transfer_syntaxes":Array(Set(slices.map { $0.file.transferSyntax })).sorted(),
             "geometry_policy":"physical-plane sort; uniform orthogonal spacing required; LPS to RAS",
-            "patient_names_included":false])
+            "patient_names_included":false], references:slices.map {
+                DICOMReferenceSlice(file:$0.file,position:$0.position,orientation:$0.orientation,spacing:$0.spacing,
+                    rows:$0.rows,columns:$0.columns,instance:$0.instance,series:$0.series,study:$0.study,frame:$0.frame,sopClass:$0.sopClass) })
     }
     private static func readSlice(_ url: URL) throws -> Slice {
         let file = try DICOMFile(url:url)
@@ -132,17 +138,15 @@ public enum DICOMSeries {
         let high = try file.integers(0x00280102), representation = try file.integers(0x00280103)
         guard [8,16].contains(allocated), stored > 0, stored <= allocated, high == stored-1,
               [0,1].contains(representation) else { throw TSError.unsupported("Unsupported DICOM bit depth/high bit/pixel representation") }
-        guard let range = file.ranges[0x7fe00010] else { throw TSError.invalid("DICOM PixelData missing") }
-        let width = allocated/8, count = slice.rows*slice.columns, length = count*width
-        guard range.count == length+(length%2) else { throw TSError.invalid("DICOM PixelData byte count does not match matrix") }
-        if length%2 == 1, file.bytes[range.upperBound-1] != 0 { throw TSError.invalid("Nonzero DICOM PixelData padding byte") }
+        let width = allocated/8, count = slice.rows*slice.columns
+        let (pixelData,little) = try file.pixelData(count:count,columns:slice.columns,allocated:allocated)
         let slope = try file.decimals(0x00281053,count:1,default:"1")[0]
         let intercept = try file.decimals(0x00281052,count:1,default:"0")[0]
         guard slope != 0 else { throw TSError.invalid("DICOM RescaleSlope cannot be zero") }
         let mask = (1<<stored)-1, sign = 1<<(stored-1)
         var output = [Double](repeating:0,count:count)
         for i in 0..<count {
-            let raw = try DICOMFile.unsigned(file.bytes,range.lowerBound+i*width,width) & mask
+            let raw = Int(try BinaryIO.integer(pixelData,i*width,width,littleEndian:little)) & mask
             let value = representation == 1 && raw & sign != 0 ? raw-(1<<stored) : raw
             let rescaled = Double(value)*slope+intercept
             guard rescaled.isFinite, Float(rescaled).isFinite else { throw TSError.invalid("DICOM rescaled pixel is not finite float32") }

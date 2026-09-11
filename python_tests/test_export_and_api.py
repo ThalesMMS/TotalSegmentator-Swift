@@ -169,7 +169,7 @@ def test_api_file_input_environment_bundle_and_skip_saving(fake_nibabel,monkeypa
 
 
 @pytest.mark.parametrize('flag,value',[('preview',True),('radiomics',True),('force_split',True),('body_seg',True),
-    ('test',1),('license_number','anything'),('output_type','dicom'),('v1_order',True),('higher_order_resampling',True),
+    ('test',1),('license_number','anything'),('output_type','unsupported-format'),('v1_order',True),('higher_order_resampling',True),
     ('device','gpu'),('device','mps'),('nr_thr_resamp',0)])
 def test_api_rejects_unimplemented_flags_before_inference(tmp_path,flag,value):
     from totalsegmentator.python_api import totalsegmentator

@@ -1,67 +1,71 @@
 import Foundation
 
 /// Deliberately bounded PS3.10 reader: classic CT/MR, native 8/16-bit pixels,
-/// Explicit/Implicit VR Little Endian. It is not a general DICOM implementation.
+/// Explicit/Implicit LE, Explicit BE, Deflated Explicit LE and monochrome RLE Lossless. It is not a general DICOM implementation.
 public struct DICOMFile {
     let bytes: Data
     let ranges: [UInt32:Range<Int>]
     public let transferSyntax: String
     public let explicitVR: Bool
+    public let littleEndian: Bool
+    let fragments: [Range<Int>]?
     public init(url: URL) throws {
         let size = try url.resourceValues(forKeys:[.fileSizeKey]).fileSize ?? 0
         guard size >= 132, size <= 512*1024*1024 else { throw TSError.invalid("DICOM file size outside supported range") }
-        let data = try Data(contentsOf:url,options:.mappedIfSafe)
+        var data = try Data(contentsOf:url,options:.mappedIfSafe)
         guard data.count >= 132, Array(data[128..<132]) == [68,73,67,77] else {
             throw TSError.unsupported("DICOM input requires a Part 10 DICM header; raw datasets are not guessed")
         }
         var cursor = 132, fields = [UInt32:Range<Int>]()
+        var parser = DICOMParser(data:data)
         while cursor < data.count {
             let group = try Self.unsigned(data,cursor,2)
             if group != 2 { break }
-            let item = try Self.element(data,&cursor,explicit:true)
+            let item = try parser.element(&cursor,explicit:true,little:true)
             guard fields.updateValue(item.range,forKey:item.tag) == nil else { throw TSError.invalid("Duplicate DICOM meta tag") }
         }
         guard let syntaxRange = fields[0x00020010], let syntaxText = String(data:data.subdata(in:syntaxRange),encoding:.ascii) else {
             throw TSError.invalid("DICOM TransferSyntaxUID is required")
         }
         let syntax = syntaxText.trimmingCharacters(in:CharacterSet(charactersIn:" \0"))
-        guard ["1.2.840.10008.1.2","1.2.840.10008.1.2.1"].contains(syntax) else {
-            throw TSError.unsupported("Only native Explicit/Implicit VR Little Endian is implemented; compressed/deflated/big-endian DICOM rejected")
+        let supported = ["1.2.840.10008.1.2","1.2.840.10008.1.2.1","1.2.840.10008.1.2.2",
+                         "1.2.840.10008.1.2.1.99","1.2.840.10008.1.2.5"]
+        guard supported.contains(syntax) else { throw TSError.unsupported("DICOM transfer syntax not implemented: \(syntax)") }
+        let explicit = syntax != "1.2.840.10008.1.2", little = syntax != "1.2.840.10008.1.2.2"
+        if syntax == "1.2.840.10008.1.2.1.99" {
+            let decoded = try BinaryIO.inflateRaw(Data(data[cursor...]),limit:512*1024*1024,allowNullPadding:true)
+            data = Data(data[..<cursor])+decoded
+            parser = DICOMParser(data:data)
         }
-        let explicit = syntax == "1.2.840.10008.1.2.1"
-        var count = 0
+        var pixelFragments: [Range<Int>]?
         while cursor < data.count {
-            count += 1
-            guard count < 100000 else { throw TSError.invalid("Excessive DICOM element count") }
-            let item = try Self.element(data,&cursor,explicit:explicit)
+            let item = try parser.element(&cursor,explicit:explicit,little:little,encapsulation:syntax == "1.2.840.10008.1.2.5")
             guard fields.updateValue(item.range,forKey:item.tag) == nil else { throw TSError.invalid("Duplicate DICOM dataset tag") }
+            if item.tag == 0x7fe00010 { pixelFragments = item.fragments }
+        }
+        if syntax == "1.2.840.10008.1.2.5", fields[0x7fe00010] != nil, pixelFragments == nil {
+            throw TSError.invalid("RLE transfer syntax requires encapsulated PixelData")
         }
         bytes = data; ranges = fields; transferSyntax = syntax; explicitVR = explicit
+        littleEndian = little; fragments = pixelFragments
     }
-    private static func element(_ data: Data, _ cursor: inout Int, explicit: Bool) throws -> (tag:UInt32,range:Range<Int>) {
-        let group = try unsigned(data,cursor,2), element = try unsigned(data,cursor+2,2)
-        guard group != 0xfffe else { throw TSError.unsupported("Unexpected DICOM sequence item at dataset level") }
-        var length: Int, header: Int
-        if explicit {
-            guard cursor+8 <= data.count else { throw TSError.invalid("Truncated DICOM element") }
-            let vr = String(decoding:data[cursor+4..<cursor+6],as:UTF8.self)
-            let all: Set<String> = ["AE","AS","AT","CS","DA","DS","DT","FD","FL","IS","LO","LT","OB","OD","OF","OL","OV","OW","PN","SH","SL","SQ","SS","ST","SV","TM","UC","UI","UL","UN","UR","US","UT","UV"]
-            guard all.contains(vr) else { throw TSError.invalid("Invalid Explicit VR DICOM element") }
-            let long: Set<String> = ["OB","OD","OF","OL","OV","OW","SQ","SV","UC","UN","UR","UT","UV"]
-            if long.contains(vr) {
-                guard try unsigned(data,cursor+6,2) == 0 else { throw TSError.invalid("Nonzero DICOM reserved bytes") }
-                header = 12; length = try unsigned(data,cursor+8,4)
-            } else { header = 8; length = try unsigned(data,cursor+6,2) }
-        } else { header = 8; length = try unsigned(data,cursor+4,4) }
-        guard length != 0xffffffff else {
-            throw TSError.unsupported("Undefined-length sequences/pixel encapsulation are not supported by this bounded reader")
+    public func pixelData(count: Int, columns: Int, allocated: Int) throws -> (Data,Bool) {
+        guard let range = ranges[0x7fe00010] else { throw TSError.invalid("DICOM PixelData missing") }
+        if let fragments {
+            guard transferSyntax == "1.2.840.10008.1.2.5", fragments.count == 2 else {
+                throw TSError.unsupported("Classic RLE input requires one frame in one fragment")
+            }
+            let offsets = fragments[0]
+            guard try offsets.isEmpty || (offsets.count == 4 && BinaryIO.integer(bytes,offsets.lowerBound,4) == 0) else {
+                throw TSError.invalid("Invalid single-frame RLE basic offset table")
+            }
+            let pixels = try DICOMRLE.decode(bytes.subdata(in:fragments[1]),pixels:count,columns:columns,allocated:allocated)
+            return (pixels,true)
         }
-        guard length % 2 == 0, cursor <= data.count-header, length <= data.count-cursor-header else {
-            throw TSError.invalid("Truncated or odd-length DICOM value")
-        }
-        let range = cursor+header..<cursor+header+length
-        cursor = range.upperBound
-        return (UInt32(group)<<16 | UInt32(element),range)
+        let length = count*(allocated/8)
+        guard range.count == length+(length%2) else { throw TSError.invalid("DICOM PixelData byte count does not match matrix") }
+        if length%2 == 1, bytes[range.upperBound-1] != 0 { throw TSError.invalid("Nonzero DICOM PixelData padding byte") }
+        return (bytes.subdata(in:range.lowerBound..<range.lowerBound+length),littleEndian)
     }
     static func unsigned(_ data: Data, _ start: Int, _ count: Int) throws -> Int {
         guard start >= 0, count > 0, start <= data.count-count else { throw TSError.invalid("Truncated DICOM integer") }
@@ -85,7 +89,7 @@ public struct DICOMFile {
     }
     public func integers(_ tag: UInt32) throws -> Int {
         guard let range = ranges[tag], range.count == 2 else { throw TSError.invalid("Missing/invalid DICOM US value") }
-        return try Self.unsigned(bytes,range.lowerBound,2)
+        return Int(try BinaryIO.integer(bytes,range.lowerBound,2,littleEndian:tag >> 16 == 2 ? true : littleEndian))
     }
     public func decimals(_ tag: UInt32, count: Int, default fallback: String? = nil) throws -> [Double] {
         let parts = try string(tag,default:fallback).split(separator:"\\",omittingEmptySubsequences:false)

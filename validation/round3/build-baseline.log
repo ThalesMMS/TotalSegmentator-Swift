@@ -1,0 +1,39 @@
+Building for debugging...
+[0/8] Copying labels.json
+[1/8] Write sources
+[3/8] Write swift-version--1BA0962812E73E12.txt
+[5/23] Emitting module TotalSegmentatorCore
+[6/36] Compiling TotalSegmentatorCore BinaryIO.swift
+[7/36] Compiling TotalSegmentatorCore Cropping.swift
+[8/36] Compiling TotalSegmentatorCore DICOMFile.swift
+[9/36] Compiling TotalSegmentatorCore DICOMSeries.swift
+[10/36] Compiling TotalSegmentatorCore Errors.swift
+[11/36] Compiling TotalSegmentatorCore Geometry.swift
+[12/36] Compiling TotalSegmentatorCore GraphModel.swift
+[13/36] Compiling TotalSegmentatorCore LabelCatalog.swift
+[14/36] Compiling TotalSegmentatorCore Morphology.swift
+[15/36] Compiling TotalSegmentatorCore NIfTI.swift
+[16/36] Compiling TotalSegmentatorCore NNUNetResampling.swift
+[17/36] Compiling TotalSegmentatorCore NeuralKernels.swift
+[18/36] Compiling TotalSegmentatorCore PipelineRPC.swift
+[19/36] Compiling TotalSegmentatorCore Preprocessing.swift
+[20/36] Compiling TotalSegmentatorCore ROIProjection.swift
+[21/36] Compiling TotalSegmentatorCore RPC.swift
+[22/36] Compiling TotalSegmentatorCore Resampling.swift
+[23/36] Compiling TotalSegmentatorCore SHA256.swift
+[24/36] Compiling TotalSegmentatorCore SafeTensors.swift
+[25/36] Compiling TotalSegmentatorCore SegmentationCLI.swift
+[26/36] Compiling TotalSegmentatorCore SegmentationOutput.swift
+[27/36] Compiling TotalSegmentatorCore SegmentationPipeline.swift
+[28/36] Compiling TotalSegmentatorCore SlidingWindow.swift
+[29/36] Compiling TotalSegmentatorCore Statistics.swift
+[30/36] Compiling TotalSegmentatorCore TaskBundle.swift
+[31/36] Compiling TotalSegmentatorCore Tensor.swift
+[32/36] Compiling TotalSegmentatorCore resource_bundle_accessor.swift
+[33/37] Wrapping AST for TotalSegmentatorCore for debugging
+[35/39] Compiling TotalSegmentatorRPC main.swift
+[36/39] Emitting module TotalSegmentatorRPC
+[37/40] Wrapping AST for TotalSegmentatorRPC for debugging
+[38/40] Write Objects.LinkFileList
+[39/40] Linking ts-swift
+Build complete! (18.58s)

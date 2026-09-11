@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="52" time="2.520" timestamp="2026-09-10T22:15:16.052406+00:00" hostname="localhost"><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&lt;-uint8]" time="0.043" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&lt;-int8]" time="0.016" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&lt;-int16]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&lt;-uint16]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&lt;-int32]" time="0.018" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&lt;-uint32]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&lt;-float32]" time="0.014" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&lt;-float64]" time="0.014" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&gt;-uint8]" time="0.014" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&gt;-int8]" time="0.014" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&gt;-int16]" time="0.012" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&gt;-uint16]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&gt;-int32]" time="0.016" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&gt;-uint32]" time="0.015" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&gt;-float32]" time="0.016" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[False-&gt;-float64]" time="0.016" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&lt;-uint8]" time="0.014" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&lt;-int8]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&lt;-int16]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&lt;-uint16]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&lt;-int32]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&lt;-uint32]" time="0.014" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&lt;-float32]" time="0.041" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&lt;-float64]" time="0.020" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&gt;-uint8]" time="0.017" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&gt;-int8]" time="0.019" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&gt;-int16]" time="0.014" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&gt;-uint16]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&gt;-int32]" time="0.016" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&gt;-uint32]" time="0.014" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&gt;-float32]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_read_real_nibabel_scalar_files_and_scaling[True-&gt;-float64]" time="0.019" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_nibabel_qform_sform_and_centered_fallback[False-qform]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_nibabel_qform_sform_and_centered_fallback[False-sform]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_nibabel_qform_sform_and_centered_fallback[False-fallback]" time="0.016" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_nibabel_qform_sform_and_centered_fallback[True-qform]" time="0.012" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_nibabel_qform_sform_and_centered_fallback[True-sform]" time="0.012" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_nibabel_qform_sform_and_centered_fallback[True-fallback]" time="0.013" /><testcase classname="python_tests.test_nibabel_interop" name="test_native_nifti_write_read_by_real_nibabel_with_xml[uint8]" time="0.023" /><testcase classname="python_tests.test_nibabel_interop" name="test_native_nifti_write_read_by_real_nibabel_with_xml[int8]" time="0.026" /><testcase classname="python_tests.test_nibabel_interop" name="test_native_nifti_write_read_by_real_nibabel_with_xml[int16]" time="0.023" /><testcase classname="python_tests.test_nibabel_interop" name="test_native_nifti_write_read_by_real_nibabel_with_xml[uint16]" time="0.022" /><testcase classname="python_tests.test_nibabel_interop" name="test_native_nifti_write_read_by_real_nibabel_with_xml[int32]" time="0.022" /><testcase classname="python_tests.test_nibabel_interop" name="test_native_nifti_write_read_by_real_nibabel_with_xml[uint32]" time="0.025" /><testcase classname="python_tests.test_nibabel_interop" name="test_native_nifti_write_read_by_real_nibabel_with_xml[float32]" time="0.024" /><testcase classname="python_tests.test_nibabel_interop" name="test_native_nifti_write_read_by_real_nibabel_with_xml[float64]" time="0.024" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_api_image_and_disk_roundtrip_statistics" time="0.047" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_nibabel_crop_uncrop_and_orientation_adapters" time="0.035" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_nibabel_adapter_exports_native_dicom_without_rt_utils[rtstruct]" time="0.036" /><testcase classname="python_tests.test_nibabel_interop" name="test_real_nibabel_adapter_exports_native_dicom_without_rt_utils[dicom_seg]" time="0.031" /><testcase classname="python_tests.test_nibabel_interop" name="test_native_resampling_matches_scipy_through_real_nibabel" time="0.001"><failure message="TypeError: Object of type float32 is not JSON serializable">def test_native_resampling_matches_scipy_through_real_nibabel():
+        import totalsegmentator.resampling as r
+        # Existing upstream unit tests patch the module's nib property; reload uses the actual dependency here.
+        importlib.reload(r)
+        data=np.random.default_rng(55).normal(size=(5,6,7)).astype(np.float32)
+        a=np.diag([1.,1.5,2.,1.]);image=nib.Nifti1Image(data,a)
+&gt;       result=r.change_spacing(image,new_spacing=[1.,1.,1.],order=3)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+python_tests/test_nibabel_interop.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+adapters/totalsegmentator/resampling.py:81: in change_spacing
+    plan = call("spacing_plan", affine=np.asarray(img_in.affine).tolist(), spacing=spacing,
+adapters/totalsegmentator/_native.py:33: in call
+    [str(executable())], input=json.dumps(request, allow_nan=False)+"\n",
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/json/__init__.py:238: in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+/usr/lib/python3.13/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/json/encoder.py:261: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;json.encoder.JSONEncoder object at 0x7fe4fd25ce50&gt;, o = np.float32(1.0)
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+&gt;       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type float32 is not JSON serializable
+
+/usr/lib/python3.13/json/encoder.py:180: TypeError</failure></testcase><testcase classname="python_tests.upstream.test_dicom_io_volumetric_roi_projection.VolumetricROIProjectionTests" name="test_generates_axial_sagittal_and_coronal_projected_masks" time="0.016" /></testsuite></testsuites>

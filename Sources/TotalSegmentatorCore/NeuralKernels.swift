@@ -8,7 +8,7 @@ public enum NeuralKernels {
             throw TSError.invalid("Expected three \(positive ? "positive" : "nonnegative") parameters")
         }
     }
-    public static func convolution(_ x: Tensor, weight: Tensor, bias: Tensor? = nil,
+    public static func referenceConvolution(_ x: Tensor, weight: Tensor, bias: Tensor? = nil,
                                    stride: [Int] = [1,1,1], padding: [Int] = [0,0,0], dilation: [Int] = [1,1,1],
                                    groups: Int = 1, transposed: Bool = false, outputPadding: [Int] = [0,0,0],
                                    cancellation: CancellationToken? = nil) throws -> Tensor {
