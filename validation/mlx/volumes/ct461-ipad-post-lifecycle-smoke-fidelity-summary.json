@@ -1,0 +1,60 @@
+{
+  "appExecutableSHA256": "fbc81a175b222ff8fcccb3b3f5f851b6bfdaef2647b67ec85d96d38a073008b4",
+  "buildScope": "One completed anatomical smoke after the import-intent and thermal-policy changes. This report does not repeat or inherit the earlier three-cold/ten-warm resource protocol.",
+  "caseAlias": "CT-461-A",
+  "clinicalValidation": false,
+  "comparisonSourceChecksums": {
+    "tools/mlx_compare_segmentations.py": "71f5b8bd8aaa9e7a80baa2190a4aeb6c7e1056cf502311536ed16e58d1314b49"
+  },
+  "datasetID": 297,
+  "differentVoxels": 18264,
+  "exportedRunCount": 1,
+  "fold": 0,
+  "format": "ts-mlx-sanitized-viewer-post-lifecycle-smoke-fidelity-v1",
+  "freshNormalizedExportCount": 0,
+  "geometryGate": {
+    "affineAbsoluteTolerance": 1e-05,
+    "affineRelativeTolerance": 0,
+    "sameShapeRequired": true
+  },
+  "labelAgreement": 0.9998488684796977,
+  "labelsBitwiseEqualToMeasuredProtocolFP16": true,
+  "maximumASDMM": 0.04842969137212015,
+  "maximumHD95MM": 0.0,
+  "minimumDiceForReferenceAtLeast100Voxels": 0.9951023714832817,
+  "nativeExecution": {
+    "accumulation": "referenceFloat16",
+    "networkPrecision": "fp16",
+    "weightsSHA256": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+  },
+  "networkPrecision": "fp16",
+  "normalizedEvidenceScope": "The normalized file is the preserved initial physical capture, not a fresh preprocessing export from this executable. Its earlier bitwise comparison is linked for context only.",
+  "originalGridGeometryChecked": true,
+  "passed": true,
+  "patchCount": 8,
+  "physicalVisualAlignmentValidated": false,
+  "platform": "iPadOS / MLX Metal",
+  "priorMeasuredProtocolExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+  "priorNormalizedEvidenceReport": "validation/mlx/volumes/ct461-ipad-fidelity-summary.json",
+  "privateSourceContentIncluded": false,
+  "recordedAtUTC": "2026-09-11T05:27:44.322350+00:00",
+  "reference": {
+    "accumulatorDType": "float16",
+    "backend": "PyTorch CPU / nnunetv2 2.6.2",
+    "checkpointSHA256": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac",
+    "datasetSHA256": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+    "networkDType": "float32",
+    "plansSHA256": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1",
+    "threads": 2,
+    "upstreamCommit": "a0d35d5996a9c096caed4184cededdbf2ede5268"
+  },
+  "thresholds": {
+    "allowVanishedReferenceStructures": false,
+    "labelAgreement": 0.995,
+    "minimumForegroundDice": 0.99,
+    "minimumReferenceVoxelsForDiceGate": 100
+  },
+  "tta": false,
+  "vanishedReferenceStructureCount": 0,
+  "warmCallLabelRepeatabilityValidated": false
+}

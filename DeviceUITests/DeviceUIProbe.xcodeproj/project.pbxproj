@@ -1,0 +1,26 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+ B00000000000000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = NO; LastUpgradeCheck = 2660;}; buildConfigurationList = B00000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base); mainGroup = B00000000000000000000003; productRefGroup = B00000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (B00000000000000000000005);};
+ B00000000000000000000002 = {isa = XCConfigurationList; buildConfigurations = (B00000000000000000000010, B00000000000000000000011); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug;};
+ B00000000000000000000003 = {isa = PBXGroup; children = (B00000000000000000000006, B00000000000000000000004); sourceTree = "<group>";};
+ B00000000000000000000004 = {isa = PBXGroup; children = (B00000000000000000000007); name = Products; sourceTree = "<group>";};
+ B00000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = B00000000000000000000008; buildPhases = (B00000000000000000000009, B0000000000000000000000A, B0000000000000000000000B); buildRules = (); dependencies = (); name = DeviceUIProbe; productName = DeviceUIProbe; productReference = B00000000000000000000007; productType = "com.apple.product-type.bundle.ui-testing";};
+ B00000000000000000000006 = {isa = PBXGroup; children = (B0000000000000000000000C); path = Sources; sourceTree = "<group>";};
+ B00000000000000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DeviceUIProbe.xctest; sourceTree = BUILT_PRODUCTS_DIR;};
+ B00000000000000000000008 = {isa = XCConfigurationList; buildConfigurations = (B00000000000000000000012, B00000000000000000000013); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug;};
+ B00000000000000000000009 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (B0000000000000000000000D); runOnlyForDeploymentPostprocessing = 0;};
+ B0000000000000000000000A = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ B0000000000000000000000B = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+ B0000000000000000000000C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceUIProbe.swift; sourceTree = "<group>";};
+ B0000000000000000000000D = {isa = PBXBuildFile; fileRef = B0000000000000000000000C;};
+ B00000000000000000000010 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 6.0; DEBUG_INFORMATION_FORMAT = dwarf; SWIFT_OPTIMIZATION_LEVEL = "-Onone";}; name = Debug;};
+ B00000000000000000000011 = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SWIFT_VERSION = 6.0; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_OPTIMIZATION_LEVEL = "-O";}; name = Release;};
+ B00000000000000000000012 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = org.totalsegmentator.device-ui-probe; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug;};
+ B00000000000000000000013 = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = org.totalsegmentator.device-ui-probe; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release;};
+ };
+ rootObject = B00000000000000000000001;
+}

@@ -1,0 +1,127 @@
+{
+  "captureState": {
+    "applicationState": 1,
+    "scenes": [
+      {
+        "activationState": 1,
+        "keyWindowCount": 1,
+        "windowCount": 1
+      }
+    ]
+  },
+  "captureStateMeaning": {
+    "applicationState": "inactive",
+    "sceneActivationState": "foregroundInactive"
+  },
+  "includedInOriginalPerformanceProtocol": false,
+  "interactiveForegroundViewerProven": false,
+  "labelsBitIdenticalToAcceptedPhysicalFP16": true,
+  "processes": [
+    {
+      "appExecutableSHA256": "fbc81a175b222ff8fcccb3b3f5f851b6bfdaef2647b67ec85d96d38a073008b4",
+      "configuration": "Release",
+      "csvStageSummary": {
+        "blending": {
+          "lastFootprintBytes": 517540048,
+          "observedDurationSeconds": 8.955001250142232,
+          "peakFootprintBytes": 1361119416,
+          "sampleCount": 659
+        },
+        "dicomDecode": {
+          "lastFootprintBytes": 62522232,
+          "observedDurationSeconds": 1.5980728333233856,
+          "peakFootprintBytes": 62522232,
+          "sampleCount": 33
+        },
+        "discard": {
+          "lastFootprintBytes": 641288136,
+          "observedDurationSeconds": 2.0035780416219495,
+          "peakFootprintBytes": 742885320,
+          "sampleCount": 43
+        },
+        "emptyApp": {
+          "lastFootprintBytes": 36848456,
+          "observedDurationSeconds": 3.0010908333351836,
+          "peakFootprintBytes": 38404960,
+          "sampleCount": 64
+        },
+        "examOpen": {
+          "lastFootprintBytes": 482035464,
+          "observedDurationSeconds": 4.652559916663449,
+          "peakFootprintBytes": 550061760,
+          "sampleCount": 100
+        },
+        "loadWeights": {
+          "lastFootprintBytes": 591857824,
+          "observedDurationSeconds": 0.2010405416949652,
+          "peakFootprintBytes": 591857824,
+          "sampleCount": 8
+        },
+        "overlay": {
+          "lastFootprintBytes": 683280328,
+          "observedDurationSeconds": 2.011881833372172,
+          "peakFootprintBytes": 788498376,
+          "sampleCount": 42
+        },
+        "patchInference": {
+          "lastFootprintBytes": 1361119416,
+          "observedDurationSeconds": 5.430314624856692,
+          "peakFootprintBytes": 2382235856,
+          "sampleCount": 124
+        },
+        "prepare": {
+          "lastFootprintBytes": 497420376,
+          "observedDurationSeconds": 0.6009177083033137,
+          "peakFootprintBytes": 497420376,
+          "sampleCount": 16
+        },
+        "restore": {
+          "lastFootprintBytes": 701581256,
+          "observedDurationSeconds": 0.4965533333015628,
+          "peakFootprintBytes": 701581256,
+          "sampleCount": 12
+        }
+      },
+      "durationSeconds": 28.95363762503257,
+      "gapsOver100Milliseconds": 0,
+      "hostXcode": "Xcode 26.6\nBuild version 17F113",
+      "inferenceStatus": "passed",
+      "maxGapMilliseconds": 50.77216663630679,
+      "metalDevice": "Apple M4 GPU",
+      "osVersion": "Version 27.0 (Build 24A5430a)",
+      "peakGiB": 2.2186300307512283,
+      "physicalMemoryBytes": 7732772864,
+      "postDiscardResidual": null,
+      "readFailures": 0,
+      "runs": [
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 463.70484161376953,
+          "firstInProcess": true,
+          "increaseMiB": 1808.1723098754883,
+          "iteration": 1,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2271.877151489258,
+          "pipelineSeconds": 15.48666633333778,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        }
+      ],
+      "sourceCommits": {
+        "core": "e0fb5632d6a39d8189e8b361b5900170e20c19d6",
+        "isis": "96cfed847573377cd602615ff53e65d0780adf7a"
+      },
+      "sourceHadUncommittedChanges": {
+        "core": true,
+        "isis": true
+      },
+      "stageTimingDefinition": "Sum of consecutive sample intervals attributed to the earlier row stage; boundary samples preserve transitions",
+      "status": "passed",
+      "writeFailures": 0
+    }
+  ],
+  "realDisplayScreenshotCaptured": false,
+  "schema": "ts-sanitized-ipad-post-lifecycle-smoke-v1",
+  "scope": "Full-volume regression smoke after thermal and import-intent guards; separate from the d57e cold/warm protocol"
+}

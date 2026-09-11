@@ -1,0 +1,11 @@
+{
+  "verifiedFiles": 64,
+  "patchSHA256": "815d84dc7e911fa6d068351b6cd7b0f2cf2bd9675e31eefb84c4ac4c566588cc",
+  "baseCommit": "724873fde543b75143788cc93dab2762e3e88ac9",
+  "indexBytesPreserved": {
+    "core": true,
+    "sourceFork": true,
+    "sourceOriginal": true
+  },
+  "scope": "Recreated pinned Git archive; git apply --check and apply passed; every changed file SHA-256 and executable mode matched. No build or runtime inferred."
+}

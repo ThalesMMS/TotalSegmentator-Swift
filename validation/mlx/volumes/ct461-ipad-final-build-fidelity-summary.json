@@ -1,0 +1,136 @@
+{
+  "buildScope": "Sampler, admission and cancellation update. The primary corpus contains three cold-process exports and the initial export of one process that subsequently ran ten additional warm calls. Two initial exports from lifecycle protocols are also compared. Masks from the ten subsequent warm calls were not exported; this fidelity report does not independently validate lifecycle transitions, warm-call label repeatability or resource gates.",
+  "caseAlias": "CT-461-A",
+  "clinicalValidation": false,
+  "coldProcessExportCount": 3,
+  "comparisonSourceChecksums": {
+    "tools/mlx_compare_segmentations.py": "71f5b8bd8aaa9e7a80baa2190a4aeb6c7e1056cf502311536ed16e58d1314b49",
+    "tools/mlx_compare_viewer_benchmark.py": "d97f240b5e56839566581f05cfb63327c1372b8c617ebcdb64df42268734e589"
+  },
+  "datasetID": 297,
+  "exportedRunCount": 6,
+  "fold": 0,
+  "format": "ts-mlx-sanitized-viewer-final-build-fidelity-v1",
+  "freshNormalizedExportCount": 0,
+  "geometryGate": {
+    "affineAbsoluteTolerance": 1e-05,
+    "affineRelativeTolerance": 0,
+    "sameShapeRequired": true
+  },
+  "lifecycleProtocolInitialExportCount": 2,
+  "nativeExecution": {
+    "accumulation": "referenceFloat16",
+    "networkPrecision": "fp16",
+    "weightsSHA256": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+  },
+  "networkPrecision": "fp16",
+  "normalizedEvidenceScope": "The initial physical input capture was bit-identical; these processes reused that file instead of exporting new prepared arrays.",
+  "passed": true,
+  "patchCount": 8,
+  "platform": "iPadOS / MLX Metal",
+  "primaryProtocolExportCount": 4,
+  "privateSourceContentIncluded": false,
+  "recordedAtUTC": "2026-09-11T05:08:49.262902+00:00",
+  "reference": {
+    "accumulatorDType": "float16",
+    "backend": "PyTorch CPU / nnunetv2 2.6.2",
+    "checkpointSHA256": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac",
+    "datasetSHA256": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+    "networkDType": "float32",
+    "plansSHA256": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1",
+    "threads": 2,
+    "upstreamCommit": "a0d35d5996a9c096caed4184cededdbf2ede5268"
+  },
+  "runs": [
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "differentVoxels": 18264,
+      "exportOrdinal": 1,
+      "labelAgreement": 0.9998488684796977,
+      "labelsBitwiseEqualToInitialPhysicalFP16": true,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.9951023714832817,
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "protocolCategory": "cold-process",
+      "vanishedReferenceStructureCount": 0
+    },
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "differentVoxels": 18264,
+      "exportOrdinal": 2,
+      "labelAgreement": 0.9998488684796977,
+      "labelsBitwiseEqualToInitialPhysicalFP16": true,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.9951023714832817,
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "protocolCategory": "lifecycle-protocol-initial-export",
+      "vanishedReferenceStructureCount": 0
+    },
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "differentVoxels": 18264,
+      "exportOrdinal": 3,
+      "labelAgreement": 0.9998488684796977,
+      "labelsBitwiseEqualToInitialPhysicalFP16": true,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.9951023714832817,
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "protocolCategory": "lifecycle-protocol-initial-export",
+      "vanishedReferenceStructureCount": 0
+    },
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "differentVoxels": 18264,
+      "exportOrdinal": 4,
+      "labelAgreement": 0.9998488684796977,
+      "labelsBitwiseEqualToInitialPhysicalFP16": true,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.9951023714832817,
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "protocolCategory": "cold-process",
+      "vanishedReferenceStructureCount": 0
+    },
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "differentVoxels": 18264,
+      "exportOrdinal": 5,
+      "labelAgreement": 0.9998488684796977,
+      "labelsBitwiseEqualToInitialPhysicalFP16": true,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.9951023714832817,
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "protocolCategory": "cold-process",
+      "vanishedReferenceStructureCount": 0
+    },
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "differentVoxels": 18264,
+      "exportOrdinal": 6,
+      "labelAgreement": 0.9998488684796977,
+      "labelsBitwiseEqualToInitialPhysicalFP16": true,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.9951023714832817,
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "protocolCategory": "warm-protocol-initial-export",
+      "vanishedReferenceStructureCount": 0
+    }
+  ],
+  "sharedNormalizedEvidence": {
+    "absoluteTolerance": 0.0,
+    "differentFloat32BitPatterns": 0,
+    "geometryChecked": true,
+    "maximumAbsoluteError": 0.0,
+    "meanAbsoluteError": 0.0,
+    "passed": true,
+    "voxelCount": 3479670
+  },
+  "thresholds": {
+    "allowVanishedReferenceStructures": false,
+    "labelAgreement": 0.995,
+    "minimumForegroundDice": 0.99,
+    "minimumReferenceVoxelsForDiceGate": 100
+  },
+  "tta": false,
+  "warmCallLabelRepeatabilityValidated": false,
+  "warmProtocolInitialExportCount": 1
+}

@@ -1,0 +1,117 @@
+{
+  "convertedFP32RoundTripForward": {
+    "finite": true,
+    "labelAgreement": 1.0,
+    "maxAbsoluteError": 0.0,
+    "meanAbsoluteError": 0.0
+  },
+  "files": {
+    "bottleneck": {
+      "bytes": 10240,
+      "dtype": "float32",
+      "file": "patch32-bottleneck.f32",
+      "layout": "NDHWC",
+      "sha256": "c16a5bc4ae3dd3f4d33976db13f366aac2219df3740ae19fcee5d4a9c6328e88",
+      "shape": [
+        1,
+        2,
+        2,
+        2,
+        320
+      ]
+    },
+    "decoder0": {
+      "bytes": 65536,
+      "dtype": "float32",
+      "file": "patch32-decoder0.f32",
+      "layout": "NDHWC",
+      "sha256": "1b649e9c397bcc0e186de122a59636f7e99aa476789b67fecb20bb83564177f5",
+      "shape": [
+        1,
+        4,
+        4,
+        4,
+        256
+      ]
+    },
+    "encoder0": {
+      "bytes": 4194304,
+      "dtype": "float32",
+      "file": "patch32-encoder0.f32",
+      "layout": "NDHWC",
+      "sha256": "584e6aa68490ea376590077c5330cf8670ad4986a65447162e2d0f9175406bb4",
+      "shape": [
+        1,
+        32,
+        32,
+        32,
+        32
+      ]
+    },
+    "input": {
+      "bytes": 131072,
+      "dtype": "float32",
+      "file": "patch32-input.f32",
+      "layout": "NDHWC",
+      "sha256": "1bd41b364a3d72b7d9feb4988ed43022b5cad001d893a0cba6c7f5f8d8ce0a21",
+      "shape": [
+        1,
+        32,
+        32,
+        32,
+        1
+      ]
+    },
+    "logits": {
+      "bytes": 15466496,
+      "dtype": "float32",
+      "file": "patch32-logits.f32",
+      "layout": "NDHWC",
+      "sha256": "796017c3575efab068f05d5e39ef8a6ca5dc705f91bce52620f57427f462c09a",
+      "shape": [
+        1,
+        32,
+        32,
+        32,
+        118
+      ]
+    }
+  },
+  "format": "ts-mlx-golden-v1",
+  "model": "Dataset297/total/fast/fold0",
+  "patchSize": [
+    32,
+    32,
+    32
+  ],
+  "reference": {
+    "anatomicalCheckpoint": true,
+    "backend": "PyTorch CPU",
+    "dtype": "float32",
+    "seconds": 0.26334337499974936,
+    "syntheticWeights": false,
+    "threads": 4,
+    "torchVersion": "2.10.0"
+  },
+  "scope": "Public CT patch through the complete trained network. Not a full-volume or clinical validation.",
+  "sourceCT": {
+    "cropStartDHW": [
+      40,
+      34,
+      45
+    ],
+    "publicUpstreamTestData": true,
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "sourceShapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "url": "https://raw.githubusercontent.com/wasserth/TotalSegmentator/a0d35d5996a9c096caed4184cededdbf2ede5268/tests/reference_files/example_ct.nii.gz"
+  }
+}

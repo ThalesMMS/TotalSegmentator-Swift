@@ -1,0 +1,23 @@
+[
+  {
+    "case" : "example_ct",
+    "count" : 1380064,
+    "differentVoxels" : 0,
+    "maximumError" : 0,
+    "seconds" : 0.085947036743164062
+  },
+  {
+    "case" : "aorta",
+    "count" : 935424,
+    "differentVoxels" : 0,
+    "maximumError" : 0,
+    "seconds" : 0.087956070899963379
+  },
+  {
+    "case" : "pulmonary",
+    "count" : 174216,
+    "differentVoxels" : 0,
+    "maximumError" : 0,
+    "seconds" : 0.014680981636047363
+  }
+]

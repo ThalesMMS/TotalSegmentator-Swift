@@ -1,0 +1,22 @@
+{
+  "additionalBackendManifestTests": 3,
+  "bundlePrecision": "fp32",
+  "configuration": "Release",
+  "deviceAirplaneModeValidated": false,
+  "format": "ts-mlx-model-store-validation-v1",
+  "peakLoadingMemoryMeasured": false,
+  "platform": "macOS",
+  "storeFailures": 0,
+  "storeSkipped": 0,
+  "storeTestsExecuted": 6,
+  "testEnvironment": "TEST_RUNNER_TS_MLX_BUNDLE supplied to Xcode test runner; ENABLE_TESTABILITY=YES",
+  "testedBehavior": [
+    "incomplete input rejected",
+    "concurrent imports reuse one verified model",
+    "corrupt copy preserves valid installation",
+    "normalization tampering rejected",
+    "cancellation preserves valid installation",
+    "symlinks and unmanaged removal rejected"
+  ],
+  "weightsSHA256": "036b0def6204266e07d87dfb81a31633f98295313b5700436e3a1c909637f25e"
+}

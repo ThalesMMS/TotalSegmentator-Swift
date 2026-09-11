@@ -1,0 +1,335 @@
+{
+  "baseCommit": "724873fde543b75143788cc93dab2762e3e88ac9",
+  "coreDependency": "../../TotalSegmentator-Swift",
+  "excludedTrackedPaths": [
+    ".codex/environments/environment.toml"
+  ],
+  "files": [
+    {
+      "executable": true,
+      "path": ".gitignore",
+      "sha256": "6dfff91184aa2ae06131b7d500f33b92b532ccbfdbe9950aebca0389249652f1"
+    },
+    {
+      "executable": false,
+      "path": ".swiftformat",
+      "sha256": "6e545e0bdd8ba07e629e43d3617ed930b180062a7b33f95043769be61530af8f"
+    },
+    {
+      "executable": false,
+      "path": ".swiftlint.yml",
+      "sha256": "67c9da911dc4bddf85805da500aeeab080930603df17deb7da72f8af3efb4ae7"
+    },
+    {
+      "executable": false,
+      "path": "Apps/DesktopApp/Resources/Info.plist",
+      "sha256": "f283d610521cbe181f692d2270d15463a5bb58a1488097d7ae927227907e6ac6"
+    },
+    {
+      "executable": false,
+      "path": "Apps/WatchApp/Resources/Info.plist",
+      "sha256": "23458a07f719adaaa0707c9a13976246db6882e1318e161e3867602436b24c07"
+    },
+    {
+      "executable": false,
+      "path": "Docs/Licenses/MLX/fmt/LICENSE",
+      "sha256": "07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8"
+    },
+    {
+      "executable": false,
+      "path": "Docs/Licenses/MLX/json/LICENSE.MIT",
+      "sha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14"
+    },
+    {
+      "executable": false,
+      "path": "Docs/Licenses/MLX/metal-cpp/LICENSE.txt",
+      "sha256": "f4e92c7fe2aa066e294c0da9d08683dc9fb741ee6e6debbfad99a0c96e07c1f2"
+    },
+    {
+      "executable": false,
+      "path": "Docs/Licenses/MLX/mlx-c/LICENSE",
+      "sha256": "44326a4ea062241ae6fc26ee2ec90bdc81af7eb7b9d3966181b733fa69d42057"
+    },
+    {
+      "executable": false,
+      "path": "Docs/Licenses/MLX/mlx/ACKNOWLEDGMENTS.md",
+      "sha256": "fbf1078b24ca057b31fef9297390bbe96e001258ecf4c0b108394c764e607799"
+    },
+    {
+      "executable": false,
+      "path": "Docs/Licenses/MLX/mlx/LICENSE",
+      "sha256": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01"
+    },
+    {
+      "executable": false,
+      "path": "Docs/NativeTotalSegmentatorLab.md",
+      "sha256": "9c4117f32161d9dc3e950e58729ddf17715e45ac7919f228843e578c1e5d3cb9"
+    },
+    {
+      "executable": false,
+      "path": "Docs/QA/ToolkitProvenance.md",
+      "sha256": "850fe4d93ca81d5dda3cb40eed94f40bab1defbdd1ce429d83a0758ec2ad880d"
+    },
+    {
+      "executable": false,
+      "path": "Isis DICOM Viewer.xcodeproj/project.pbxproj",
+      "sha256": "36705ae2a38f8d64b5763cdea96c13db4690d618cb36440664ab3fe6a4efe5ff"
+    },
+    {
+      "executable": false,
+      "path": "Isis DICOM Viewer.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "a49e869ba6df4183b5c7d61bb4d5bc0c1ee4d5c2777370e0a29a8df213dea744"
+    },
+    {
+      "executable": false,
+      "path": "Isis DICOM Viewer/Resources/Info.plist",
+      "sha256": "0323a59a291215c1458f2a80f1e68d73b688facb1751f1d7972aa313250770b3"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Package.resolved",
+      "sha256": "e92f3b5b95f772e00f6fb01565acbc369870f603df120ece8d9ccd4200bc46bc"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Package.swift",
+      "sha256": "1ec2060adc237f3b76af6ade6b06542f93202f260b51117f5ed009a1b884c6c3"
+    },
+    {
+      "executable": true,
+      "path": "Packages/Sources/AppShell/Bootstrap/ApplicationBootstrapper.swift",
+      "sha256": "725ffe735f7fab909c8db1ef68564d237a149fc7a2c85b2ffb8c134379edee14"
+    },
+    {
+      "executable": true,
+      "path": "Packages/Sources/AppShell/Bootstrap/ApplicationRootView.swift",
+      "sha256": "d88a22576df92cb7763afd767f3e1f5e5082492a0fd78a751062aee847f07ec9"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/AppShell/Bootstrap/NativeBenchmarkBootstrap.swift",
+      "sha256": "e84ba4b2542b91a308668edc9402d9e6825c2cbbf6af77f82d8ea2be750deafb"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/AppShell/Composition/ProcessGraph.swift",
+      "sha256": "dc9b9612a4dd659bea472e1ce8cdbc99e157bc625b2226ad66d2e876ff6598c6"
+    },
+    {
+      "executable": true,
+      "path": "Packages/Sources/Catalog/ExamRepositoryImpl+Charset.swift",
+      "sha256": "a96a703dc6f88e50f8ec0d6b68942ca26d88195aa48567bf27f3f90f076024bf"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/Observability/NativeBenchmarkTelemetry.swift",
+      "sha256": "7a06342a02bbdb883d66dccbe47be6985c8fc11c255fc6607417064c9d3b6edf"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/PreferencesUI/Resources/OpenSourceLicenses.json",
+      "sha256": "5cea41d7ce161b5c7fa570de85a1b7b726a8781ad366113c47b9e4aec395ac79"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeLabelOverlay.swift",
+      "sha256": "accbfc9cbbbbedaa720635fd4b75863f9a2bd4777b1b8f8af6412b5162b19480"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeMLXSegmentation.swift",
+      "sha256": "0cd81f7de23b73fe44f5011c12fb30e8b06e833112a785287f2f0e28fd23b67c"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeSegmentationBenchmarkDriver.swift",
+      "sha256": "5d8130ad82e6bf64296d5478d0a97c4c3d7aced984423d6ab3ab3a006d4d825b"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeSegmentationFrameCanvas.swift",
+      "sha256": "79c044255e89f7784908cf3f7cd108983f214b5417b69a87e99dbcfd86bf887b"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeSegmentationImportIntent.swift",
+      "sha256": "042f4ee4a39aacd5f47a67a4ce5457075405e6ea5a31aac99398a762e8bb600d"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeSegmentationResult.swift",
+      "sha256": "645efb7006549fcbf4be71aa6eb69061a663b3a848ffbf2e441a2f23e0d5d434"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeSegmentationThermalPolicy.swift",
+      "sha256": "b3c20da44d987bd36339201ed788713d33a018c727befaae1db35f9f3461c14d"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeTotalSegmentator.swift",
+      "sha256": "fd2f909d6a6436b958ee0622d6a52c8105f37b6b9065d960c63c1802eabcc7dd"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeTotalSegmentatorControls.swift",
+      "sha256": "84475983b39c251ed5a1971edcdc8ab878ddc8302ee6ad55dbce57235f0ad691"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/NativeTotalSegmentatorError.swift",
+      "sha256": "b4119b2e92c0803f66ba47a55e264843c658598ef36cf09243e9896a6ec8be17"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/NativeSegmentation/ViewerViewModel+NativeTotalSegmentator.swift",
+      "sha256": "98aebde5692bbf4ba7e80347177c88b8e4cc73ceb4bc3e2655438589ea19d77d"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/Scenes/Viewer/Views/MTKClinicalViewerHostView.swift",
+      "sha256": "866417dc34429924972276ab6b7b218cf253d28c30352fe1d36676ea463362b1"
+    },
+    {
+      "executable": true,
+      "path": "Packages/Sources/ViewerUI/Scenes/Viewer/Views/Viewer2DModeView.swift",
+      "sha256": "6db354621a2a2a948d84c08f7cbc6fda624a1879e6fc8eac46fa0b09bf271aed"
+    },
+    {
+      "executable": true,
+      "path": "Packages/Sources/ViewerUI/Scenes/Viewer/Views/ViewerHUDOverlays.swift",
+      "sha256": "4431cafa71966322b8cb0c6d63d50363b3a729455da396bba74745c829c5cfad"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/Scenes/Viewer/Views/ViewerScreenContainer.swift",
+      "sha256": "bca3e62d82e88235cbafbbcae5933dc5d452644945c52809cc69e32074ac22b9"
+    },
+    {
+      "executable": true,
+      "path": "Packages/Sources/ViewerUI/ViewModels/Viewer/ViewerViewModel+Rendering.swift",
+      "sha256": "b16fb58d90bc9b24f115512047d5fb3dff3f90134a2a2ff9c451caad5205e4d3"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Sources/ViewerUI/ViewModels/Viewer/ViewerViewModel+Segmentations.swift",
+      "sha256": "a460eb03f2502c24dbe38c3f1e5c4a95a8f29d700a9049ed662dc4e87c13f0d9"
+    },
+    {
+      "executable": true,
+      "path": "Packages/Sources/ViewerUI/ViewModels/Viewer/ViewerViewModel.swift",
+      "sha256": "d4e7225445e61fd202008e6e50a0e62ba0f88a1f9d4ed5d84695615c92694d32"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Tests/ViewerUIControllerTests/NativeLabelOverlayTests.swift",
+      "sha256": "4e72a115ac05e5d901c167f57fc28fa306fa4e2ce6e6c04fdfce9e00ebb86f4a"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Tests/ViewerUIControllerTests/NativeSegmentationCanvasTests.swift",
+      "sha256": "ed2cd5f370050ad41b5608355df76fe4480b4a3149409c0808aed4654150bd2b"
+    },
+    {
+      "executable": false,
+      "path": "Packages/Tests/ViewerUIControllerTests/NativeTotalSegmentatorTests.swift",
+      "sha256": "e439d956a3dd48d2721b1da9a20f04b89e1d5c6058384fcf20dfd7a4c7677776"
+    },
+    {
+      "executable": false,
+      "path": "README.md",
+      "sha256": "6b2c4824aa5747cfc6d3b83f2ae40abf5d8e3e359c2baadbd508680bec84f8f1"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/DICOM/synthetic/0.dcm",
+      "sha256": "3e95cc3ae6a73910b6576c507cee0073450698aa39d8411b5a2f83ede696ab81"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/DICOM/synthetic/1.dcm",
+      "sha256": "6fe990ca824553fed0d2fa3f739aad6c73a3278b8fa5597a0ab3973fd5ed7dd4"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/DICOM/synthetic/2.dcm",
+      "sha256": "dc75f7a2987db30ffafbe9ac83ed989986b190c4160623ea34109edcfd9db49c"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/dicom-model/fold_0/graph.json",
+      "sha256": "1cca937fc345bce151c97e00c7babb6ba36fda8396683db2dee122349f5bfdb2"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/dicom-model/fold_0/weights.safetensors",
+      "sha256": "3d1b49b3680ed59987d3761fda816453c83af1251eab80a0800731da87f348f5"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/dicom-model/task.json",
+      "sha256": "03439578c5046b238c32fd1a85189c72a523b544cba0d566b944fa1f3b4b5d5a"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/input.nii.gz",
+      "sha256": "0897bdab80bce3920259c568e62936a366f2321f9bca081532dbb2a104fb8833"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/model/fold_0/graph.json",
+      "sha256": "1cca937fc345bce151c97e00c7babb6ba36fda8396683db2dee122349f5bfdb2"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/model/fold_0/weights.safetensors",
+      "sha256": "3d1b49b3680ed59987d3761fda816453c83af1251eab80a0800731da87f348f5"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/model/task.json",
+      "sha256": "c1cd1582f388321bb6d8580811a14adf36c0becf9c77aa857dbbe30746952760"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/technical-volume-model/fold_0/graph.json",
+      "sha256": "1cca937fc345bce151c97e00c7babb6ba36fda8396683db2dee122349f5bfdb2"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/technical-volume-model/fold_0/weights.safetensors",
+      "sha256": "3d1b49b3680ed59987d3761fda816453c83af1251eab80a0800731da87f348f5"
+    },
+    {
+      "executable": false,
+      "path": "Tools/NativeSegmentation/Fixtures/technical-volume-model/task.json",
+      "sha256": "f09ebd0a909d5cfe02bc1f2cf11bc391961096bfca0e860e7bc406e3cccd94fd"
+    },
+    {
+      "executable": false,
+      "path": "Tools/Reference/ToolkitProvenance.json",
+      "sha256": "6e613743ddda382f615d4e7c358eb269243d5442b402290bc7598d362906e372"
+    },
+    {
+      "executable": true,
+      "path": "Tools/Scripts/validate_reference_licensing.sh",
+      "sha256": "cdd2e8582015035f945a0e8921ad5de0316b336728671d82697371211251beb4"
+    },
+    {
+      "executable": true,
+      "path": "script/build_and_run.sh",
+      "sha256": "a219f47c8551d73a93be8325ba3221d35fcb7ac90a049ba664cb944901c28602"
+    },
+    {
+      "executable": true,
+      "path": "script/build_and_run_ios.sh",
+      "sha256": "01b34c358c16c41ce6e43e21505b47954d4272563adf9b56da230bc38f3651df"
+    }
+  ],
+  "format": "isis-native-mlx-patch-v1",
+  "includedUntrackedLicensePaths": [],
+  "includedUntrackedSwiftPaths": [],
+  "mlxDependency": "../../TotalSegmentator-Swift/MLX",
+  "patchSHA256": "815d84dc7e911fa6d068351b6cd7b0f2cf2bd9675e31eefb84c4ac4c566588cc",
+  "sourceHead": "1b78ad0e37c9a42687d60996a0efad1edd18c364"
+}

@@ -7,3 +7,11 @@ validation/*.pid
 validation/*.exit
 exported_model/
 .DS_Store
+/dicom/
+/.mlx-models/
+/.mlx-export-venv/
+/.mlx-validation/
+/MLX/.build/
+/BenchmarkApp/.build/
+
+*.profraw

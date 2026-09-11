@@ -1,0 +1,85 @@
+{
+  "convertedFP32RoundTripForward": null,
+  "files": {
+    "input": {
+      "bytes": 6422528,
+      "dtype": "float32",
+      "file": "patch112x112x128-input.f32",
+      "layout": "NDHWC",
+      "sha256": "812ff9b2c1dfb916556c9e67210179be3e33d3fa405656d84583469e4ed8307e",
+      "shape": [
+        1,
+        112,
+        112,
+        128,
+        1
+      ]
+    },
+    "logits": {
+      "bytes": 757858304,
+      "dtype": "float32",
+      "file": "patch112x112x128-logits.f32",
+      "layout": "NDHWC",
+      "sha256": "fe829764884d47b6559006626b218443ed9dbb502bbadfe6b532b900f24b02b3",
+      "shape": [
+        1,
+        112,
+        112,
+        128,
+        118
+      ]
+    }
+  },
+  "format": "ts-mlx-golden-v1",
+  "model": "Dataset297/total/fast/fold0",
+  "nominalModelPatch": true,
+  "patchSize": [
+    112,
+    112,
+    128
+  ],
+  "reference": {
+    "anatomicalCheckpoint": true,
+    "backend": "PyTorch CPU",
+    "dtype": "float32",
+    "seconds": 7.8193615830005,
+    "syntheticWeights": false,
+    "threads": 2,
+    "torchVersion": "2.10.0"
+  },
+  "scope": "Public CT patch through the complete trained network. Not a full-volume or clinical validation.",
+  "sourceCT": {
+    "cropStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "paddingDHW": [
+      [
+        0,
+        0
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        3,
+        3
+      ]
+    ],
+    "publicUpstreamTestData": true,
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "sourceShapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "url": "https://raw.githubusercontent.com/wasserth/TotalSegmentator/a0d35d5996a9c096caed4184cededdbf2ede5268/tests/reference_files/example_ct.nii.gz"
+  }
+}

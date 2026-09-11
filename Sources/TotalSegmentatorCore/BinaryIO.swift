@@ -1,5 +1,9 @@
 import Foundation
+#if canImport(Darwin)
+import zlib
+#else
 import CZlib
+#endif
 
 public enum BinaryIO {
     public static func integer(_ data: Data, _ offset: Int, _ bytes: Int, littleEndian: Bool = true) throws -> UInt64 {

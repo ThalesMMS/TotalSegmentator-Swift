@@ -1,0 +1,101 @@
+{
+  "caseAlias": "CT-461-A",
+  "clinicalValidation": false,
+  "datasetID": 297,
+  "fold": 0,
+  "format": "ts-mlx-sanitized-case-validation-v1",
+  "geometryGate": {
+    "affineAbsoluteTolerance": 1e-05,
+    "affineRelativeTolerance": 0,
+    "sameOriginalShapeRequired": true
+  },
+  "overlappingPatchesExercised": true,
+  "passed": true,
+  "patchCount": 8,
+  "physicalDeviceValidationIncluded": false,
+  "platform": "macOS arm64 / MLX Metal",
+  "privateSourceContentIncluded": false,
+  "profile": "fast",
+  "provenance": {
+    "mlxSwiftRevision": "ab924c82ead3b970caaa1c0ac11171de23f0305a",
+    "nativeValidatorSHA256": "64105bcc2d6f828862f4de42946dd6a1043686d5c67155e13fb39bffec7e0598",
+    "offlineReferencePackages": {
+      "SimpleITK": "2.5.6",
+      "dynamic-network-architectures": "0.4.2",
+      "nibabel": "5.4.2",
+      "nnunetv2": "2.6.2",
+      "numpy": "2.4.2",
+      "scipy": "1.18.1",
+      "torch": "2.10.0"
+    },
+    "sourceChecksums": {
+      "tools/mlx_compare_segmentations.py": "71f5b8bd8aaa9e7a80baa2190a4aeb6c7e1056cf502311536ed16e58d1314b49",
+      "tools/mlx_generate_reference.py": "788489089869fef7597ceba92de3ef4b546a2ad935d24305fb192eba3c7a4668",
+      "tools/mlx_private_dicom_reference.py": "1f9a2dc98f1647ca6a4cf6e6f905b4bddfb95fa09bf3b7decd6d98da0a453e62"
+    },
+    "sourceState": "Uncommitted implementation working tree; executable checksum identifies the measured artifact."
+  },
+  "recordedAtUTC": "2026-09-11T04:20:11.583517+00:00",
+  "reference": {
+    "accumulatorDType": "float16",
+    "backend": "PyTorch CPU / nnunetv2 2.6.2",
+    "checkpointSHA256": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac",
+    "datasetSHA256": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+    "networkDType": "float32",
+    "plansSHA256": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1",
+    "threads": 2,
+    "upstreamCommit": "a0d35d5996a9c096caed4184cededdbf2ede5268"
+  },
+  "runs": [
+    {
+      "accumulation": "referenceFloat16",
+      "differentVoxels": 0,
+      "foregroundMeanDice": 1.0,
+      "foregroundMinimumDice": 1.0,
+      "labelAgreement": 1.0,
+      "maximumPerStructureASDMM": 0.0,
+      "maximumPerStructureHD95MM": 0.0,
+      "minimumDiceForReferenceAtLeast100Voxels": 1.0,
+      "networkPrecision": "fp32",
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "pipelineSeconds": 43.22463405132294,
+      "thresholds": {
+        "allowVanishedReferenceStructures": false,
+        "labelAgreement": 0.999,
+        "minimumForegroundDice": 0.995,
+        "minimumReferenceVoxelsForDiceGate": 100
+      },
+      "vanishedReferenceStructureCount": 0,
+      "voxelCount": 120848384,
+      "weightsSHA256": "036b0def6204266e07d87dfb81a31633f98295313b5700436e3a1c909637f25e"
+    },
+    {
+      "accumulation": "referenceFloat16",
+      "differentVoxels": 18264,
+      "foregroundMeanDice": 0.9994431177203484,
+      "foregroundMinimumDice": 0.9951023714832817,
+      "labelAgreement": 0.9998488684796977,
+      "maximumPerStructureASDMM": 0.04842969137212015,
+      "maximumPerStructureHD95MM": 0.0,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.9951023714832817,
+      "networkPrecision": "fp16",
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "pipelineSeconds": 36.18614900112152,
+      "thresholds": {
+        "allowVanishedReferenceStructures": false,
+        "labelAgreement": 0.995,
+        "minimumForegroundDice": 0.99,
+        "minimumReferenceVoxelsForDiceGate": 100
+      },
+      "vanishedReferenceStructureCount": 0,
+      "voxelCount": 120848384,
+      "weightsSHA256": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+    }
+  ],
+  "surfaceMethod": "6-neighbor surface voxel centers; pooled bidirectional distances; ASD mean and HD95 percentile 95; orthogonal physical spacing.",
+  "task": "total",
+  "timingScope": "One pipeline run per precision; source NIfTI reading excluded. No physical-device latency or RAM claim.",
+  "tta": false
+}

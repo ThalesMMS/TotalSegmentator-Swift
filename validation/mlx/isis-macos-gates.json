@@ -1,0 +1,298 @@
+{
+  "finalAdmissionAndOverlayTests": {
+    "command": "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages -j 1 --filter NativeLabelOverlayTests",
+    "configuration": "Debug",
+    "failures": 0,
+    "passed": true,
+    "platform": "macOS arm64",
+    "scope": "Recompiled final common viewer sources; verifies legacy pre-allocation refusal and compact overlay geometry. Device lifecycle and physical UI are separate gates.",
+    "skips": 0,
+    "testCount": 5,
+    "tests": [
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_geometryMismatch_rejectsBeforeOverlayIsCreated",
+        "seconds": 0.001
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_legacyAdmission_preservesSmallFixturesAndReservesSystemMemory",
+        "seconds": 0.0
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_legacyAdmission_rejectsLargeCTBeforePreparingAnyDoubleVolume",
+        "seconds": 0.0
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_permutedAxes_preserveUInt16LabelsOnBoundarySlices",
+        "seconds": 0.001
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_visibleSlice_materializesOnlyPresentVisibleLabels",
+        "seconds": 0.0
+      }
+    ]
+  },
+  "finalLint": {
+    "command": "bash Tools/Scripts/lint.sh",
+    "exitCode": 0,
+    "formattingChangesNeeded": 0,
+    "passed": true,
+    "scope": "Complete fork lint after thermal policy and import-intent lifecycle changes; 0/3164 files require formatting"
+  },
+  "finalNativeUniqueTestCount": 14,
+  "finalNoticeUniqueTestCount": 21,
+  "geometryExtension": {
+    "buildSeconds": 8.05,
+    "command": "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages -j 1 --filter 'NativeLabelOverlayTests|NativeSegmentationCanvasTests'",
+    "configuration": "Debug",
+    "coverage": [
+      "UInt16 anatomical IDs 300 and 501",
+      "permuted and inverted LPS axes",
+      "first and last slices with absent middle slice",
+      "out-of-volume and between-slice rejection",
+      "adjacent organs",
+      "rotations 0, 90, 180 and 270 degrees",
+      "horizontal and vertical flips",
+      "zoom 1x, 1.5x and 2x",
+      "nonzero pan",
+      "full raster color alignment plus exact expected landmark centers and pixel areas"
+    ],
+    "failures": 0,
+    "passed": true,
+    "platform": "macOS arm64",
+    "relevantLint": {
+      "filesRequiringFormatting": 0,
+      "swiftformatExitCode": 0,
+      "swiftlintExitCode": 0
+    },
+    "runtimeSourcesChanged": false,
+    "skips": 0,
+    "testCount": 5,
+    "tests": [
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_geometryMismatch_rejectsBeforeOverlayIsCreated",
+        "seconds": 0.001
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_permutedAxes_preserveUInt16LabelsOnBoundarySlices",
+        "seconds": 0.001
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_visibleSlice_materializesOnlyPresentVisibleLabels",
+        "seconds": 0.0
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeSegmentationCanvasTests test_rotationAndFlipKeepMaskOnSourcePixels",
+        "seconds": 0.068
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeSegmentationCanvasTests test_twoAdjacentOrgans_followZoomPanAndFlipsAtKnownLandmarks",
+        "seconds": 0.06
+      }
+    ]
+  },
+  "lifecyclePolicyRegression": {
+    "command": "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages -j 1 --filter NativeLabelOverlayTests",
+    "configuration": "Debug",
+    "failures": 0,
+    "passed": true,
+    "platform": "macOS arm64",
+    "scope": "Compiled current controls after final installation-state fix. Tests cover thermal policy and autorun context predicate; they do not execute Files UI or simulate real system temperature. Includes five prior geometry/admission regressions.",
+    "skips": 0,
+    "sourceSHA256": {
+      "Packages/Sources/ViewerUI/NativeSegmentation/NativeSegmentationImportIntent.swift": "042f4ee4a39aacd5f47a67a4ce5457075405e6ea5a31aac99398a762e8bb600d",
+      "Packages/Sources/ViewerUI/NativeSegmentation/NativeSegmentationThermalPolicy.swift": "b3c20da44d987bd36339201ed788713d33a018c727befaae1db35f9f3461c14d",
+      "Packages/Sources/ViewerUI/NativeSegmentation/NativeTotalSegmentatorControls.swift": "84475983b39c251ed5a1971edcdc8ab878ddc8302ee6ad55dbce57235f0ad691",
+      "Packages/Tests/ViewerUIControllerTests/NativeLabelOverlayTests.swift": "4e72a115ac05e5d901c167f57fc28fa306fa4e2ce6e6c04fdfce9e00ebb86f4a"
+    },
+    "testCount": 7,
+    "tests": [
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_geometryMismatch_rejectsBeforeOverlayIsCreated",
+        "seconds": 0.001
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_importIntent_requiresCurrentActiveMountedContext",
+        "seconds": 0.0
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_legacyAdmission_preservesSmallFixturesAndReservesSystemMemory",
+        "seconds": 0.0
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_legacyAdmission_rejectsLargeCTBeforePreparingAnyDoubleVolume",
+        "seconds": 0.0
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_permutedAxes_preserveUInt16LabelsOnBoundarySlices",
+        "seconds": 0.001
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_thermalPolicy_acceptsNominalFairAndRejectsSeriousCritical",
+        "seconds": 0.0
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_visibleSlice_materializesOnlyPresentVisibleLabels",
+        "seconds": 0.0
+      }
+    ]
+  },
+  "lint": {
+    "command": "./Tools/Scripts/lint.sh",
+    "correction": "Added pinned MLX Swift and Swift Numerics package provenance, retained original Cmlx component notices, and regenerated OpenSourceLicenses.json.",
+    "exitCode": 0,
+    "initialFailure": "generate_open_source_licenses.py --check: Production dependency coverage drift",
+    "passed": true
+  },
+  "nativeTests": {
+    "buildSeconds": 435.11,
+    "command": "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages -j 1 --filter 'NativeTotalSegmentatorTests|NativeSegmentationCanvasTests|NativeLabelOverlayTests'",
+    "configuration": "Debug",
+    "failures": 0,
+    "passed": true,
+    "platform": "macOS arm64",
+    "skips": 0,
+    "testCount": 8,
+    "tests": [
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_geometryMismatch_rejectsBeforeOverlayIsCreated",
+        "seconds": 0.002
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeLabelOverlayTests test_visibleSlice_materializesOnlyPresentVisibleLabels",
+        "seconds": 0.001
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeSegmentationCanvasTests test_rotationAndFlipKeepMaskOnSourcePixels",
+        "seconds": 0.06
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeTotalSegmentatorTests test_cancelledInference_producesNoDocument",
+        "seconds": 0.001
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeTotalSegmentatorTests test_input_preservesVoxelOrderAndPerFrameModalityRescale",
+        "seconds": 0.0
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeTotalSegmentatorTests test_invalidSourceAndChangedOutputGeometry_areRejected",
+        "seconds": 0.0
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeTotalSegmentatorTests test_nativeInference_restoresSyntheticMaskOnEveryDisplayedSlice",
+        "seconds": 0.015
+      },
+      {
+        "name": "ViewerUIControllerTests.NativeTotalSegmentatorTests test_thinSlices_doNotOverlayNeighboringMasks",
+        "seconds": 0.0
+      }
+    ]
+  },
+  "noticeTests": {
+    "buildSeconds": 14.66,
+    "command": "DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test --package-path Packages -j 1 --filter 'ToolkitProvenanceTests|OpenSourceLicensesInventoryTests'",
+    "configuration": "Debug",
+    "failures": 0,
+    "passed": true,
+    "platform": "macOS arm64",
+    "skips": 0,
+    "testCount": 21,
+    "tests": [
+      {
+        "name": "PreferencesUITests.OpenSourceLicensesInventoryTests test_apacheDependencies_preserveDistributedNotices",
+        "seconds": 0.004
+      },
+      {
+        "name": "PreferencesUITests.OpenSourceLicensesInventoryTests test_everyEntry_saysWhatItIsAndUnderWhichLicence",
+        "seconds": 0.001
+      },
+      {
+        "name": "PreferencesUITests.OpenSourceLicensesInventoryTests test_everyResolvedPackage_hasAnEntry",
+        "seconds": 0.001
+      },
+      {
+        "name": "PreferencesUITests.OpenSourceLicensesInventoryTests test_htPort_preservesOpenJPHCopyright",
+        "seconds": 0.003
+      },
+      {
+        "name": "PreferencesUITests.OpenSourceLicensesInventoryTests test_jxlPort_preservesOriginalLicensesAndPatentGrant",
+        "seconds": 0.002
+      },
+      {
+        "name": "PreferencesUITests.OpenSourceLicensesInventoryTests test_vendoredComponents_areListed",
+        "seconds": 0.001
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_artifactWithCurrentInventory_isAccepted",
+        "seconds": 0.481
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_artifactWithoutInventory_isRejected",
+        "seconds": 0.11
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_artifactWithStaleInventory_isRejected",
+        "seconds": 0.114
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_blockedPublicImport_isRejected",
+        "seconds": 0.117
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_blockedQualifiedImport_isRejected",
+        "seconds": 0.109
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_blockedTransitiveLink_isRejectedWithoutAnImport",
+        "seconds": 0.11
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_changedLicense_isRejected",
+        "seconds": 0.114
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_changedProductionPin_isRejected",
+        "seconds": 0.109
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_changedReferenceSnapshot_isRejected",
+        "seconds": 0.116
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_changedStandalonePackagePin_isRejected",
+        "seconds": 0.11
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_committedMaterials_matchRecordedHashes",
+        "seconds": 0.119
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_removedImplementationFile_isRejected",
+        "seconds": 0.233
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_removedNotice_isRejected",
+        "seconds": 0.138
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_testOnlyOracle_isAllowedOutsideProductClosure",
+        "seconds": 0.108
+      },
+      {
+        "name": "PreferencesUITests.ToolkitProvenanceTests test_unattributedCopy_isRejected",
+        "seconds": 0.109
+      }
+    ]
+  },
+  "schema": "ts-isis-macos-gates-v1",
+  "scope": "Focused macOS XCTest and complete read-only repository lint; no full test gate or physical device qualification is implied.",
+  "sourceRepository": "Isis-DICOM-Viewer-TotalSegmentator-Swift",
+  "sourceSHA256": {
+    "Packages/Sources/ViewerUI/NativeSegmentation/NativeLabelOverlay.swift": "accbfc9cbbbbedaa720635fd4b75863f9a2bd4777b1b8f8af6412b5162b19480",
+    "Packages/Sources/ViewerUI/NativeSegmentation/NativeSegmentationFrameCanvas.swift": "79c044255e89f7784908cf3f7cd108983f214b5417b69a87e99dbcfd86bf887b",
+    "Packages/Sources/ViewerUI/NativeSegmentation/NativeTotalSegmentator.swift": "7075e3b99373a615a349e006ac0137bbdd54fa11416d233a02e311bee3ac8e90",
+    "Packages/Tests/ViewerUIControllerTests/NativeLabelOverlayTests.swift": "fb3b5eb17826adbeaa40bc2a7433a2999dcde31bdc9210aea9edf1dd1f3146aa",
+    "Packages/Tests/ViewerUIControllerTests/NativeSegmentationCanvasTests.swift": "ed2cd5f370050ad41b5608355df76fe4480b4a3149409c0808aed4654150bd2b",
+    "Packages/Tests/ViewerUIControllerTests/NativeTotalSegmentatorTests.swift": "e439d956a3dd48d2721b1da9a20f04b89e1d5c6058384fcf20dfd7a4c7677776"
+  },
+  "uniqueNativeTestCount": 14
+}

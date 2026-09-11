@@ -1,0 +1,60 @@
+{
+  "coverage": [
+    "Fixed per-precision Dice/agreement and disappearing-structure gates",
+    "Viewer payload/geometry/provenance schema checks",
+    "Exact normalized Float32 comparison, including one-ULP failure",
+    "Physical surface spacing and missing structures",
+    "Nonfinite reference rejection",
+    "Full-logit counts and odd-channel percentile sampling"
+  ],
+  "format": "ts-mlx-comparator-test-validation-v1",
+  "gpuUsed": false,
+  "implementationChecksums": {
+    "tools/mlx_compare_segmentations.py": "71f5b8bd8aaa9e7a80baa2190a4aeb6c7e1056cf502311536ed16e58d1314b49",
+    "tools/mlx_compare_viewer_benchmark.py": "d97f240b5e56839566581f05cfb63327c1372b8c617ebcdb64df42268734e589",
+    "tools/mlx_python_port_compare.py": "95b88fd31ed878e701c337209c3af9b50b5498152c8e82b23d453e5b75660a2e"
+  },
+  "passed": true,
+  "privateDataUsed": false,
+  "pythonVersion": "3.14.7",
+  "recordedAtUTC": "2026-09-11T04:35:36.084259+00:00",
+  "runs": [
+    {
+      "command": ".mlx-export-venv/bin/python tools/mlx_compare_test.py",
+      "errors": 0,
+      "exitCode": 0,
+      "failures": 0,
+      "result": "passed",
+      "skipped": 0,
+      "testSourceSHA256": "699ca294f0eb462e98144b8cae09472233f67a310c0201e9702b3cde46e53036",
+      "tests": 9
+    },
+    {
+      "command": ".mlx-export-venv/bin/python tools/mlx_viewer_compare_test.py",
+      "errors": 0,
+      "exitCode": 0,
+      "failures": 0,
+      "result": "passed",
+      "skipped": 0,
+      "testSourceSHA256": "0c16b3672cd662eacb10b1450b806c7a56693de21ec4d42fd59698687b74593b",
+      "tests": 3
+    },
+    {
+      "command": ".mlx-export-venv/bin/python tools/mlx_python_port_compare_test.py",
+      "errors": 0,
+      "exitCode": 0,
+      "failures": 0,
+      "result": "passed",
+      "skipped": 0,
+      "testSourceSHA256": "c07d2b5c9f6f550de04ff2e1ca3a4ba30941a2dc7016a53a1f92014eeb8c8b9e",
+      "tests": 4
+    }
+  ],
+  "scope": "Synthetic CPU tests of comparison logic; physical inference and resource measurements are recorded separately.",
+  "total": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 16
+  }
+}

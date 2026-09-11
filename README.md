@@ -1,19 +1,36 @@
-# TotalSegmentator Swift — etapa 0.4 experimental
+# TotalSegmentator Swift: implementação experimental
 
-**Backend nativo de volumes e inferência com bundles exportados. A migração integral ainda está pendente.**
-Esta etapa acrescenta construção de grafos nnU-Net em Swift, conversão direta de checkpoints,
-reamostragem compatível com PyTorch e importação de seis configurações históricas total/total_mr.
-Os recursos anteriores de DICOM, ZIP, dependências, BLAS e nibabel real foram mantidos.
-**Não contém pesos treinados do TotalSegmentator e não substitui o plugin instalado Horos/OsiriX.**
+Runtime experimental de volumes e inferência em Swift. O backend MLX executa o modelo
+anatômico `total/fast` de 3 mm no iPad físico. O core CPU mantém grafos nnU-Net,
+importação de checkpoints, reamostragem e as configurações históricas total/total_mr,
+além dos recursos DICOM, ZIP e BLAS.
+
+Pesos treinados são preparados localmente e não versionados no Git. A migração integral
+continua pendente; este projeto não substitui o plugin instalado Horos/OsiriX.
 
 A referência histórica continua sendo `ThalesMMS/TotalSegmentator-OsiriX-Horos-Plugin-dev`, commit
 `b9e0de67059799e93e63a9f09bbfd99a300312d9`. A árvore Python histórica e a distribuição 2.18.0 instalada
 pelo plugin não são equivalentes; este pacote não alega paridade automática com nenhuma delas.
 
+## MLX Swift no iPad
+
+O caminho anatômico nativo implementa **total/fast, Dataset297, fold 0, 3 mm e 117 estruturas**.
+O pacote Apple independente está em [`MLX/`](MLX/README.md), e a integração está na cópia local
+irmã `Isis-DICOM-Viewer-TotalSegmentator-Swift`. Pesos oficiais são preparados com Python no Mac;
+a inferência e a sobreposição no aplicativo usam somente código nativo.
+
+Veja [implementação, limites e evidências](docs/MLX_IOS_IMPLEMENTATION.md),
+[conversão dos pesos](docs/MLX_MODEL_CONVERSION.md) e
+[roadmap no GitHub](https://github.com/ThalesMMS/TotalSegmentator-Swift/issues/1).
+O core CPU histórico abaixo permanece disponível como referência. Os resultados do modelo
+anatômico não se confundem com os fixtures de threshold das demonstrações.
+
 ## Executar as demonstrações sem Python
 
-Requisitos nativos: Swift, zlib e BLAS. No macOS, o código seleciona **Accelerate** do sistema;
-no Linux, usa os headers/biblioteca **CBLAS**. A compilação macOS não foi executada nesta entrega.
+Requisitos nativos: Swift, zlib e BLAS. No macOS e iOS, o código seleciona **Accelerate** e
+a zlib do SDK Apple; no Linux, usa os headers/biblioteca **CBLAS** e CZlib.
+A biblioteca declara suporte a iOS 17+; o app de testes Isis requer iOS 26+.
+O build macOS e a demonstração DICOM sem Python foram executados localmente.
 Em Debian/Ubuntu, os pacotes de desenvolvimento usados pelo manifest são `zlib1g-dev` e `libblas-dev`.
 
 ```bash
@@ -53,7 +70,7 @@ original durante esse pipeline. zlib e BLAS são bibliotecas nativas. Python fic
 de representações dos adapters e nas ferramentas offline de exportação/montagem.
 
 O runtime não adivinha os planos de uma rede. Ele exige bundles compatíveis; funções ausentes são recusadas.
-A precisão atual é float32 em etapas de preparação e Double nos kernels. Não foi demonstrada equivalência
+No caminho CPU histórico, a precisão é float32 em etapas de preparação e Double nos kernels. Para esse caminho, não foi demonstrada equivalência
 bit a bit com nnU-Net, Gaussian float16 ou pesos clínicos reais.
 
 ## Testes executados
@@ -71,7 +88,9 @@ OMP_NUM_THREADS=1 bash scripts/test.sh
 
 Os testes originais de CUDA/MPS usam mocks e não demonstram processamento GPU. Os testes novos de NIfTI
 executam nibabel real; a versão usada foi `5.5.0.dev129+g1d7baa6d0`, de um artefato oficial verificado por SHA-256.
-Os detalhes estão em `validation/round4/environment.json`. pydicom, nnunetv2 e dynamic-network-architectures não estavam instalados.
+Os detalhes estão em `validation/round4/environment.json`. Naquele ambiente histórico,
+pydicom, nnunetv2 e dynamic-network-architectures não estavam instalados. O ambiente
+offline MLX atual é separado e está fixado em `requirements-mlx-export.txt`.
 
 Os 182 testes adicionados nesta etapa incluem 82 de reamostragem, 72 de checkpoints/arquiteturas
 e 28 de receitas/importação histórica. O histórico inclui tentativas intermediárias com falhas. A evidência final desta etapa é
@@ -79,6 +98,9 @@ e 28 de receitas/importação histórica. O histórico inclui tentativas interme
 Não some contagens de execuções repetidas. Nenhum workflow CI foi criado.
 
 ## DICOM: entrada e saída implementadas
+
+Esta seção descreve o leitor/exportador independente do core CPU. O fork Isis usa
+seu leitor GDCM existente, que também decodificou o CT JPEG 2000 do teste físico.
 
 Entrada: Part 10, CT/MR clássicos, single-frame, monocromático, 8/16 bits, signed/unsigned e slope/intercept.
 Transfer syntaxes: Implicit VR LE, Explicit VR LE, Explicit VR BE, Deflated Explicit VR LE e RLE Lossless.
@@ -135,9 +157,10 @@ python tools/import_totalsegmentator_weights.py \
   --model native_models/total_fast --task total --fast
 ```
 
-Os checkpoints exercitados nesta etapa foram gerados por redes pequenas treinadas em dados
-sintéticos, usando uma referência PyTorch adaptada do código consultado de DNA, não o pacote
-oficial instalado. **Não foram executados pesos anatômicos treinados do TotalSegmentator.**
+Na validação histórica deste importador CPU, os checkpoints foram gerados por redes pequenas
+treinadas em dados sintéticos, com uma referência PyTorch adaptada do código de DNA.
+Essa validação histórica não executou pesos anatômicos. A implementação MLX descrita no início
+deste documento usa pesos oficiais e tem referências PyTorch reais e execução física no iPad.
 Uma demonstração reprodutível adicional gera um checkpoint **sintético treinado**, converte-o,
 executa a CLI Swift com PATH sem Python e compara o resultado com PyTorch (exige os requisitos de teste):
 
@@ -155,7 +178,10 @@ não uma medida de Dice em exames ou pesos anatômicos. Os detalhes, limites de 
 
 `tools/export_nnunet_bundle.py` usa Python/PyTorch/nnU-Net **offline** para exportar um diretório treinado
 confiável. Requer `--trusted-checkpoints`, porque o carregamento de checkpoints pelo nnU-Net pode executar pickle.
-Não renomeie `.pth` para safetensors. A inicialização do predictor oficial com um checkpoint anatômico treinado não foi executada nesta sessão.
+Não renomeie `.pth` para safetensors. A validação histórica deste exportador não
+executou a inicialização com checkpoint anatômico. As referências anatômicas do
+caminho MLX atual usam o checkpoint e a implementação oficial fixados, como
+descrito em `docs/MLX_MODEL_CONVERSION.md`.
 
 Os exportadores aceitam apenas os operadores, readers e planos listados no código. Tarefas regionais, readers
 customizados e tradução automática de `previous_stage` continuam recusados. O suporte nativo a cascata exige
@@ -212,7 +238,8 @@ TS_SWIFT_CONVOLUTION_BACKEND=reference bash scripts/test.sh
 
 O microbenchmark histórico da etapa 0.3, de uma Conv3D sintética em Linux/debug, três repetições, mediu medianas de **0,957 s**
 (escalar) e **0,353 s** (CBLAS), razão **2,71×**, incluindo processo/transporte/carregamento do grafo.
-Isso não é uma estimativa para volumes clínicos, modelos TotalSegmentator ou macOS. Não há aceleração GPU.
+Isso não é uma estimativa para volumes clínicos, modelos TotalSegmentator ou macOS.
+Esse benchmark histórico mede o backend CPU; as medições MLX/Metal ficam na documentação iOS.
 O comando reprodutível está em `tools/benchmark_convolution.py`; relatório em `validation/round3/benchmark.json`.
 
 ## O que falta para o aceite integral

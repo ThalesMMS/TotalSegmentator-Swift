@@ -1,0 +1,81 @@
+{
+  "admission": [
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "durationSeconds": 9.530110499996226,
+      "error": "Falha: O backend CPU legado excederia o or\u00e7amento de mem\u00f3ria deste volume no iOS. Use o modelo MLX.",
+      "expectedRejectionObserved": true,
+      "footprintReadFailures": 0,
+      "inferenceStatus": "failed",
+      "kind": "legacy-technical",
+      "maximumSampleGapMilliseconds": 51.369833294302225,
+      "peakFootprintBytes": 535971496,
+      "sampleWriteFailures": 0,
+      "samplingCadencePassed": true
+    },
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "durationSeconds": 9.773450958367903,
+      "error": "Falha: Mem\u00f3ria dispon\u00edvel insuficiente para o perfil selecionado. Feche outros exames antes de tentar novamente.",
+      "expectedRejectionObserved": true,
+      "footprintReadFailures": 0,
+      "inferenceStatus": "failed",
+      "kind": "mlx-fp32",
+      "maximumSampleGapMilliseconds": 51.04379163822159,
+      "peakFootprintBytes": 582354720,
+      "sampleWriteFailures": 0,
+      "samplingCadencePassed": true
+    }
+  ],
+  "admissionVersion": "ipad-ct461-v2",
+  "lifecycle": [
+    {
+      "acknowledgementDefinition": "Published UI state changed to Cancelando; frame presentation latency requires the separate UI test",
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "finalStatus": "Cancelado",
+      "footprintReadFailures": 0,
+      "kind": "cancel",
+      "maximumSampleGapMilliseconds": 50.82058330299333,
+      "mlxActiveBytesAfterWorker": 0,
+      "mlxCacheBytesAfterWorker": 0,
+      "passed": true,
+      "pressureTest": "not requested",
+      "previousImmutableMaskPreserved": true,
+      "reachedPatchInference": true,
+      "sampleWriteFailures": 0,
+      "samplingCadencePassed": true,
+      "schema": "ts-private-viewer-lifecycle-v1",
+      "scratchFilesAfterWorker": 0,
+      "uiStateAcknowledgementSeconds": 3.491668030619621e-05,
+      "workerCleanupSeconds": 0.054088833334390074
+    },
+    {
+      "acknowledgementDefinition": "Published UI state changed to Cancelando; frame presentation latency requires the separate UI test",
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "finalStatus": "Cancelado",
+      "footprintReadFailures": 0,
+      "kind": "memory-warning",
+      "maximumSampleGapMilliseconds": 51.433750020805746,
+      "mlxActiveBytesAfterWorker": 0,
+      "mlxCacheBytesAfterWorker": 0,
+      "passed": true,
+      "pressureTest": "injected UIKit notification; not real system pressure",
+      "previousImmutableMaskPreserved": true,
+      "reachedPatchInference": true,
+      "sampleWriteFailures": 0,
+      "samplingCadencePassed": true,
+      "schema": "ts-private-viewer-lifecycle-v1",
+      "scratchFilesAfterWorker": 0,
+      "uiStateAcknowledgementSeconds": 2.9624963644891977e-05,
+      "workerCleanupSeconds": 0.06830637500388548
+    }
+  ],
+  "limitations": [
+    "UIKit notification was injected; no real system-pressure success is claimed.",
+    "Acknowledgement measures published UI state, not presentation latency.",
+    "Legacy estimate is conservative for the supported fixture path and does not bound arbitrary graphs.",
+    "The earlier technical jetsam preceded the guard and remains negative evidence."
+  ],
+  "physicalDeviceFamily": "iPad Pro 13 M4",
+  "schema": "ts-sanitized-ipad-lifecycle-admission-v1"
+}

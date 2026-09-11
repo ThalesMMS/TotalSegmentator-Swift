@@ -1,0 +1,119 @@
+{
+  "clinicalValidation": false,
+  "conversions": [
+    {
+      "bytes": 66210680,
+      "dtype": "float32",
+      "filesSHA256": {
+        "LICENSE-TotalSegmentator.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.txt": "c94f8dfba77bc030bff59587cfbfacb33b1d8c03bbfd098b56bf14de501d173e",
+        "dataset.json": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+        "mlx-manifest.json": "ea65e9c8b247add31be3957e4e9cb95411b18a1aa3c564745489e8817a491a95",
+        "plans.json": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1",
+        "weights.safetensors": "036b0def6204266e07d87dfb81a31633f98295313b5700436e3a1c909637f25e"
+      },
+      "secondRunAllBundleFilesByteIdentical": true,
+      "source": {
+        "aliased_tensors_removed": 152,
+        "archiveSHA256": "0baa2c8de2975600eb31801dd5c1825cd2b356f794498659cf3348714c073394",
+        "configuration": "3d_fullres",
+        "droppedTrainingHeads": [
+          "decoder.seg_layers.0.bias",
+          "decoder.seg_layers.0.weight",
+          "decoder.seg_layers.1.bias",
+          "decoder.seg_layers.1.weight",
+          "decoder.seg_layers.2.bias",
+          "decoder.seg_layers.2.weight"
+        ],
+        "mlxPortReferenceCommit": "aa64d4c0b78ad4cd93bdf83bd9fb04ba23cba1af",
+        "safeGlobals": [
+          "numpy.core.multiarray.scalar",
+          "numpy.dtype",
+          "numpy.dtypes.Float32DType",
+          "numpy.dtypes.Float64DType"
+        ],
+        "sourceSHA256": {
+          "dataset.json": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+          "fold_0/checkpoint_final.pth": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac",
+          "plans.json": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1"
+        },
+        "sourceURL": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip",
+        "trainer": "nnUNetTrainer_4000epochs_NoMirroring",
+        "training_counters_removed": 0,
+        "upstreamCommit": "a0d35d5996a9c096caed4184cededdbf2ede5268",
+        "weightsOnlyLoader": true
+      },
+      "tensorCount": 82,
+      "versions": {
+        "dynamic-network-architectures": "0.4.2",
+        "mlx": "0.30.6",
+        "nnunetv2": "2.6.2",
+        "numpy": "2.4.2",
+        "safetensors": "0.7.0",
+        "torch": "2.10.0"
+      },
+      "weightsSHA256": "036b0def6204266e07d87dfb81a31633f98295313b5700436e3a1c909637f25e"
+    },
+    {
+      "bytes": 33109636,
+      "dtype": "float16",
+      "filesSHA256": {
+        "LICENSE-TotalSegmentator.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "NOTICE.txt": "c94f8dfba77bc030bff59587cfbfacb33b1d8c03bbfd098b56bf14de501d173e",
+        "dataset.json": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+        "mlx-manifest.json": "f583a0aef4e19a8fb6f7ad0184cdc3c4676eb1b91e0eda726fc69ec2716f0ec3",
+        "plans.json": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1",
+        "weights.safetensors": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+      },
+      "secondRunAllBundleFilesByteIdentical": true,
+      "source": {
+        "aliased_tensors_removed": 152,
+        "archiveSHA256": "0baa2c8de2975600eb31801dd5c1825cd2b356f794498659cf3348714c073394",
+        "configuration": "3d_fullres",
+        "droppedTrainingHeads": [
+          "decoder.seg_layers.0.bias",
+          "decoder.seg_layers.0.weight",
+          "decoder.seg_layers.1.bias",
+          "decoder.seg_layers.1.weight",
+          "decoder.seg_layers.2.bias",
+          "decoder.seg_layers.2.weight"
+        ],
+        "mlxPortReferenceCommit": "aa64d4c0b78ad4cd93bdf83bd9fb04ba23cba1af",
+        "safeGlobals": [
+          "numpy.core.multiarray.scalar",
+          "numpy.dtype",
+          "numpy.dtypes.Float32DType",
+          "numpy.dtypes.Float64DType"
+        ],
+        "sourceSHA256": {
+          "dataset.json": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+          "fold_0/checkpoint_final.pth": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac",
+          "plans.json": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1"
+        },
+        "sourceURL": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip",
+        "trainer": "nnUNetTrainer_4000epochs_NoMirroring",
+        "training_counters_removed": 0,
+        "upstreamCommit": "a0d35d5996a9c096caed4184cededdbf2ede5268",
+        "weightsOnlyLoader": true
+      },
+      "tensorCount": 82,
+      "versions": {
+        "dynamic-network-architectures": "0.4.2",
+        "mlx": "0.30.6",
+        "nnunetv2": "2.6.2",
+        "numpy": "2.4.2",
+        "safetensors": "0.7.0",
+        "torch": "2.10.0"
+      },
+      "weightsSHA256": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+    }
+  ],
+  "format": "ts-mlx-conversion-validation-v1",
+  "machine": "arm64",
+  "python": "3.14.7",
+  "system": "Darwin",
+  "tests": {
+    "command": ".mlx-export-venv/bin/python tools/mlx_conversion_test.py",
+    "passed": 5
+  }
+}

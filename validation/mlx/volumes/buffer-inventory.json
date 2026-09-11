@@ -1,0 +1,118 @@
+{
+  "schema": "ts-mlx-static-buffer-inventory-v1",
+  "caseAlias": "CT-461-A",
+  "basis": "Code inventory and validated reference dimensions; not an allocation trace or measurement of process footprint. Buffers have different lifetimes and must not be summed as process peak.",
+  "modelInputDHW": [
+    230,
+    123,
+    123
+  ],
+  "paddedDHW": [
+    230,
+    123,
+    128
+  ],
+  "outputShapeXYZ": [
+    512,
+    512,
+    461
+  ],
+  "fullOriginalFloat32CopyRequired": false,
+  "fullOriginalDoubleCopyRequired": false,
+  "bytesIfOriginalFloat32WereMaterialized": 483393536,
+  "bytesIfOriginalDoubleWereMaterialized": 966787072,
+  "scoreAccumulation": "referenceFloat16",
+  "items": [
+    {
+      "name": "Existing viewer source",
+      "bytes": 241696768,
+      "MiB": 230.5,
+      "note": "Int16/UInt16, before segmentation; other viewer copies must be measured"
+    },
+    {
+      "name": "Canonical source view",
+      "bytes": 0,
+      "MiB": 0.0,
+      "note": "Reads existing voxels and per-frame transform; no canonical data buffer"
+    },
+    {
+      "name": "Normalized working image",
+      "bytes": 13918680,
+      "MiB": 13.273887634277344,
+      "note": "Float32"
+    },
+    {
+      "name": "Patch input",
+      "bytes": 6422528,
+      "MiB": 6.125,
+      "note": "One Float32 patch"
+    },
+    {
+      "name": "Gaussian importance",
+      "bytes": 6422528,
+      "MiB": 6.125,
+      "note": "Float32 holding exact Float16-quantized weights"
+    },
+    {
+      "name": "Channel transfer",
+      "bytes": 25690112,
+      "MiB": 24.5,
+      "note": "Four output channels Float32; no complete CPU logits"
+    },
+    {
+      "name": "Normalization",
+      "bytes": 14484480,
+      "MiB": 13.8134765625,
+      "note": "Float32 storage with explicit Float16 rounding"
+    },
+    {
+      "name": "Score file",
+      "bytes": 854584320,
+      "MiB": 814.9951171875,
+      "note": "Disk file, not a resident tensor; OS file cache remains part of measured footprint"
+    },
+    {
+      "name": "Score scratch Float32 band",
+      "bytes": 16777216,
+      "MiB": 16.0,
+      "note": "Maximum Float32 band; current shape uses floor to whole XY planes"
+    },
+    {
+      "name": "Score scratch Float16 conversion",
+      "bytes": 8388608,
+      "MiB": 8.0,
+      "note": "Additional temporary half buffer can coexist with the Float32 band"
+    },
+    {
+      "name": "Argmax best scores",
+      "bytes": 13918680,
+      "MiB": 13.273887634277344,
+      "note": "Float32 on cropped model grid"
+    },
+    {
+      "name": "Argmax labels",
+      "bytes": 6959340,
+      "MiB": 6.636943817138672,
+      "note": "UInt16 on cropped model grid"
+    },
+    {
+      "name": "Restored labels",
+      "bytes": 120848384,
+      "MiB": 115.25,
+      "note": "UInt8; replaces previous result only at successful completion"
+    },
+    {
+      "name": "One visible segment slice",
+      "bytes": 262144,
+      "MiB": 0.25,
+      "note": "UInt8; allocated only for classes present and enabled on the displayed slice"
+    }
+  ],
+  "sourceSHA256": {
+    "Sources/TotalSegmentatorCore/CompactVolume.swift": "954b9c0b7352de305002fa1124a973ff47d5e019ed3cbda50c7db42dfa524bbc",
+    "Sources/TotalSegmentatorCore/CompactSlidingWindow.swift": "0577dd2ef1d8556cddfa7d6a5e015967d6f71848ee6412f3eaceea46c54de533",
+    "Sources/TotalSegmentatorCore/DiskScoreAccumulator.swift": "d20b0d660ce6af80fc329872b08dbbfd521eb67c9e3ba0e05422c90c679f453f",
+    "Sources/TotalSegmentatorCore/CompactLabelRestoration.swift": "725b257b9394e18d744eccd9dff0dae31c7400c03c65452d5e71d27fbf491699"
+  },
+  "GPUAndViewerMemory": "GPU activations, weights, renderer textures, OS cache and pre-existing viewer data require separate measurements of the complete process. Metal memory is already included in phys_footprint."
+}

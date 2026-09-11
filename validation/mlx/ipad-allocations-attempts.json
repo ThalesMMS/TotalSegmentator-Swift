@@ -1,0 +1,32 @@
+{
+  "appExecutableSHA256": "fbc81a175b222ff8fcccb3b3f5f851b6bfdaef2647b67ec85d96d38a073008b4",
+  "attempts": [
+    {
+      "getTaskAllow": true,
+      "mode": "attach-to-observed-pid",
+      "outcome": "xctrace-could-not-find-process",
+      "physicalDeviceInXctraceInventory": true,
+      "processStillAliveInCoreDevice": true,
+      "recordExitCode": 21,
+      "xctraceReportedDeviceOffline": false
+    },
+    {
+      "gracefulSignalsIgnored": true,
+      "mode": "instruments-launch",
+      "outcome": "stalled-before-app-launch",
+      "ownedTraceTerminated": true,
+      "processesObservedDuringLaunch": 0,
+      "recordExitCode": -9,
+      "requestedDurationSeconds": 40
+    }
+  ],
+  "includedInPerformanceBaseline": false,
+  "largeAllocationAttributionProven": false,
+  "limitations": [
+    "Neither attempt yielded usable allocation stacks.",
+    "The source uses Float32 preparation and compact UInt8 labels, but these attempts do not independently establish allocation types or absence of a full Double volume at runtime.",
+    "The previous successful Metal System Trace belongs to the standalone nominal-forward host and is a different measurement."
+  ],
+  "schema": "ts-sanitized-ipad-allocations-attempts-v1",
+  "stacksCollected": false
+}

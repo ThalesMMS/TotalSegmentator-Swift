@@ -1,0 +1,186 @@
+{
+  "cases": [
+    {
+      "bytes": 5520256,
+      "canonicalShapeXYZ": [
+        122,
+        101,
+        112
+      ],
+      "cropBoundsDHW": [
+        [
+          0,
+          112
+        ],
+        [
+          0,
+          101
+        ],
+        [
+          0,
+          122
+        ]
+      ],
+      "file": "example_ct-preprocessed.f32",
+      "layout": "DHW",
+      "maximum": 3.2546918392181396,
+      "minimum": -1.8943732976913452,
+      "name": "example_ct",
+      "outerInputDType": "float64",
+      "outerOutputCast": "none",
+      "preprocessedDType": "float32",
+      "preprocessedSHA256": "e29850dd2dd2b1564f70441c04f2cb86690fa573e53273c5fc0cc216c9591bed",
+      "preprocessedShapeDHW": [
+        112,
+        101,
+        122
+      ],
+      "resampled": false,
+      "shapeBeforeCropDHW": [
+        112,
+        101,
+        122
+      ],
+      "sourceOrientation": [
+        "R",
+        "A",
+        "S"
+      ],
+      "sourceSHA256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+      "sourceShapeXYZ": [
+        122,
+        101,
+        112
+      ],
+      "sourceSpacingXYZ": [
+        3.0,
+        3.0,
+        3.0
+      ],
+      "url": "https://raw.githubusercontent.com/wasserth/TotalSegmentator/a0d35d5996a9c096caed4184cededdbf2ede5268/tests/reference_files/example_ct.nii.gz"
+    },
+    {
+      "bytes": 3741696,
+      "canonicalShapeXYZ": [
+        233,
+        167,
+        191
+      ],
+      "cropBoundsDHW": [
+        [
+          0,
+          96
+        ],
+        [
+          0,
+          84
+        ],
+        [
+          0,
+          116
+        ]
+      ],
+      "file": "aorta-preprocessed.f32",
+      "layout": "DHW",
+      "maximum": 3.2546918392181396,
+      "minimum": -1.8943732976913452,
+      "name": "aorta",
+      "outerInputDType": "float64",
+      "outerOutputCast": "int32",
+      "preprocessedDType": "float32",
+      "preprocessedSHA256": "13b6feeaf298109837ea8600b9998a99e6051c65d88531ec7c13e7b662f74197",
+      "preprocessedShapeDHW": [
+        96,
+        84,
+        116
+      ],
+      "resampled": true,
+      "shapeBeforeCropDHW": [
+        96,
+        84,
+        116
+      ],
+      "sourceOrientation": [
+        "L",
+        "P",
+        "S"
+      ],
+      "sourceSHA256": "372d98723e3283a8d4a0ae2f0ef1e581c0ad17b673b30b2e8d3e215180cc2a12",
+      "sourceShapeXYZ": [
+        233,
+        167,
+        191
+      ],
+      "sourceSpacingXYZ": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "url": "https://raw.githubusercontent.com/wasserth/TotalSegmentator/a0d35d5996a9c096caed4184cededdbf2ede5268/tests/reference_files/aorta_report/example_ct.nii.gz"
+    },
+    {
+      "bytes": 696864,
+      "canonicalShapeXYZ": [
+        122,
+        102,
+        112
+      ],
+      "cropBoundsDHW": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          51
+        ],
+        [
+          0,
+          61
+        ]
+      ],
+      "file": "pulmonary-preprocessed.f32",
+      "layout": "DHW",
+      "maximum": 3.2546918392181396,
+      "minimum": -1.8943732976913452,
+      "name": "pulmonary",
+      "outerInputDType": "float64",
+      "outerOutputCast": "int32",
+      "preprocessedDType": "float32",
+      "preprocessedSHA256": "c60188bab7f1b71e48df6028abab399aeb071ddf0d63e17fa43cd8708ca8e896",
+      "preprocessedShapeDHW": [
+        56,
+        51,
+        61
+      ],
+      "resampled": true,
+      "shapeBeforeCropDHW": [
+        56,
+        51,
+        61
+      ],
+      "sourceOrientation": [
+        "L",
+        "P",
+        "S"
+      ],
+      "sourceSHA256": "4da078fe43c9aa4d358903ac95105cea4fbe93b029474e4701bdde4db72126eb",
+      "sourceShapeXYZ": [
+        122,
+        102,
+        112
+      ],
+      "sourceSpacingXYZ": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "url": "https://raw.githubusercontent.com/wasserth/TotalSegmentator/a0d35d5996a9c096caed4184cededdbf2ede5268/tests/reference_files/pulmonary_report/models/ct_cropped.nii.gz"
+    }
+  ],
+  "format": "ts-mlx-preprocessing-reference-v1",
+  "innerResampling": "identity at 3 mm",
+  "license": "Upstream repository Apache-2.0; data remains local pending redistribution review.",
+  "nnunetVersion": "2.6.2",
+  "scope": "Three distinct upstream files; independent patient identities have not been established."
+}

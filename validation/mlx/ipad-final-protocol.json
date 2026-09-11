@@ -1,0 +1,560 @@
+{
+  "executableRole": "Accepted cold/warm performance protocol; a later lifecycle-guard executable has a separate smoke report",
+  "interactiveForegroundFrameProven": false,
+  "processes": [
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "configuration": "Release",
+      "csvStageSummary": {
+        "blending": {
+          "lastFootprintBytes": 520210616,
+          "observedDurationSeconds": 8.9248405417311,
+          "peakFootprintBytes": 1178028192,
+          "sampleCount": 659
+        },
+        "dicomDecode": {
+          "lastFootprintBytes": 62423952,
+          "observedDurationSeconds": 1.5475186666590162,
+          "peakFootprintBytes": 62423952,
+          "sampleCount": 32
+        },
+        "discard": {
+          "lastFootprintBytes": 637044656,
+          "observedDurationSeconds": 2.0055587083334103,
+          "peakFootprintBytes": 743786416,
+          "sampleCount": 42
+        },
+        "emptyApp": {
+          "lastFootprintBytes": 38224736,
+          "observedDurationSeconds": 3.0024651249987073,
+          "peakFootprintBytes": 38224736,
+          "sampleCount": 64
+        },
+        "examOpen": {
+          "lastFootprintBytes": 458819288,
+          "observedDurationSeconds": 4.702246000000741,
+          "peakFootprintBytes": 538855104,
+          "sampleCount": 101
+        },
+        "loadWeights": {
+          "lastFootprintBytes": 594839688,
+          "observedDurationSeconds": 0.1902328750002198,
+          "peakFootprintBytes": 594839688,
+          "sampleCount": 7
+        },
+        "overlay": {
+          "lastFootprintBytes": 645711792,
+          "observedDurationSeconds": 2.0304580833180808,
+          "peakFootprintBytes": 702154672,
+          "sampleCount": 43
+        },
+        "patchInference": {
+          "lastFootprintBytes": 1174325408,
+          "observedDurationSeconds": 5.469187874929048,
+          "peakFootprintBytes": 2440054944,
+          "sampleCount": 125
+        },
+        "prepare": {
+          "lastFootprintBytes": 500271216,
+          "observedDurationSeconds": 0.5910585833480582,
+          "peakFootprintBytes": 500271216,
+          "sampleCount": 16
+        },
+        "restore": {
+          "lastFootprintBytes": 702154672,
+          "observedDurationSeconds": 0.5932137499912642,
+          "peakFootprintBytes": 702154672,
+          "sampleCount": 14
+        }
+      },
+      "durationSeconds": 29.057356833363883,
+      "gapsOver100Milliseconds": 0,
+      "hostXcode": "Xcode 26.6\nBuild version 17F113",
+      "inferenceStatus": "passed",
+      "maxGapMilliseconds": 51.00224999478087,
+      "metalDevice": "Apple M4 GPU",
+      "osVersion": "Version 27.0 (Build 24A5430a)",
+      "peakGiB": 2.2724782526493073,
+      "physicalMemoryBytes": 7732772864,
+      "postDiscardResidual": null,
+      "readFailures": 0,
+      "runs": [
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 441.56417083740234,
+          "firstInProcess": true,
+          "increaseMiB": 1885.4535598754883,
+          "iteration": 1,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2327.0177307128906,
+          "pipelineSeconds": 15.603982000029646,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        }
+      ],
+      "sourceCommits": {
+        "core": "e0fb5632d6a39d8189e8b361b5900170e20c19d6",
+        "isis": "96cfed847573377cd602615ff53e65d0780adf7a"
+      },
+      "sourceHadUncommittedChanges": {
+        "core": true,
+        "isis": true
+      },
+      "stageTimingDefinition": "Sum of consecutive sample intervals attributed to the earlier row stage; boundary samples preserve transitions",
+      "status": "passed",
+      "writeFailures": 0
+    },
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "configuration": "Release",
+      "csvStageSummary": {
+        "blending": {
+          "lastFootprintBytes": 516950248,
+          "observedDurationSeconds": 9.018068541656248,
+          "peakFootprintBytes": 1174636800,
+          "sampleCount": 660
+        },
+        "dicomDecode": {
+          "lastFootprintBytes": 62489488,
+          "observedDurationSeconds": 1.5499793750350364,
+          "peakFootprintBytes": 62489488,
+          "sampleCount": 33
+        },
+        "discard": {
+          "lastFootprintBytes": 595740712,
+          "observedDurationSeconds": 2.004145958344452,
+          "peakFootprintBytes": 702482472,
+          "sampleCount": 43
+        },
+        "emptyApp": {
+          "lastFootprintBytes": 37946208,
+          "observedDurationSeconds": 3.002380666672252,
+          "peakFootprintBytes": 38470544,
+          "sampleCount": 64
+        },
+        "examOpen": {
+          "lastFootprintBytes": 476448520,
+          "observedDurationSeconds": 4.494732999999542,
+          "peakFootprintBytes": 534972120,
+          "sampleCount": 95
+        },
+        "loadWeights": {
+          "lastFootprintBytes": 589940920,
+          "observedDurationSeconds": 0.19239712500711903,
+          "peakFootprintBytes": 589940920,
+          "sampleCount": 8
+        },
+        "overlay": {
+          "lastFootprintBytes": 640288808,
+          "observedDurationSeconds": 2.017111166671384,
+          "peakFootprintBytes": 696731688,
+          "sampleCount": 42
+        },
+        "patchInference": {
+          "lastFootprintBytes": 1171097832,
+          "observedDurationSeconds": 5.345153916685376,
+          "peakFootprintBytes": 2349631696,
+          "sampleCount": 123
+        },
+        "prepare": {
+          "lastFootprintBytes": 508561520,
+          "observedDurationSeconds": 0.5894265416427515,
+          "peakFootprintBytes": 508561520,
+          "sampleCount": 16
+        },
+        "restore": {
+          "lastFootprintBytes": 696731688,
+          "observedDurationSeconds": 0.437795499979984,
+          "peakFootprintBytes": 696731688,
+          "sampleCount": 11
+        }
+      },
+      "durationSeconds": 28.651759458356537,
+      "gapsOver100Milliseconds": 0,
+      "hostXcode": "Xcode 26.6\nBuild version 17F113",
+      "inferenceStatus": "passed",
+      "maxGapMilliseconds": 50.96324998885393,
+      "metalDevice": "Apple M4 GPU",
+      "osVersion": "Version 27.0 (Build 24A5430a)",
+      "peakGiB": 2.1882650405168533,
+      "physicalMemoryBytes": 7732772864,
+      "postDiscardResidual": null,
+      "readFailures": 0,
+      "runs": [
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 458.37671661376953,
+          "firstInProcess": true,
+          "increaseMiB": 1782.4066848754883,
+          "iteration": 1,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2240.783401489258,
+          "pipelineSeconds": 15.418680416652933,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        }
+      ],
+      "sourceCommits": {
+        "core": "e0fb5632d6a39d8189e8b361b5900170e20c19d6",
+        "isis": "96cfed847573377cd602615ff53e65d0780adf7a"
+      },
+      "sourceHadUncommittedChanges": {
+        "core": true,
+        "isis": true
+      },
+      "stageTimingDefinition": "Sum of consecutive sample intervals attributed to the earlier row stage; boundary samples preserve transitions",
+      "status": "passed",
+      "writeFailures": 0
+    },
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "configuration": "Release",
+      "csvStageSummary": {
+        "blending": {
+          "lastFootprintBytes": 518080720,
+          "observedDurationSeconds": 8.951655916578602,
+          "peakFootprintBytes": 1173637304,
+          "sampleCount": 661
+        },
+        "dicomDecode": {
+          "lastFootprintBytes": 62882680,
+          "observedDurationSeconds": 1.5787118750158697,
+          "peakFootprintBytes": 62882680,
+          "sampleCount": 33
+        },
+        "discard": {
+          "lastFootprintBytes": 612829128,
+          "observedDurationSeconds": 2.0095038333674893,
+          "peakFootprintBytes": 715376584,
+          "sampleCount": 43
+        },
+        "emptyApp": {
+          "lastFootprintBytes": 38028104,
+          "observedDurationSeconds": 3.0016522083315067,
+          "peakFootprintBytes": 38028104,
+          "sampleCount": 64
+        },
+        "examOpen": {
+          "lastFootprintBytes": 478840560,
+          "observedDurationSeconds": 4.621881875034887,
+          "peakFootprintBytes": 539100864,
+          "sampleCount": 99
+        },
+        "loadWeights": {
+          "lastFootprintBytes": 592627872,
+          "observedDurationSeconds": 0.21405420830706134,
+          "peakFootprintBytes": 592627872,
+          "sampleCount": 8
+        },
+        "overlay": {
+          "lastFootprintBytes": 615253960,
+          "observedDurationSeconds": 2.0027608333039097,
+          "peakFootprintBytes": 697927624,
+          "sampleCount": 42
+        },
+        "patchInference": {
+          "lastFootprintBytes": 1172195512,
+          "observedDurationSeconds": 5.291948750091251,
+          "peakFootprintBytes": 2406303928,
+          "sampleCount": 120
+        },
+        "prepare": {
+          "lastFootprintBytes": 499009624,
+          "observedDurationSeconds": 0.6053740833303891,
+          "peakFootprintBytes": 499009624,
+          "sampleCount": 16
+        },
+        "restore": {
+          "lastFootprintBytes": 697927624,
+          "observedDurationSeconds": 0.4237498749862425,
+          "peakFootprintBytes": 697927624,
+          "sampleCount": 10
+        }
+      },
+      "durationSeconds": 28.701834166655317,
+      "gapsOver100Milliseconds": 0,
+      "hostXcode": "Xcode 26.6\nBuild version 17F113",
+      "inferenceStatus": "passed",
+      "maxGapMilliseconds": 51.03250005049631,
+      "metalDevice": "Apple M4 GPU",
+      "osVersion": "Version 27.0 (Build 24A5430a)",
+      "peakGiB": 2.241045169532299,
+      "physicalMemoryBytes": 7732772864,
+      "postDiscardResidual": null,
+      "readFailures": 0,
+      "runs": [
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 456.65794372558594,
+          "firstInProcess": true,
+          "increaseMiB": 1838.1723098754883,
+          "iteration": 1,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2294.830253601074,
+          "pipelineSeconds": 15.322475499997381,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        }
+      ],
+      "sourceCommits": {
+        "core": "e0fb5632d6a39d8189e8b361b5900170e20c19d6",
+        "isis": "96cfed847573377cd602615ff53e65d0780adf7a"
+      },
+      "sourceHadUncommittedChanges": {
+        "core": true,
+        "isis": true
+      },
+      "stageTimingDefinition": "Sum of consecutive sample intervals attributed to the earlier row stage; boundary samples preserve transitions",
+      "status": "passed",
+      "writeFailures": 0
+    },
+    {
+      "appExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+      "configuration": "Release",
+      "csvStageSummary": {
+        "blending": {
+          "lastFootprintBytes": 516507880,
+          "observedDurationSeconds": 98.11316695885034,
+          "peakFootprintBytes": 1545603304,
+          "sampleCount": 7239
+        },
+        "dicomDecode": {
+          "lastFootprintBytes": 62735224,
+          "observedDurationSeconds": 1.5487122500198893,
+          "peakFootprintBytes": 62735224,
+          "sampleCount": 33
+        },
+        "discard": {
+          "lastFootprintBytes": 611207112,
+          "observedDurationSeconds": 22.332086125039496,
+          "peakFootprintBytes": 742000584,
+          "sampleCount": 471
+        },
+        "emptyApp": {
+          "lastFootprintBytes": 38011720,
+          "observedDurationSeconds": 3.0020766666857526,
+          "peakFootprintBytes": 38011720,
+          "sampleCount": 64
+        },
+        "examOpen": {
+          "lastFootprintBytes": 487753408,
+          "observedDurationSeconds": 4.550417208287399,
+          "peakFootprintBytes": 540673656,
+          "sampleCount": 97
+        },
+        "loadWeights": {
+          "lastFootprintBytes": 713345280,
+          "observedDurationSeconds": 0.6879954166361131,
+          "peakFootprintBytes": 727468312,
+          "sampleCount": 37
+        },
+        "overlay": {
+          "lastFootprintBytes": 620054472,
+          "observedDurationSeconds": 22.172812333272304,
+          "peakFootprintBytes": 696895432,
+          "sampleCount": 466
+        },
+        "patchInference": {
+          "lastFootprintBytes": 1170671848,
+          "observedDurationSeconds": 57.10164733289275,
+          "peakFootprintBytes": 2432551048,
+          "sampleCount": 1322
+        },
+        "prepare": {
+          "lastFootprintBytes": 624117944,
+          "observedDurationSeconds": 6.810052333341446,
+          "peakFootprintBytes": 665667840,
+          "sampleCount": 177
+        },
+        "restore": {
+          "lastFootprintBytes": 676579272,
+          "observedDurationSeconds": 4.416806375025772,
+          "peakFootprintBytes": 696895432,
+          "sampleCount": 110
+        }
+      },
+      "durationSeconds": 220.7363211250049,
+      "gapsOver100Milliseconds": 0,
+      "hostXcode": "Xcode 26.6\nBuild version 17F113",
+      "inferenceStatus": "passed",
+      "maxGapMilliseconds": 54.24504168331623,
+      "metalDevice": "Apple M4 GPU",
+      "osVersion": "Version 27.0 (Build 24A5430a)",
+      "peakGiB": 2.2654897049069405,
+      "physicalMemoryBytes": 7732772864,
+      "postDiscardResidual": {
+        "definition": "Median phys_footprint of discard-stage samples in the last one second before the first warm call and before final report completion",
+        "differenceMiB": -19.734375,
+        "finalAfterDiscardMiB": 582.8925247192383,
+        "sampleCounts": [
+          20,
+          21
+        ],
+        "warmedBaselineMiB": 602.6268997192383
+      },
+      "readFailures": 0,
+      "runs": [
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 465.15789794921875,
+          "firstInProcess": true,
+          "increaseMiB": 1854.7035598754883,
+          "iteration": 1,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2319.861457824707,
+          "pipelineSeconds": 15.245443249994423,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 602.6268997192383,
+          "firstInProcess": false,
+          "increaseMiB": 1640.8283996582031,
+          "iteration": 2,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2243.4552993774414,
+          "pipelineSeconds": 15.132808000023942,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 470.2987289428711,
+          "firstInProcess": false,
+          "increaseMiB": 1683.6253204345703,
+          "iteration": 3,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2153.9240493774414,
+          "pipelineSeconds": 15.330660166684538,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 559.8925476074219,
+          "firstInProcess": false,
+          "increaseMiB": 1756.5315017700195,
+          "iteration": 4,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2316.4240493774414,
+          "pipelineSeconds": 15.145542666665278,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 463.5330581665039,
+          "firstInProcess": false,
+          "increaseMiB": 1854.5941162109375,
+          "iteration": 5,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2318.1271743774414,
+          "pipelineSeconds": 15.074901416664943,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 440.0174331665039,
+          "firstInProcess": false,
+          "increaseMiB": 1848.2347412109375,
+          "iteration": 6,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2288.2521743774414,
+          "pipelineSeconds": 15.15259041666286,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 453.5486831665039,
+          "firstInProcess": false,
+          "increaseMiB": 1864.6566162109375,
+          "iteration": 7,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2318.2052993774414,
+          "pipelineSeconds": 15.20249895832967,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 579.5487747192383,
+          "firstInProcess": false,
+          "increaseMiB": 1634.1096496582031,
+          "iteration": 8,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2213.6584243774414,
+          "pipelineSeconds": 15.076428791682702,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 600.4081497192383,
+          "firstInProcess": false,
+          "increaseMiB": 1690.0315246582031,
+          "iteration": 9,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2290.4396743774414,
+          "pipelineSeconds": 15.172175458341371,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 595.5800247192383,
+          "firstInProcess": false,
+          "increaseMiB": 1644.2346267700195,
+          "iteration": 10,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2239.814651489258,
+          "pipelineSeconds": 15.246295791643206,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        },
+        {
+          "admissionVersion": "ipad-ct461-v2",
+          "baselineMiB": 553.9393997192383,
+          "firstInProcess": false,
+          "increaseMiB": 1506.6409225463867,
+          "iteration": 11,
+          "mlxActiveBytesAfterRun": 0,
+          "mlxCacheBytesAfterRun": 0,
+          "peakMiB": 2060.580322265625,
+          "pipelineSeconds": 15.166593916655984,
+          "thermalEnd": 0,
+          "thermalStart": 0
+        }
+      ],
+      "sourceCommits": {
+        "core": "e0fb5632d6a39d8189e8b361b5900170e20c19d6",
+        "isis": "96cfed847573377cd602615ff53e65d0780adf7a"
+      },
+      "sourceHadUncommittedChanges": {
+        "core": true,
+        "isis": true
+      },
+      "stageTimingDefinition": "Sum of consecutive sample intervals attributed to the earlier row stage; boundary samples preserve transitions",
+      "status": "passed",
+      "writeFailures": 0
+    }
+  ],
+  "sceneActivityStateRecorded": false,
+  "schema": "ts-sanitized-viewer-protocol-v1",
+  "timingEndpoint": "Pipeline completion and labelmap publication to the overlay state; no presented-frame timestamp was measured"
+}

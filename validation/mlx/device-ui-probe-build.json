@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-09-11T04:52:57.767350+00:00",
+  "scope": "Standalone XCTest UI probe compilation only; no physical execution or network state changes",
+  "build": {
+    "action": "build-for-testing",
+    "platform": "iOS physical generic",
+    "swiftVersion": "6",
+    "jobs": 1,
+    "codeSigning": "Apple development automatic; locally configured team",
+    "result": "passed",
+    "codesignVerification": "passed"
+  },
+  "localHelperChecks": [
+    "Private plan environment injection",
+    "Absolute xctestrun paths preserve independent runner host",
+    "Exact state attachment parsing",
+    "Reject attachment path traversal"
+  ],
+  "physicalValidation": {
+    "executed": false,
+    "screenshotAndCAMetalLayer": "pending",
+    "observedNetworkSwitches": "pending",
+    "offlineInferenceAndRadioRestoration": "pending",
+    "realViewerActions": "pending"
+  },
+  "sourceSHA256": {
+    "DeviceUITests/DeviceUIProbe.xcodeproj/project.pbxproj": "3c7f1e08a76e9759d0b553e9bbe512b9b9b7c62bc958d5f513714eeb29b8f4b7",
+    "DeviceUITests/DeviceUIProbe.xcodeproj/xcshareddata/xcschemes/DeviceUIProbe.xcscheme": "b2f3be49619919f2910ab203c669e2045e9036d6a0539de6339ff6d839799b67",
+    "DeviceUITests/README.md": "9c90cacfe41102939996f6123c91eb4aaf1217e1683f84ca75e8c15e19ef6ddb",
+    "DeviceUITests/Sources/DeviceUIProbe.swift": "2f621071f9bd23e7026c40bdb0ba05e9f7f1e3802faf3fba7a5890bf6021dc3c",
+    "DeviceUITests/run.py": "7deb1957196e6e0f48403a27c8ea5a8629159af9b7157a579580bdd3e41a854e"
+  }
+}

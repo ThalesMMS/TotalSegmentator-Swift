@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-09-11T05:14:24.587782+00:00",
+  "scope": "Physical UI probe attempts; no successful UI automation, screenshot, anatomical visual review, offline inference or interaction qualification",
+  "viewerExecutableSHA256": "d57e27b9fcd03fb451936fd4b856234cd63c3036627d3a53379a01b59bdd5bc0",
+  "viewerExecutableProvenance": "Device agent confirmed installed Release executable; same artifact hash in preceding physical benchmark collection",
+  "environment": {
+    "deviceClass": "iPad Pro 13-inch (M4)",
+    "osVersion": "27.0",
+    "osReleaseType": "Beta",
+    "transport": "wired",
+    "developerMode": "enabled",
+    "passcodeRequired": false,
+    "unlockedSinceBoot": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "destinationSelection": "CoreDevice identifier",
+      "result": "failedBeforeTestExecution",
+      "runnerLaunched": true,
+      "testCasesExecuted": 0,
+      "failure": "The test runner failed to initialize for UI testing: Timed out while enabling automation mode.",
+      "elapsedSeconds": 62.972,
+      "attachmentsExported": 0,
+      "privateLogSHA256": "7ad0e1c2cf1a2d3262575b3b41ba249fd9f4a05f5ed480a8e40537112c52209a"
+    },
+    {
+      "attempt": 2,
+      "destinationSelection": "canonical physical UDID",
+      "result": "failedBeforeTestExecution",
+      "runnerLaunched": true,
+      "testCasesExecuted": 0,
+      "failure": "The test runner failed to initialize for UI testing: Timed out while enabling automation mode.",
+      "elapsedSeconds": 61.853,
+      "attachmentsExported": 0,
+      "privateLogSHA256": "2b85fc2bde45b1afdc205f190856f2a1e09e6dded0b9f591de4788bb7e72bdd6"
+    }
+  ],
+  "fallback": {
+    "method": "QuickTime Player Screen input via USB, operated through observed native macOS UI",
+    "deviceListedAsScreenInput": true,
+    "preview": "black",
+    "usablePhysicalScreenshot": false,
+    "recordingStarted": false,
+    "interpretation": "Unsuccessful capture attempt; does not establish any overlay rendering defect"
+  },
+  "radioState": {
+    "observed": false,
+    "modified": false,
+    "restorationRequired": false
+  },
+  "applicationState": {
+    "forcedRelaunch": false,
+    "existingViewerProcessReactivated": true,
+    "overlayVisuallyVerified": false
+  },
+  "pending": [
+    "Physical viewer AX and real composed screenshot",
+    "Anatomical overlay at displayed slice 381",
+    "Observed scroll, zoom, pan and flip actions",
+    "User-triggered cancel preserving previous mask",
+    "User-triggered series change and background/foreground during inference",
+    "Airplane on plus Wi-Fi off inference with verified restoration",
+    "Separate interactive Animation Hitches trace"
+  ],
+  "nextStep": "Confirm device is unlocked and any UI automation prompt is resolved, then rerun the private observation plan before selecting controls"
+}

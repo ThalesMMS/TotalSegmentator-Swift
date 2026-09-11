@@ -1,5 +1,9 @@
 import Foundation
+#if canImport(Darwin)
+import zlib
+#else
 import CZlib
+#endif
 #if canImport(Darwin)
 import Darwin
 #else

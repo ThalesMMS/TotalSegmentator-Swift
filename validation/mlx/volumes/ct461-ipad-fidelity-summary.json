@@ -1,0 +1,77 @@
+{
+  "caseAlias": "CT-461-A",
+  "clinicalValidation": false,
+  "datasetID": 297,
+  "exportedRunCount": 4,
+  "fold": 0,
+  "format": "ts-mlx-sanitized-viewer-fidelity-v1",
+  "freshNormalizedExportCount": 1,
+  "geometryGate": {
+    "affineAbsoluteTolerance": 1e-05,
+    "affineRelativeTolerance": 0,
+    "sameShapeRequired": true
+  },
+  "labels": {
+    "differentVoxels": 18264,
+    "foregroundMeanDice": 0.9994431177203484,
+    "foregroundMinimumDice": 0.9951023714832817,
+    "labelAgreement": 0.9998488684796977,
+    "minimumDiceForReferenceAtLeast100Voxels": 0.9951023714832817,
+    "originalGridGeometryChecked": true,
+    "passed": true,
+    "voxelCount": 120848384
+  },
+  "labelsBitwiseEqualAcrossExportedProcesses": true,
+  "labelsBitwiseEqualToMacFP16": true,
+  "maximumPerStructureASDMM": 0.04842969137212015,
+  "maximumPerStructureHD95MM": 0.0,
+  "nativeExecution": {
+    "accumulation": "referenceFloat16",
+    "networkPrecision": "fp16",
+    "weightsSHA256": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+  },
+  "normalized": {
+    "absoluteTolerance": 0.0,
+    "differentFloat32BitPatterns": 0,
+    "geometryChecked": true,
+    "maximumAbsoluteError": 0.0,
+    "meanAbsoluteError": 0.0,
+    "passed": true,
+    "voxelCount": 3479670
+  },
+  "passed": true,
+  "patchCount": 8,
+  "platform": "iPadOS / MLX Metal",
+  "privateSourceContentIncluded": false,
+  "profile": "fast",
+  "provenance": {
+    "buildScope": "Signed Release before sampler/lifecycle/admission-v2 corrections. Later operational runs require their own executable identity.",
+    "comparisonSourceChecksums": {
+      "tools/mlx_compare_segmentations.py": "71f5b8bd8aaa9e7a80baa2190a4aeb6c7e1056cf502311536ed16e58d1314b49",
+      "tools/mlx_compare_viewer_benchmark.py": "d97f240b5e56839566581f05cfb63327c1372b8c617ebcdb64df42268734e589"
+    },
+    "measuredIsisExecutableSHA256": "808a835c4e8d94c6591c640df2ca3dba51083598ef06f98ca6ef8ab7166055d4",
+    "mlxSwiftRevision": "ab924c82ead3b970caaa1c0ac11171de23f0305a"
+  },
+  "recordedAtUTC": "2026-09-11T04:33:40.228726+00:00",
+  "reference": {
+    "accumulatorDType": "float16",
+    "backend": "PyTorch CPU / nnunetv2 2.6.2",
+    "checkpointSHA256": "1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac",
+    "datasetSHA256": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a",
+    "networkDType": "float32",
+    "plansSHA256": "d1cb3c15f53dc36fdb618e0f9082573d1f50b74a9b5fa73094ac8680845839f1",
+    "threads": 2,
+    "upstreamCommit": "a0d35d5996a9c096caed4184cededdbf2ede5268"
+  },
+  "scope": "First-call label exports from four FP16 physical viewer processes, including the first call of the repeated-run protocol. The normalized input was freshly exported only in the first process and preserved thereafter. Timing, memory, thermal behavior and unexported warm-call label repeatability are separate evidence.",
+  "task": "total",
+  "thresholds": {
+    "allowVanishedReferenceStructures": false,
+    "labelAgreement": 0.995,
+    "minimumForegroundDice": 0.99,
+    "minimumReferenceVoxelsForDiceGate": 100
+  },
+  "tta": false,
+  "vanishedReferenceStructureCount": 0
+}

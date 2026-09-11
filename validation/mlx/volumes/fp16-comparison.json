@@ -1,0 +1,3272 @@
+{
+  "cases": [
+    {
+      "case": "example_ct",
+      "differentVoxels": 286,
+      "foregroundMeanDice": 0.9993151020896348,
+      "foregroundMinimumDice": 0.9937888198757764,
+      "geometryNote": "Original shape and affine checked",
+      "labelAgreement": 0.9997927632341689,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.996,
+      "nativeExecution": {
+        "accumulation": "referenceFloat16",
+        "networkPrecision": "fp16",
+        "weightsSHA256": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+      },
+      "nativeSHA256": "c3b43cb2c19fc67b9a2c3ae3cfb5da427ff578f1d4aa9c1b2aa3feb1d1e9f861",
+      "nativeVoxelCounts": {
+        "1": 9830,
+        "10": 250,
+        "100": 203,
+        "101": 198,
+        "102": 222,
+        "103": 131,
+        "11": 1296,
+        "110": 68,
+        "111": 138,
+        "112": 163,
+        "113": 194,
+        "114": 207,
+        "115": 80,
+        "117": 2410,
+        "14": 2659,
+        "18": 20338,
+        "19": 2396,
+        "2": 7079,
+        "20": 59365,
+        "21": 17719,
+        "22": 532,
+        "25": 5883,
+        "26": 1768,
+        "27": 2471,
+        "28": 2428,
+        "29": 2422,
+        "3": 5122,
+        "30": 2244,
+        "31": 2215,
+        "32": 1805,
+        "33": 77,
+        "4": 1338,
+        "5": 41825,
+        "52": 1827,
+        "6": 4857,
+        "63": 2287,
+        "64": 1156,
+        "65": 701,
+        "66": 728,
+        "67": 1382,
+        "68": 1192,
+        "7": 826,
+        "75": 4720,
+        "76": 4433,
+        "77": 13165,
+        "78": 13297,
+        "79": 1595,
+        "8": 184,
+        "80": 11666,
+        "81": 13472,
+        "82": 9007,
+        "83": 9020,
+        "84": 2516,
+        "85": 2690,
+        "86": 15374,
+        "87": 15145,
+        "88": 10297,
+        "89": 9960,
+        "9": 216,
+        "98": 97,
+        "99": 151
+      },
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "perLabelDice": {
+        "1": 0.9998982706002034,
+        "10": 0.996,
+        "100": 1.0,
+        "101": 1.0,
+        "102": 1.0,
+        "103": 1.0,
+        "11": 0.9996143463170073,
+        "110": 1.0,
+        "111": 1.0,
+        "112": 1.0,
+        "113": 1.0,
+        "114": 0.9975903614457832,
+        "115": 0.9937888198757764,
+        "117": 0.9975165562913907,
+        "14": 0.999624060150376,
+        "18": 0.9991642495452534,
+        "19": 0.9987494789495623,
+        "2": 0.9992941840767928,
+        "20": 0.999284469623631,
+        "21": 0.9998307093279161,
+        "22": 0.9971883786316776,
+        "25": 0.9998300186979432,
+        "26": 1.0,
+        "27": 0.9995954692556634,
+        "28": 0.9993825890100844,
+        "29": 1.0,
+        "3": 1.0,
+        "30": 0.9997772332368011,
+        "31": 0.9997743173098623,
+        "32": 0.9997230684021047,
+        "33": 1.0,
+        "4": 0.9996264475158759,
+        "5": 0.9997370685533989,
+        "52": 1.0,
+        "6": 0.9994855437802243,
+        "63": 0.9997814207650273,
+        "64": 0.9991356957649092,
+        "65": 1.0,
+        "66": 1.0,
+        "67": 1.0,
+        "68": 0.99958071278826,
+        "7": 0.9987908101571947,
+        "75": 0.9994705072540506,
+        "76": 0.9996617431502988,
+        "77": 0.9996203492786636,
+        "78": 0.9997367530367418,
+        "79": 1.0,
+        "8": 1.0,
+        "80": 0.9995287666538148,
+        "81": 0.9998144643586033,
+        "82": 0.9993896687565889,
+        "83": 0.9997783196630459,
+        "84": 0.9988090512107979,
+        "85": 0.9994422755158952,
+        "86": 0.9996098575980232,
+        "87": 0.9998679606522743,
+        "88": 0.9993686562090234,
+        "89": 0.9998493900296199,
+        "9": 0.9976905311778291,
+        "98": 0.9948186528497409,
+        "99": 1.0
+      },
+      "perLabelSurface": {
+        "1": {
+          "asdMM": 0.0023355391202802647,
+          "cropShapeDHW": [
+            31,
+            39,
+            36
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2569,
+          "referenceSurfaceVoxels": 2569,
+          "status": "measured"
+        },
+        "10": {
+          "asdMM": 0.03428571428571429,
+          "cropShapeDHW": [
+            12,
+            12,
+            9
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 175,
+          "referenceSurfaceVoxels": 175,
+          "status": "measured"
+        },
+        "100": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "101": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "102": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "103": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "11": {
+          "asdMM": 0.0031512605042016808,
+          "cropShapeDHW": [
+            10,
+            50,
+            42
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 952,
+          "referenceSurfaceVoxels": 952,
+          "status": "measured"
+        },
+        "110": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "111": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "112": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "113": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "114": {
+          "asdMM": 0.007263922518159807,
+          "cropShapeDHW": [
+            28,
+            23,
+            24
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 206,
+          "referenceSurfaceVoxels": 207,
+          "status": "measured"
+        },
+        "115": {
+          "asdMM": 0.018633540372670808,
+          "cropShapeDHW": [
+            18,
+            5,
+            21
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 80,
+          "referenceSurfaceVoxels": 81,
+          "status": "measured"
+        },
+        "117": {
+          "asdMM": 0.015854374633000587,
+          "cropShapeDHW": [
+            29,
+            40,
+            100
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1700,
+          "referenceSurfaceVoxels": 1706,
+          "status": "measured"
+        },
+        "14": {
+          "asdMM": 0.001910828025477707,
+          "cropShapeDHW": [
+            11,
+            61,
+            45
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1569,
+          "referenceSurfaceVoxels": 1571,
+          "status": "measured"
+        },
+        "18": {
+          "asdMM": 0.014376255990106663,
+          "cropShapeDHW": [
+            68,
+            32,
+            80
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 6468,
+          "referenceSurfaceVoxels": 6470,
+          "status": "measured"
+        },
+        "19": {
+          "asdMM": 0.01637852593266606,
+          "cropShapeDHW": [
+            29,
+            23,
+            37
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1099,
+          "referenceSurfaceVoxels": 1099,
+          "status": "measured"
+        },
+        "2": {
+          "asdMM": 0.013917525773195877,
+          "cropShapeDHW": [
+            38,
+            28,
+            26
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1939,
+          "referenceSurfaceVoxels": 1941,
+          "status": "measured"
+        },
+        "20": {
+          "asdMM": 0.015133798817358768,
+          "cropShapeDHW": [
+            111,
+            65,
+            94
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 14959,
+          "referenceSurfaceVoxels": 14974,
+          "status": "measured"
+        },
+        "21": {
+          "asdMM": 0.006172839506172839,
+          "cropShapeDHW": [
+            30,
+            38,
+            35
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2916,
+          "referenceSurfaceVoxels": 2916,
+          "status": "measured"
+        },
+        "22": {
+          "asdMM": 0.032846715328467155,
+          "cropShapeDHW": [
+            8,
+            12,
+            14
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 274,
+          "referenceSurfaceVoxels": 274,
+          "status": "measured"
+        },
+        "25": {
+          "asdMM": 0.002102312543798178,
+          "cropShapeDHW": [
+            44,
+            28,
+            42
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2854,
+          "referenceSurfaceVoxels": 2854,
+          "status": "measured"
+        },
+        "26": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "27": {
+          "asdMM": 0.0038510911424903724,
+          "cropShapeDHW": [
+            20,
+            29,
+            34
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1168,
+          "referenceSurfaceVoxels": 1169,
+          "status": "measured"
+        },
+        "28": {
+          "asdMM": 0.004846526655896607,
+          "cropShapeDHW": [
+            17,
+            32,
+            32
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1237,
+          "referenceSurfaceVoxels": 1239,
+          "status": "measured"
+        },
+        "29": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "3": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "30": {
+          "asdMM": 0.0013256738842244808,
+          "cropShapeDHW": [
+            19,
+            32,
+            29
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1131,
+          "referenceSurfaceVoxels": 1132,
+          "status": "measured"
+        },
+        "31": {
+          "asdMM": 0.0013630168105406633,
+          "cropShapeDHW": [
+            20,
+            30,
+            27
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1100,
+          "referenceSurfaceVoxels": 1101,
+          "status": "measured"
+        },
+        "32": {
+          "asdMM": 0.003205128205128205,
+          "cropShapeDHW": [
+            16,
+            28,
+            20
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 936,
+          "referenceSurfaceVoxels": 936,
+          "status": "measured"
+        },
+        "33": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "4": {
+          "asdMM": 0.006224066390041493,
+          "cropShapeDHW": [
+            14,
+            21,
+            15
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 482,
+          "referenceSurfaceVoxels": 482,
+          "status": "measured"
+        },
+        "5": {
+          "asdMM": 0.007390072669047913,
+          "cropShapeDHW": [
+            44,
+            64,
+            72
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 8117,
+          "referenceSurfaceVoxels": 8121,
+          "status": "measured"
+        },
+        "52": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "6": {
+          "asdMM": 0.00670712232513574,
+          "cropShapeDHW": [
+            32,
+            40,
+            38
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1564,
+          "referenceSurfaceVoxels": 1567,
+          "status": "measured"
+        },
+        "63": {
+          "asdMM": 0.001413094677343382,
+          "cropShapeDHW": [
+            56,
+            12,
+            15
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1061,
+          "referenceSurfaceVoxels": 1062,
+          "status": "measured"
+        },
+        "64": {
+          "asdMM": 0.005855562784645413,
+          "cropShapeDHW": [
+            21,
+            36,
+            63
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 768,
+          "referenceSurfaceVoxels": 769,
+          "status": "measured"
+        },
+        "65": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "66": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "67": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "68": {
+          "asdMM": 0.004098360655737705,
+          "cropShapeDHW": [
+            57,
+            26,
+            25
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 732,
+          "referenceSurfaceVoxels": 732,
+          "status": "measured"
+        },
+        "7": {
+          "asdMM": 0.008071748878923767,
+          "cropShapeDHW": [
+            21,
+            24,
+            47
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 557,
+          "referenceSurfaceVoxels": 558,
+          "status": "measured"
+        },
+        "75": {
+          "asdMM": 0.008504606661941885,
+          "cropShapeDHW": [
+            21,
+            28,
+            32
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1410,
+          "referenceSurfaceVoxels": 1412,
+          "status": "measured"
+        },
+        "76": {
+          "asdMM": 0.005590756615728662,
+          "cropShapeDHW": [
+            20,
+            25,
+            34
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1341,
+          "referenceSurfaceVoxels": 1342,
+          "status": "measured"
+        },
+        "77": {
+          "asdMM": 0.005539896977354456,
+          "cropShapeDHW": [
+            62,
+            51,
+            50
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 5144,
+          "referenceSurfaceVoxels": 5145,
+          "status": "measured"
+        },
+        "78": {
+          "asdMM": 0.0037684800463812927,
+          "cropShapeDHW": [
+            62,
+            53,
+            49
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 5174,
+          "referenceSurfaceVoxels": 5175,
+          "status": "measured"
+        },
+        "79": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "8": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "80": {
+          "asdMM": 0.007959671000265322,
+          "cropShapeDHW": [
+            49,
+            25,
+            51
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3768,
+          "referenceSurfaceVoxels": 3770,
+          "status": "measured"
+        },
+        "81": {
+          "asdMM": 0.00334696913350688,
+          "cropShapeDHW": [
+            50,
+            28,
+            51
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 4033,
+          "referenceSurfaceVoxels": 4034,
+          "status": "measured"
+        },
+        "82": {
+          "asdMM": 0.009428729894620078,
+          "cropShapeDHW": [
+            47,
+            34,
+            31
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2703,
+          "referenceSurfaceVoxels": 2706,
+          "status": "measured"
+        },
+        "83": {
+          "asdMM": 0.0039026203307935326,
+          "cropShapeDHW": [
+            51,
+            37,
+            31
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2690,
+          "referenceSurfaceVoxels": 2691,
+          "status": "measured"
+        },
+        "84": {
+          "asdMM": 0.013205282112845138,
+          "cropShapeDHW": [
+            30,
+            29,
+            18
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1249,
+          "referenceSurfaceVoxels": 1250,
+          "status": "measured"
+        },
+        "85": {
+          "asdMM": 0.006838905775075988,
+          "cropShapeDHW": [
+            34,
+            28,
+            19
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1316,
+          "referenceSurfaceVoxels": 1316,
+          "status": "measured"
+        },
+        "86": {
+          "asdMM": 0.00877070861756926,
+          "cropShapeDHW": [
+            76,
+            25,
+            30
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3590,
+          "referenceSurfaceVoxels": 3593,
+          "status": "measured"
+        },
+        "87": {
+          "asdMM": 0.002466429158673609,
+          "cropShapeDHW": [
+            77,
+            24,
+            30
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3648,
+          "referenceSurfaceVoxels": 3650,
+          "status": "measured"
+        },
+        "88": {
+          "asdMM": 0.009766684753119913,
+          "cropShapeDHW": [
+            97,
+            37,
+            33
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3686,
+          "referenceSurfaceVoxels": 3686,
+          "status": "measured"
+        },
+        "89": {
+          "asdMM": 0.002512562814070352,
+          "cropShapeDHW": [
+            99,
+            35,
+            34
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3582,
+          "referenceSurfaceVoxels": 3582,
+          "status": "measured"
+        },
+        "9": {
+          "asdMM": 0.015873015873015872,
+          "cropShapeDHW": [
+            17,
+            13,
+            10
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 189,
+          "referenceSurfaceVoxels": 189,
+          "status": "measured"
+        },
+        "98": {
+          "asdMM": 0.036585365853658534,
+          "cropShapeDHW": [
+            9,
+            12,
+            9
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 82,
+          "referenceSurfaceVoxels": 82,
+          "status": "measured"
+        },
+        "99": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        }
+      },
+      "perLabelVolume": {
+        "1": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 265410.0,
+          "referenceMM3": 265410.0
+        },
+        "10": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 6750.0,
+          "referenceMM3": 6750.0
+        },
+        "100": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 5481.0,
+          "referenceMM3": 5481.0
+        },
+        "101": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 5346.0,
+          "referenceMM3": 5346.0
+        },
+        "102": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 5994.0,
+          "referenceMM3": 5994.0
+        },
+        "103": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 3537.0,
+          "referenceMM3": 3537.0
+        },
+        "11": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 34992.0,
+          "referenceMM3": 35019.0
+        },
+        "110": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 1836.0,
+          "referenceMM3": 1836.0
+        },
+        "111": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 3726.0,
+          "referenceMM3": 3726.0
+        },
+        "112": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 4401.0,
+          "referenceMM3": 4401.0
+        },
+        "113": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 5238.0,
+          "referenceMM3": 5238.0
+        },
+        "114": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 5589.0,
+          "referenceMM3": 5616.0
+        },
+        "115": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 2160.0,
+          "referenceMM3": 2187.0
+        },
+        "117": {
+          "differenceMM3": -324.0,
+          "nativeMM3": 65070.0,
+          "referenceMM3": 65394.0
+        },
+        "14": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 71793.0,
+          "referenceMM3": 71847.0
+        },
+        "18": {
+          "differenceMM3": -162.0,
+          "nativeMM3": 549126.0,
+          "referenceMM3": 549288.0
+        },
+        "19": {
+          "differenceMM3": -162.0,
+          "nativeMM3": 64692.0,
+          "referenceMM3": 64854.0
+        },
+        "2": {
+          "differenceMM3": -270.0,
+          "nativeMM3": 191133.0,
+          "referenceMM3": 191403.0
+        },
+        "20": {
+          "differenceMM3": -1701.0,
+          "nativeMM3": 1602855.0,
+          "referenceMM3": 1604556.0
+        },
+        "21": {
+          "differenceMM3": -108.0,
+          "nativeMM3": 478413.0,
+          "referenceMM3": 478521.0
+        },
+        "22": {
+          "differenceMM3": -81.0,
+          "nativeMM3": 14364.0,
+          "referenceMM3": 14445.0
+        },
+        "25": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 158841.0,
+          "referenceMM3": 158841.0
+        },
+        "26": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 47736.0,
+          "referenceMM3": 47736.0
+        },
+        "27": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 66717.0,
+          "referenceMM3": 66771.0
+        },
+        "28": {
+          "differenceMM3": -81.0,
+          "nativeMM3": 65556.0,
+          "referenceMM3": 65637.0
+        },
+        "29": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 65394.0,
+          "referenceMM3": 65394.0
+        },
+        "3": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 138294.0,
+          "referenceMM3": 138294.0
+        },
+        "30": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 60588.0,
+          "referenceMM3": 60615.0
+        },
+        "31": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 59805.0,
+          "referenceMM3": 59832.0
+        },
+        "32": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 48735.0,
+          "referenceMM3": 48762.0
+        },
+        "33": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 2079.0,
+          "referenceMM3": 2079.0
+        },
+        "4": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 36126.0,
+          "referenceMM3": 36153.0
+        },
+        "5": {
+          "differenceMM3": -594.0,
+          "nativeMM3": 1129275.0,
+          "referenceMM3": 1129869.0
+        },
+        "52": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 49329.0,
+          "referenceMM3": 49329.0
+        },
+        "6": {
+          "differenceMM3": -135.0,
+          "nativeMM3": 131139.0,
+          "referenceMM3": 131274.0
+        },
+        "63": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 61749.0,
+          "referenceMM3": 61776.0
+        },
+        "64": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 31212.0,
+          "referenceMM3": 31266.0
+        },
+        "65": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 18927.0,
+          "referenceMM3": 18927.0
+        },
+        "66": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 19656.0,
+          "referenceMM3": 19656.0
+        },
+        "67": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 37314.0,
+          "referenceMM3": 37314.0
+        },
+        "68": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 32184.0,
+          "referenceMM3": 32211.0
+        },
+        "7": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 22302.0,
+          "referenceMM3": 22356.0
+        },
+        "75": {
+          "differenceMM3": -81.0,
+          "nativeMM3": 127440.0,
+          "referenceMM3": 127521.0
+        },
+        "76": {
+          "differenceMM3": -81.0,
+          "nativeMM3": 119691.0,
+          "referenceMM3": 119772.0
+        },
+        "77": {
+          "differenceMM3": -270.0,
+          "nativeMM3": 355455.0,
+          "referenceMM3": 355725.0
+        },
+        "78": {
+          "differenceMM3": 81.0,
+          "nativeMM3": 359019.0,
+          "referenceMM3": 358938.0
+        },
+        "79": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 43065.0,
+          "referenceMM3": 43065.0
+        },
+        "8": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 4968.0,
+          "referenceMM3": 4968.0
+        },
+        "80": {
+          "differenceMM3": -297.0,
+          "nativeMM3": 314982.0,
+          "referenceMM3": 315279.0
+        },
+        "81": {
+          "differenceMM3": -135.0,
+          "nativeMM3": 363744.0,
+          "referenceMM3": 363879.0
+        },
+        "82": {
+          "differenceMM3": -243.0,
+          "nativeMM3": 243189.0,
+          "referenceMM3": 243432.0
+        },
+        "83": {
+          "differenceMM3": -108.0,
+          "nativeMM3": 243540.0,
+          "referenceMM3": 243648.0
+        },
+        "84": {
+          "differenceMM3": -162.0,
+          "nativeMM3": 67932.0,
+          "referenceMM3": 68094.0
+        },
+        "85": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 72630.0,
+          "referenceMM3": 72603.0
+        },
+        "86": {
+          "differenceMM3": -270.0,
+          "nativeMM3": 415098.0,
+          "referenceMM3": 415368.0
+        },
+        "87": {
+          "differenceMM3": -108.0,
+          "nativeMM3": 408915.0,
+          "referenceMM3": 409023.0
+        },
+        "88": {
+          "differenceMM3": 81.0,
+          "nativeMM3": 278019.0,
+          "referenceMM3": 277938.0
+        },
+        "89": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 268920.0,
+          "referenceMM3": 268893.0
+        },
+        "9": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 5832.0,
+          "referenceMM3": 5859.0
+        },
+        "98": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 2619.0,
+          "referenceMM3": 2592.0
+        },
+        "99": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 4077.0,
+          "referenceMM3": 4077.0
+        }
+      },
+      "referenceVoxelCounts": {
+        "1": 9830,
+        "10": 250,
+        "100": 203,
+        "101": 198,
+        "102": 222,
+        "103": 131,
+        "11": 1297,
+        "110": 68,
+        "111": 138,
+        "112": 163,
+        "113": 194,
+        "114": 208,
+        "115": 81,
+        "117": 2422,
+        "14": 2661,
+        "18": 20344,
+        "19": 2402,
+        "2": 7089,
+        "20": 59428,
+        "21": 17723,
+        "22": 535,
+        "25": 5883,
+        "26": 1768,
+        "27": 2473,
+        "28": 2431,
+        "29": 2422,
+        "3": 5122,
+        "30": 2245,
+        "31": 2216,
+        "32": 1806,
+        "33": 77,
+        "4": 1339,
+        "5": 41847,
+        "52": 1827,
+        "6": 4862,
+        "63": 2288,
+        "64": 1158,
+        "65": 701,
+        "66": 728,
+        "67": 1382,
+        "68": 1193,
+        "7": 828,
+        "75": 4723,
+        "76": 4436,
+        "77": 13175,
+        "78": 13294,
+        "79": 1595,
+        "8": 184,
+        "80": 11677,
+        "81": 13477,
+        "82": 9016,
+        "83": 9024,
+        "84": 2522,
+        "85": 2689,
+        "86": 15384,
+        "87": 15149,
+        "88": 10294,
+        "89": 9959,
+        "9": 217,
+        "98": 96,
+        "99": 151
+      },
+      "vanishedReferenceLabels": [],
+      "voxelCount": 1380064,
+      "voxelVolumeMM3": 27.0
+    },
+    {
+      "case": "aorta",
+      "differentVoxels": 1508,
+      "foregroundMeanDice": 0.99953397982659,
+      "foregroundMinimumDice": 0.9962859795728877,
+      "geometryNote": "Original shape and affine checked",
+      "labelAgreement": 0.9997970936763867,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.9962859795728877,
+      "nativeExecution": {
+        "accumulation": "referenceFloat16",
+        "networkPrecision": "fp16",
+        "weightsSHA256": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+      },
+      "nativeSHA256": "af070f5bae0f3fa19bfbeb3a9977a9cb46c349321d986e40d1e2e94dfa957cbc",
+      "nativeVoxelCounts": {
+        "1": 60100,
+        "10": 260804,
+        "100": 4004,
+        "101": 2820,
+        "102": 1388,
+        "103": 476,
+        "104": 3056,
+        "105": 2568,
+        "106": 3872,
+        "107": 4752,
+        "108": 5248,
+        "109": 5072,
+        "11": 233528,
+        "110": 6080,
+        "111": 5232,
+        "112": 4488,
+        "113": 2828,
+        "114": 1460,
+        "115": 384,
+        "116": 15160,
+        "117": 30044,
+        "12": 242476,
+        "13": 127444,
+        "14": 309628,
+        "15": 6744,
+        "16": 10828,
+        "17": 3224,
+        "19": 84,
+        "2": 2600,
+        "20": 31536,
+        "3": 64,
+        "31": 4082,
+        "32": 10440,
+        "33": 8760,
+        "34": 9232,
+        "35": 7952,
+        "36": 7104,
+        "37": 6468,
+        "38": 5916,
+        "39": 5700,
+        "4": 1056,
+        "40": 4984,
+        "41": 4952,
+        "42": 5092,
+        "43": 4948,
+        "44": 4204,
+        "45": 1716,
+        "5": 354252,
+        "51": 199600,
+        "52": 71244,
+        "53": 6216,
+        "54": 2020,
+        "55": 1752,
+        "56": 1816,
+        "57": 640,
+        "58": 1192,
+        "59": 2336,
+        "6": 49712,
+        "60": 1872,
+        "61": 2592,
+        "62": 6720,
+        "63": 6804,
+        "64": 3484,
+        "69": 16528,
+        "7": 4800,
+        "70": 15488,
+        "71": 27016,
+        "72": 27624,
+        "73": 8264,
+        "74": 8128,
+        "79": 17350,
+        "8": 544,
+        "86": 53464,
+        "87": 54892,
+        "89": 4,
+        "9": 232,
+        "91": 2460,
+        "92": 2424,
+        "93": 2824,
+        "94": 3776,
+        "95": 4248,
+        "96": 4848,
+        "97": 5488,
+        "98": 5592,
+        "99": 4848
+      },
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "perLabelDice": {
+        "1": 0.9996671991480298,
+        "10": 0.9998773062589145,
+        "100": 0.999001996007984,
+        "101": 1.0,
+        "102": 1.0,
+        "103": 1.0,
+        "104": 1.0,
+        "105": 1.0,
+        "106": 0.9989680082559339,
+        "107": 0.9991589571068125,
+        "108": 1.0,
+        "109": 1.0,
+        "11": 0.9998629761578515,
+        "110": 1.0,
+        "111": 0.9984732824427481,
+        "112": 1.0,
+        "113": 1.0,
+        "114": 1.0,
+        "115": 1.0,
+        "116": 0.9997360781208762,
+        "117": 0.9962859795728877,
+        "12": 0.9997690493079727,
+        "13": 0.9995921184738956,
+        "14": 0.9998579031674676,
+        "15": 0.9964497041420118,
+        "16": 0.9992617201919527,
+        "17": 1.0,
+        "19": 1.0,
+        "2": 1.0,
+        "20": 0.9993662061097731,
+        "3": 1.0,
+        "31": 1.0,
+        "32": 0.9992343032159265,
+        "33": 0.9990875912408759,
+        "34": 0.9978383052313013,
+        "35": 1.0,
+        "36": 0.9994372537985369,
+        "37": 0.9993811881188119,
+        "38": 0.9993243243243243,
+        "39": 0.9972008397480756,
+        "4": 1.0,
+        "40": 0.9971898835808912,
+        "41": 0.9991928974979822,
+        "42": 1.0,
+        "43": 1.0,
+        "44": 0.9990494296577946,
+        "45": 1.0,
+        "5": 0.9997177883638498,
+        "51": 0.9997193938908041,
+        "52": 0.9996070947462955,
+        "53": 0.9993569131832798,
+        "54": 1.0,
+        "55": 1.0,
+        "56": 1.0,
+        "57": 1.0,
+        "58": 1.0,
+        "59": 1.0,
+        "6": 0.9993567063364426,
+        "60": 1.0,
+        "61": 1.0,
+        "62": 0.9991079393398751,
+        "63": 0.9994117647058823,
+        "64": 0.9988532110091743,
+        "69": 0.9997580450036293,
+        "7": 1.0,
+        "70": 0.9997418022205009,
+        "71": 0.999112426035503,
+        "72": 0.9995657837603127,
+        "73": 1.0,
+        "74": 0.9985257985257985,
+        "79": 1.0,
+        "8": 1.0,
+        "86": 0.9996634381661119,
+        "87": 0.9998542805100182,
+        "89": 1.0,
+        "9": 1.0,
+        "91": 1.0,
+        "92": 1.0,
+        "93": 1.0,
+        "94": 0.9989417989417989,
+        "95": 1.0,
+        "96": 1.0,
+        "97": 0.9985443959243085,
+        "98": 0.9992852037169406,
+        "99": 1.0
+      },
+      "perLabelSurface": {
+        "1": {
+          "asdMM": 0.00569657078891447,
+          "cropShapeDHW": [
+            42,
+            68,
+            70
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 10094,
+          "referenceSurfaceVoxels": 10091,
+          "status": "measured"
+        },
+        "10": {
+          "asdMM": 0.0026163267672455405,
+          "cropShapeDHW": [
+            148,
+            108,
+            95
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 33679,
+          "referenceSurfaceVoxels": 33678,
+          "status": "measured"
+        },
+        "100": {
+          "asdMM": 0.002596503375454388,
+          "cropShapeDHW": [
+            80,
+            78,
+            74
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2886,
+          "referenceSurfaceVoxels": 2891,
+          "status": "measured"
+        },
+        "101": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "102": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "103": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "104": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "105": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "106": {
+          "asdMM": 0.0023478260869565218,
+          "cropShapeDHW": [
+            64,
+            104,
+            54
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2872,
+          "referenceSurfaceVoxels": 2878,
+          "status": "measured"
+        },
+        "107": {
+          "asdMM": 0.003415261498310139,
+          "cropShapeDHW": [
+            68,
+            114,
+            58
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3385,
+          "referenceSurfaceVoxels": 3385,
+          "status": "measured"
+        },
+        "108": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "109": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "11": {
+          "asdMM": 0.0026265119443910703,
+          "cropShapeDHW": [
+            140,
+            114,
+            84
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 34117,
+          "referenceSurfaceVoxels": 34121,
+          "status": "measured"
+        },
+        "110": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "111": {
+          "asdMM": 0.0059551935648399675,
+          "cropShapeDHW": [
+            88,
+            106,
+            78
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3576,
+          "referenceSurfaceVoxels": 3581,
+          "status": "measured"
+        },
+        "112": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "113": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "114": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "115": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "116": {
+          "asdMM": 0.0016596542195685955,
+          "cropShapeDHW": [
+            94,
+            42,
+            41
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 5610,
+          "referenceSurfaceVoxels": 5610,
+          "status": "measured"
+        },
+        "117": {
+          "asdMM": 0.016897201698523667,
+          "cropShapeDHW": [
+            152,
+            50,
+            175
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 17821,
+          "referenceSurfaceVoxels": 17878,
+          "status": "measured"
+        },
+        "12": {
+          "asdMM": 0.005908675190584336,
+          "cropShapeDHW": [
+            90,
+            110,
+            89
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 27359,
+          "referenceSurfaceVoxels": 27363,
+          "status": "measured"
+        },
+        "13": {
+          "asdMM": 0.0077476328607659385,
+          "cropShapeDHW": [
+            70,
+            82,
+            91
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 19395,
+          "referenceSurfaceVoxels": 19401,
+          "status": "measured"
+        },
+        "14": {
+          "asdMM": 0.003016547582790786,
+          "cropShapeDHW": [
+            128,
+            120,
+            97
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 38183,
+          "referenceSurfaceVoxels": 38174,
+          "status": "measured"
+        },
+        "15": {
+          "asdMM": 0.014743514669051739,
+          "cropShapeDHW": [
+            150,
+            38,
+            28
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 4101,
+          "referenceSurfaceVoxels": 4105,
+          "status": "measured"
+        },
+        "16": {
+          "asdMM": 0.005597027437317754,
+          "cropShapeDHW": [
+            78,
+            40,
+            55
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 4131,
+          "referenceSurfaceVoxels": 4131,
+          "status": "measured"
+        },
+        "17": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "19": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "2": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "20": {
+          "asdMM": 0.007241771428708474,
+          "cropShapeDHW": [
+            30,
+            78,
+            64
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 7688,
+          "referenceSurfaceVoxels": 7690,
+          "status": "measured"
+        },
+        "3": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "31": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "32": {
+          "asdMM": 0.005138194134244683,
+          "cropShapeDHW": [
+            30,
+            48,
+            35
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 4145,
+          "referenceSurfaceVoxels": 4150,
+          "status": "measured"
+        },
+        "33": {
+          "asdMM": 0.005586750602118187,
+          "cropShapeDHW": [
+            28,
+            46,
+            39
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3812,
+          "referenceSurfaceVoxels": 3817,
+          "status": "measured"
+        },
+        "34": {
+          "asdMM": 0.010950237255140528,
+          "cropShapeDHW": [
+            30,
+            48,
+            41
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 4098,
+          "referenceSurfaceVoxels": 4121,
+          "status": "measured"
+        },
+        "35": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "36": {
+          "asdMM": 0.0033347287386985432,
+          "cropShapeDHW": [
+            36,
+            46,
+            41
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3336,
+          "referenceSurfaceVoxels": 3334,
+          "status": "measured"
+        },
+        "37": {
+          "asdMM": 0.002764127764127764,
+          "cropShapeDHW": [
+            38,
+            48,
+            43
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3260,
+          "referenceSurfaceVoxels": 3252,
+          "status": "measured"
+        },
+        "38": {
+          "asdMM": 0.0037171650421278703,
+          "cropShapeDHW": [
+            32,
+            46,
+            45
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3025,
+          "referenceSurfaceVoxels": 3028,
+          "status": "measured"
+        },
+        "39": {
+          "asdMM": 0.013766313006722451,
+          "cropShapeDHW": [
+            36,
+            46,
+            43
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3004,
+          "referenceSurfaceVoxels": 3017,
+          "status": "measured"
+        },
+        "4": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "40": {
+          "asdMM": 0.013948525555638363,
+          "cropShapeDHW": [
+            24,
+            44,
+            43
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2733,
+          "referenceSurfaceVoxels": 2733,
+          "status": "measured"
+        },
+        "41": {
+          "asdMM": 0.0029799530431641684,
+          "cropShapeDHW": [
+            26,
+            46,
+            43
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2765,
+          "referenceSurfaceVoxels": 2772,
+          "status": "measured"
+        },
+        "42": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "43": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "44": {
+          "asdMM": 0.0036130068245684463,
+          "cropShapeDHW": [
+            21,
+            44,
+            47
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2493,
+          "referenceSurfaceVoxels": 2489,
+          "status": "measured"
+        },
+        "45": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "5": {
+          "asdMM": 0.0077485153360230844,
+          "cropShapeDHW": [
+            60,
+            112,
+            135
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 35032,
+          "referenceSurfaceVoxels": 35054,
+          "status": "measured"
+        },
+        "51": {
+          "asdMM": 0.0055967632310221825,
+          "cropShapeDHW": [
+            88,
+            78,
+            99
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 28019,
+          "referenceSurfaceVoxels": 28001,
+          "status": "measured"
+        },
+        "52": {
+          "asdMM": 0.004791990307553297,
+          "cropShapeDHW": [
+            152,
+            80,
+            45
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 16846,
+          "referenceSurfaceVoxels": 16853,
+          "status": "measured"
+        },
+        "53": {
+          "asdMM": 0.002543450614667232,
+          "cropShapeDHW": [
+            44,
+            40,
+            79
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3537,
+          "referenceSurfaceVoxels": 3540,
+          "status": "measured"
+        },
+        "54": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "55": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "56": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "57": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "58": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "59": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "6": {
+          "asdMM": 0.010020911694901047,
+          "cropShapeDHW": [
+            40,
+            78,
+            50
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 8864,
+          "referenceSurfaceVoxels": 8874,
+          "status": "measured"
+        },
+        "60": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "61": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "62": {
+          "asdMM": 0.007488044619946469,
+          "cropShapeDHW": [
+            48,
+            24,
+            21
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2245,
+          "referenceSurfaceVoxels": 2245,
+          "status": "measured"
+        },
+        "63": {
+          "asdMM": 0.004064929736912736,
+          "cropShapeDHW": [
+            68,
+            26,
+            25
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2844,
+          "referenceSurfaceVoxels": 2844,
+          "status": "measured"
+        },
+        "64": {
+          "asdMM": 0.004602314808682444,
+          "cropShapeDHW": [
+            28,
+            58,
+            107
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2185,
+          "referenceSurfaceVoxels": 2187,
+          "status": "measured"
+        },
+        "69": {
+          "asdMM": 0.0029072637277880384,
+          "cropShapeDHW": [
+            37,
+            44,
+            31
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3718,
+          "referenceSurfaceVoxels": 3719,
+          "status": "measured"
+        },
+        "7": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "70": {
+          "asdMM": 0.0033616342459377203,
+          "cropShapeDHW": [
+            33,
+            38,
+            30
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3439,
+          "referenceSurfaceVoxels": 3439,
+          "status": "measured"
+        },
+        "71": {
+          "asdMM": 0.00453192828060254,
+          "cropShapeDHW": [
+            131,
+            60,
+            66
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 14433,
+          "referenceSurfaceVoxels": 14443,
+          "status": "measured"
+        },
+        "72": {
+          "asdMM": 0.0019964650776199524,
+          "cropShapeDHW": [
+            131,
+            64,
+            62
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 14802,
+          "referenceSurfaceVoxels": 14811,
+          "status": "measured"
+        },
+        "73": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "74": {
+          "asdMM": 0.008673739226970071,
+          "cropShapeDHW": [
+            47,
+            68,
+            82
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3576,
+          "referenceSurfaceVoxels": 3586,
+          "status": "measured"
+        },
+        "79": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "8": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "86": {
+          "asdMM": 0.0032715845346022233,
+          "cropShapeDHW": [
+            191,
+            56,
+            48
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 14532,
+          "referenceSurfaceVoxels": 14543,
+          "status": "measured"
+        },
+        "87": {
+          "asdMM": 0.0014047762392133253,
+          "cropShapeDHW": [
+            191,
+            56,
+            53
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 14945,
+          "referenceSurfaceVoxels": 14953,
+          "status": "measured"
+        },
+        "89": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "9": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "91": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "92": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "93": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "94": {
+          "asdMM": 0.002753809436387002,
+          "cropShapeDHW": [
+            72,
+            98,
+            52
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2721,
+          "referenceSurfaceVoxels": 2726,
+          "status": "measured"
+        },
+        "95": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "96": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "97": {
+          "asdMM": 0.005391953546246371,
+          "cropShapeDHW": [
+            88,
+            116,
+            64
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3613,
+          "referenceSurfaceVoxels": 3620,
+          "status": "measured"
+        },
+        "98": {
+          "asdMM": 0.00313551943905067,
+          "cropShapeDHW": [
+            94,
+            108,
+            70
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3687,
+          "referenceSurfaceVoxels": 3687,
+          "status": "measured"
+        },
+        "99": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        }
+      },
+      "perLabelVolume": {
+        "1": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 202837.5,
+          "referenceMM3": 202810.5
+        },
+        "10": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 880213.5,
+          "referenceMM3": 880267.5
+        },
+        "100": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 13513.5,
+          "referenceMM3": 13540.5
+        },
+        "101": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 9517.5,
+          "referenceMM3": 9517.5
+        },
+        "102": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 4684.5,
+          "referenceMM3": 4684.5
+        },
+        "103": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 1606.5,
+          "referenceMM3": 1606.5
+        },
+        "104": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 10314.0,
+          "referenceMM3": 10314.0
+        },
+        "105": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 8667.0,
+          "referenceMM3": 8667.0
+        },
+        "106": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 13068.0,
+          "referenceMM3": 13095.0
+        },
+        "107": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 16038.0,
+          "referenceMM3": 16065.0
+        },
+        "108": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 17712.0,
+          "referenceMM3": 17712.0
+        },
+        "109": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 17118.0,
+          "referenceMM3": 17118.0
+        },
+        "11": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 788157.0,
+          "referenceMM3": 788211.0
+        },
+        "110": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 20520.0,
+          "referenceMM3": 20520.0
+        },
+        "111": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 17658.0,
+          "referenceMM3": 17712.0
+        },
+        "112": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 15147.0,
+          "referenceMM3": 15147.0
+        },
+        "113": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 9544.5,
+          "referenceMM3": 9544.5
+        },
+        "114": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 4927.5,
+          "referenceMM3": 4927.5
+        },
+        "115": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 1296.0,
+          "referenceMM3": 1296.0
+        },
+        "116": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 51165.0,
+          "referenceMM3": 51138.0
+        },
+        "117": {
+          "differenceMM3": -756.0,
+          "nativeMM3": 101398.5,
+          "referenceMM3": 102154.5
+        },
+        "12": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 818356.5,
+          "referenceMM3": 818356.5
+        },
+        "13": {
+          "differenceMM3": -297.0,
+          "nativeMM3": 430123.5,
+          "referenceMM3": 430420.5
+        },
+        "14": {
+          "differenceMM3": -135.0,
+          "nativeMM3": 1044994.5,
+          "referenceMM3": 1045129.5
+        },
+        "15": {
+          "differenceMM3": -108.0,
+          "nativeMM3": 22761.0,
+          "referenceMM3": 22869.0
+        },
+        "16": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 36544.5,
+          "referenceMM3": 36598.5
+        },
+        "17": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 10881.0,
+          "referenceMM3": 10881.0
+        },
+        "19": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 283.5,
+          "referenceMM3": 283.5
+        },
+        "2": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 8775.0,
+          "referenceMM3": 8775.0
+        },
+        "20": {
+          "differenceMM3": -135.0,
+          "nativeMM3": 106434.0,
+          "referenceMM3": 106569.0
+        },
+        "3": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 216.0,
+          "referenceMM3": 216.0
+        },
+        "31": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 13776.75,
+          "referenceMM3": 13776.75
+        },
+        "32": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 35235.0,
+          "referenceMM3": 35289.0
+        },
+        "33": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 29565.0,
+          "referenceMM3": 29619.0
+        },
+        "34": {
+          "differenceMM3": -135.0,
+          "nativeMM3": 31158.0,
+          "referenceMM3": 31293.0
+        },
+        "35": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 26838.0,
+          "referenceMM3": 26838.0
+        },
+        "36": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 23976.0,
+          "referenceMM3": 24003.0
+        },
+        "37": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 21829.5,
+          "referenceMM3": 21802.5
+        },
+        "38": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 19966.5,
+          "referenceMM3": 19993.5
+        },
+        "39": {
+          "differenceMM3": -108.0,
+          "nativeMM3": 19237.5,
+          "referenceMM3": 19345.5
+        },
+        "4": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 3564.0,
+          "referenceMM3": 3564.0
+        },
+        "40": {
+          "differenceMM3": 13.5,
+          "nativeMM3": 16821.0,
+          "referenceMM3": 16807.5
+        },
+        "41": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 16713.0,
+          "referenceMM3": 16740.0
+        },
+        "42": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 17185.5,
+          "referenceMM3": 17185.5
+        },
+        "43": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 16699.5,
+          "referenceMM3": 16699.5
+        },
+        "44": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 14188.5,
+          "referenceMM3": 14215.5
+        },
+        "45": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 5791.5,
+          "referenceMM3": 5791.5
+        },
+        "5": {
+          "differenceMM3": -621.0,
+          "nativeMM3": 1195600.5,
+          "referenceMM3": 1196221.5
+        },
+        "51": {
+          "differenceMM3": 216.0,
+          "nativeMM3": 673650.0,
+          "referenceMM3": 673434.0
+        },
+        "52": {
+          "differenceMM3": -135.0,
+          "nativeMM3": 240448.5,
+          "referenceMM3": 240583.5
+        },
+        "53": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 20979.0,
+          "referenceMM3": 21006.0
+        },
+        "54": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 6817.5,
+          "referenceMM3": 6817.5
+        },
+        "55": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 5913.0,
+          "referenceMM3": 5913.0
+        },
+        "56": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 6129.0,
+          "referenceMM3": 6129.0
+        },
+        "57": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 2160.0,
+          "referenceMM3": 2160.0
+        },
+        "58": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 4023.0,
+          "referenceMM3": 4023.0
+        },
+        "59": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 7884.0,
+          "referenceMM3": 7884.0
+        },
+        "6": {
+          "differenceMM3": -216.0,
+          "nativeMM3": 167778.0,
+          "referenceMM3": 167994.0
+        },
+        "60": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 6318.0,
+          "referenceMM3": 6318.0
+        },
+        "61": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 8748.0,
+          "referenceMM3": 8748.0
+        },
+        "62": {
+          "differenceMM3": -40.5,
+          "nativeMM3": 22680.0,
+          "referenceMM3": 22720.5
+        },
+        "63": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 22963.5,
+          "referenceMM3": 22936.5
+        },
+        "64": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 11758.5,
+          "referenceMM3": 11785.5
+        },
+        "69": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 55782.0,
+          "referenceMM3": 55809.0
+        },
+        "7": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 16200.0,
+          "referenceMM3": 16200.0
+        },
+        "70": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 52272.0,
+          "referenceMM3": 52299.0
+        },
+        "71": {
+          "differenceMM3": -162.0,
+          "nativeMM3": 91179.0,
+          "referenceMM3": 91341.0
+        },
+        "72": {
+          "differenceMM3": -81.0,
+          "nativeMM3": 93231.0,
+          "referenceMM3": 93312.0
+        },
+        "73": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 27891.0,
+          "referenceMM3": 27891.0
+        },
+        "74": {
+          "differenceMM3": -81.0,
+          "nativeMM3": 27432.0,
+          "referenceMM3": 27513.0
+        },
+        "79": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 58556.25,
+          "referenceMM3": 58556.25
+        },
+        "8": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 1836.0,
+          "referenceMM3": 1836.0
+        },
+        "86": {
+          "differenceMM3": -121.5,
+          "nativeMM3": 180441.0,
+          "referenceMM3": 180562.5
+        },
+        "87": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 185260.5,
+          "referenceMM3": 185314.5
+        },
+        "89": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 13.5,
+          "referenceMM3": 13.5
+        },
+        "9": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 783.0,
+          "referenceMM3": 783.0
+        },
+        "91": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 8302.5,
+          "referenceMM3": 8302.5
+        },
+        "92": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 8181.0,
+          "referenceMM3": 8181.0
+        },
+        "93": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 9531.0,
+          "referenceMM3": 9531.0
+        },
+        "94": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 12744.0,
+          "referenceMM3": 12771.0
+        },
+        "95": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 14337.0,
+          "referenceMM3": 14337.0
+        },
+        "96": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 16362.0,
+          "referenceMM3": 16362.0
+        },
+        "97": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 18522.0,
+          "referenceMM3": 18576.0
+        },
+        "98": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 18873.0,
+          "referenceMM3": 18900.0
+        },
+        "99": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 16362.0,
+          "referenceMM3": 16362.0
+        }
+      },
+      "referenceVoxelCounts": {
+        "1": 60092,
+        "10": 260820,
+        "100": 4012,
+        "101": 2820,
+        "102": 1388,
+        "103": 476,
+        "104": 3056,
+        "105": 2568,
+        "106": 3880,
+        "107": 4760,
+        "108": 5248,
+        "109": 5072,
+        "11": 233544,
+        "110": 6080,
+        "111": 5248,
+        "112": 4488,
+        "113": 2828,
+        "114": 1460,
+        "115": 384,
+        "116": 15152,
+        "117": 30268,
+        "12": 242476,
+        "13": 127532,
+        "14": 309668,
+        "15": 6776,
+        "16": 10844,
+        "17": 3224,
+        "19": 84,
+        "2": 2600,
+        "20": 31576,
+        "3": 64,
+        "31": 4082,
+        "32": 10456,
+        "33": 8776,
+        "34": 9272,
+        "35": 7952,
+        "36": 7112,
+        "37": 6460,
+        "38": 5924,
+        "39": 5732,
+        "4": 1056,
+        "40": 4980,
+        "41": 4960,
+        "42": 5092,
+        "43": 4948,
+        "44": 4212,
+        "45": 1716,
+        "5": 354436,
+        "51": 199536,
+        "52": 71284,
+        "53": 6224,
+        "54": 2020,
+        "55": 1752,
+        "56": 1816,
+        "57": 640,
+        "58": 1192,
+        "59": 2336,
+        "6": 49776,
+        "60": 1872,
+        "61": 2592,
+        "62": 6732,
+        "63": 6796,
+        "64": 3492,
+        "69": 16536,
+        "7": 4800,
+        "70": 15496,
+        "71": 27064,
+        "72": 27648,
+        "73": 8264,
+        "74": 8152,
+        "79": 17350,
+        "8": 544,
+        "86": 53500,
+        "87": 54908,
+        "89": 4,
+        "9": 232,
+        "91": 2460,
+        "92": 2424,
+        "93": 2824,
+        "94": 3784,
+        "95": 4248,
+        "96": 4848,
+        "97": 5504,
+        "98": 5600,
+        "99": 4848
+      },
+      "vanishedReferenceLabels": [],
+      "voxelCount": 7432001,
+      "voxelVolumeMM3": 3.375
+    },
+    {
+      "case": "pulmonary",
+      "differentVoxels": 552,
+      "foregroundMeanDice": 0.9994913071078235,
+      "foregroundMinimumDice": 0.9965156794425087,
+      "geometryNote": "Original shape and affine checked",
+      "labelAgreement": 0.9996039399366304,
+      "minimumDiceForReferenceAtLeast100Voxels": 0.9965156794425087,
+      "nativeExecution": {
+        "accumulation": "referenceFloat16",
+        "networkPrecision": "fp16",
+        "weightsSHA256": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+      },
+      "nativeSHA256": "cbd01c0edb5ee1b4cb6ea2cbd942237001d36f1a1ad79804585834ed96e40f55",
+      "nativeVoxelCounts": {
+        "1": 19472,
+        "10": 183528,
+        "105": 304,
+        "106": 160,
+        "107": 112,
+        "11": 108776,
+        "116": 9912,
+        "117": 18152,
+        "12": 86008,
+        "13": 57528,
+        "14": 103288,
+        "15": 4640,
+        "16": 4896,
+        "20": 568,
+        "32": 2304,
+        "33": 2432,
+        "34": 2096,
+        "35": 1656,
+        "36": 1280,
+        "37": 808,
+        "38": 824,
+        "39": 2024,
+        "40": 520,
+        "5": 99264,
+        "51": 194760,
+        "52": 49248,
+        "53": 5672,
+        "54": 480,
+        "58": 24,
+        "59": 1672,
+        "6": 17256,
+        "60": 152,
+        "61": 2488,
+        "62": 6368,
+        "63": 4224,
+        "93": 264,
+        "94": 1120,
+        "95": 2000,
+        "96": 1880,
+        "97": 1016,
+        "98": 400,
+        "99": 192
+      },
+      "originalGridGeometryChecked": true,
+      "passed": true,
+      "perLabelDice": {
+        "1": 1.0,
+        "10": 0.9999128160418483,
+        "105": 1.0,
+        "106": 1.0,
+        "107": 1.0,
+        "11": 0.9997794117647059,
+        "116": 0.9987898346107301,
+        "117": 0.9967054689215902,
+        "12": 0.9998604716059718,
+        "13": 0.9996524157108099,
+        "14": 0.9998451053283767,
+        "15": 0.9991386735572783,
+        "16": 1.0,
+        "20": 1.0,
+        "32": 0.9965156794425087,
+        "33": 0.9967213114754099,
+        "34": 1.0,
+        "35": 1.0,
+        "36": 1.0,
+        "37": 1.0,
+        "38": 1.0,
+        "39": 1.0,
+        "40": 1.0,
+        "5": 0.9996777052614616,
+        "51": 0.9997740762800632,
+        "52": 0.9993506493506493,
+        "53": 0.9992952783650458,
+        "54": 1.0,
+        "58": 1.0,
+        "59": 0.9976133651551312,
+        "6": 0.999073645206114,
+        "60": 1.0,
+        "61": 1.0,
+        "62": 1.0,
+        "63": 0.9990521327014218,
+        "93": 1.0,
+        "94": 1.0,
+        "95": 1.0,
+        "96": 0.9978768577494692,
+        "97": 1.0,
+        "98": 1.0,
+        "99": 1.0
+      },
+      "perLabelSurface": {
+        "1": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "10": {
+          "asdMM": 0.0017172443578626986,
+          "cropShapeDHW": [
+            112,
+            93,
+            71
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 25875,
+          "referenceSurfaceVoxels": 25873,
+          "status": "measured"
+        },
+        "105": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "106": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "107": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "11": {
+          "asdMM": 0.003887215501361749,
+          "cropShapeDHW": [
+            97,
+            85,
+            67
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 19133,
+          "referenceSurfaceVoxels": 19124,
+          "status": "measured"
+        },
+        "116": {
+          "asdMM": 0.007129586778465683,
+          "cropShapeDHW": [
+            79,
+            37,
+            30
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 4039,
+          "referenceSurfaceVoxels": 4043,
+          "status": "measured"
+        },
+        "117": {
+          "asdMM": 0.013747824694359399,
+          "cropShapeDHW": [
+            103,
+            23,
+            111
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 10845,
+          "referenceSurfaceVoxels": 10894,
+          "status": "measured"
+        },
+        "12": {
+          "asdMM": 0.0022257783559269406,
+          "cropShapeDHW": [
+            49,
+            91,
+            53
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 14433,
+          "referenceSurfaceVoxels": 14430,
+          "status": "measured"
+        },
+        "13": {
+          "asdMM": 0.005131055274879202,
+          "cropShapeDHW": [
+            66,
+            72,
+            47
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 10910,
+          "referenceSurfaceVoxels": 10915,
+          "status": "measured"
+        },
+        "14": {
+          "asdMM": 0.0026067867323066947,
+          "cropShapeDHW": [
+            107,
+            69,
+            49
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 17860,
+          "referenceSurfaceVoxels": 17857,
+          "status": "measured"
+        },
+        "15": {
+          "asdMM": 0.0032774945375091042,
+          "cropShapeDHW": [
+            105,
+            36,
+            18
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 2743,
+          "referenceSurfaceVoxels": 2749,
+          "status": "measured"
+        },
+        "16": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "20": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "32": {
+          "asdMM": 0.012725344644750796,
+          "cropShapeDHW": [
+            21,
+            13,
+            28
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1419,
+          "referenceSurfaceVoxels": 1410,
+          "status": "measured"
+        },
+        "33": {
+          "asdMM": 0.013940520446096654,
+          "cropShapeDHW": [
+            30,
+            11,
+            26
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1340,
+          "referenceSurfaceVoxels": 1350,
+          "status": "measured"
+        },
+        "34": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "35": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "36": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "37": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "38": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "39": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "40": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "5": {
+          "asdMM": 0.005583646147311937,
+          "cropShapeDHW": [
+            37,
+            95,
+            87
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 16102,
+          "referenceSurfaceVoxels": 16108,
+          "status": "measured"
+        },
+        "51": {
+          "asdMM": 0.004238954854200729,
+          "cropShapeDHW": [
+            86,
+            80,
+            98
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 27224,
+          "referenceSurfaceVoxels": 27235,
+          "status": "measured"
+        },
+        "52": {
+          "asdMM": 0.007482455292029128,
+          "cropShapeDHW": [
+            112,
+            69,
+            40
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 13072,
+          "referenceSurfaceVoxels": 13062,
+          "status": "measured"
+        },
+        "53": {
+          "asdMM": 0.0028116213683223993,
+          "cropShapeDHW": [
+            40,
+            40,
+            78
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 3198,
+          "referenceSurfaceVoxels": 3204,
+          "status": "measured"
+        },
+        "54": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "58": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "59": {
+          "asdMM": 0.008655874794519536,
+          "cropShapeDHW": [
+            13,
+            22,
+            32
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 985,
+          "referenceSurfaceVoxels": 993,
+          "status": "measured"
+        },
+        "6": {
+          "asdMM": 0.00904651949818578,
+          "cropShapeDHW": [
+            17,
+            64,
+            52
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 4909,
+          "referenceSurfaceVoxels": 4914,
+          "status": "measured"
+        },
+        "60": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "61": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "62": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "63": {
+          "asdMM": 0.005077574047954866,
+          "cropShapeDHW": [
+            45,
+            18,
+            24
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1774,
+          "referenceSurfaceVoxels": 1771,
+          "status": "measured"
+        },
+        "93": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "94": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "95": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "96": {
+          "asdMM": 0.006442376521116679,
+          "cropShapeDHW": [
+            77,
+            93,
+            29
+          ],
+          "hd95MM": 0.0,
+          "nativeSurfaceVoxels": 1394,
+          "referenceSurfaceVoxels": 1400,
+          "status": "measured"
+        },
+        "97": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "98": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        },
+        "99": {
+          "asdMM": 0.0,
+          "hd95MM": 0.0,
+          "status": "identical"
+        }
+      },
+      "perLabelVolume": {
+        "1": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 65718.0,
+          "referenceMM3": 65718.0
+        },
+        "10": {
+          "differenceMM3": 54.0,
+          "nativeMM3": 619407.0,
+          "referenceMM3": 619353.0
+        },
+        "105": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 1026.0,
+          "referenceMM3": 1026.0
+        },
+        "106": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 540.0,
+          "referenceMM3": 540.0
+        },
+        "107": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 378.0,
+          "referenceMM3": 378.0
+        },
+        "11": {
+          "differenceMM3": -162.0,
+          "nativeMM3": 367119.0,
+          "referenceMM3": 367281.0
+        },
+        "116": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 33453.0,
+          "referenceMM3": 33480.0
+        },
+        "117": {
+          "differenceMM3": -405.0,
+          "nativeMM3": 61263.0,
+          "referenceMM3": 61668.0
+        },
+        "12": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 290277.0,
+          "referenceMM3": 290250.0
+        },
+        "13": {
+          "differenceMM3": -81.0,
+          "nativeMM3": 194157.0,
+          "referenceMM3": 194238.0
+        },
+        "14": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 348597.0,
+          "referenceMM3": 348651.0
+        },
+        "15": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 15660.0,
+          "referenceMM3": 15687.0
+        },
+        "16": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 16524.0,
+          "referenceMM3": 16524.0
+        },
+        "20": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 1917.0,
+          "referenceMM3": 1917.0
+        },
+        "32": {
+          "differenceMM3": 54.0,
+          "nativeMM3": 7776.0,
+          "referenceMM3": 7722.0
+        },
+        "33": {
+          "differenceMM3": -54.0,
+          "nativeMM3": 8208.0,
+          "referenceMM3": 8262.0
+        },
+        "34": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 7074.0,
+          "referenceMM3": 7074.0
+        },
+        "35": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 5589.0,
+          "referenceMM3": 5589.0
+        },
+        "36": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 4320.0,
+          "referenceMM3": 4320.0
+        },
+        "37": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 2727.0,
+          "referenceMM3": 2727.0
+        },
+        "38": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 2781.0,
+          "referenceMM3": 2781.0
+        },
+        "39": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 6831.0,
+          "referenceMM3": 6831.0
+        },
+        "40": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 1755.0,
+          "referenceMM3": 1755.0
+        },
+        "5": {
+          "differenceMM3": -162.0,
+          "nativeMM3": 335016.0,
+          "referenceMM3": 335178.0
+        },
+        "51": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 657315.0,
+          "referenceMM3": 657288.0
+        },
+        "52": {
+          "differenceMM3": -216.0,
+          "nativeMM3": 166212.0,
+          "referenceMM3": 166428.0
+        },
+        "53": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 19143.0,
+          "referenceMM3": 19170.0
+        },
+        "54": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 1620.0,
+          "referenceMM3": 1620.0
+        },
+        "58": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 81.0,
+          "referenceMM3": 81.0
+        },
+        "59": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 5643.0,
+          "referenceMM3": 5670.0
+        },
+        "6": {
+          "differenceMM3": -108.0,
+          "nativeMM3": 58239.0,
+          "referenceMM3": 58347.0
+        },
+        "60": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 513.0,
+          "referenceMM3": 513.0
+        },
+        "61": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 8397.0,
+          "referenceMM3": 8397.0
+        },
+        "62": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 21492.0,
+          "referenceMM3": 21492.0
+        },
+        "63": {
+          "differenceMM3": 27.0,
+          "nativeMM3": 14256.0,
+          "referenceMM3": 14229.0
+        },
+        "93": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 891.0,
+          "referenceMM3": 891.0
+        },
+        "94": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 3780.0,
+          "referenceMM3": 3780.0
+        },
+        "95": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 6750.0,
+          "referenceMM3": 6750.0
+        },
+        "96": {
+          "differenceMM3": -27.0,
+          "nativeMM3": 6345.0,
+          "referenceMM3": 6372.0
+        },
+        "97": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 3429.0,
+          "referenceMM3": 3429.0
+        },
+        "98": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 1350.0,
+          "referenceMM3": 1350.0
+        },
+        "99": {
+          "differenceMM3": 0.0,
+          "nativeMM3": 648.0,
+          "referenceMM3": 648.0
+        }
+      },
+      "referenceVoxelCounts": {
+        "1": 19472,
+        "10": 183512,
+        "105": 304,
+        "106": 160,
+        "107": 112,
+        "11": 108824,
+        "116": 9920,
+        "117": 18272,
+        "12": 86000,
+        "13": 57552,
+        "14": 103304,
+        "15": 4648,
+        "16": 4896,
+        "20": 568,
+        "32": 2288,
+        "33": 2448,
+        "34": 2096,
+        "35": 1656,
+        "36": 1280,
+        "37": 808,
+        "38": 824,
+        "39": 2024,
+        "40": 520,
+        "5": 99312,
+        "51": 194752,
+        "52": 49312,
+        "53": 5680,
+        "54": 480,
+        "58": 24,
+        "59": 1680,
+        "6": 17288,
+        "60": 152,
+        "61": 2488,
+        "62": 6368,
+        "63": 4216,
+        "93": 264,
+        "94": 1120,
+        "95": 2000,
+        "96": 1888,
+        "97": 1016,
+        "98": 400,
+        "99": 192
+      },
+      "vanishedReferenceLabels": [],
+      "voxelCount": 1393728,
+      "voxelVolumeMM3": 3.375
+    }
+  ],
+  "clinicalValidation": false,
+  "format": "ts-mlx-label-comparison-v3",
+  "passed": true,
+  "precision": "fp16",
+  "reference": "official Dataset297 total/fast, CPU no TTA",
+  "surfaceMethod": "6-neighbor surface voxel centers; pooled bidirectional distances; ASD mean and HD95 percentile 95; orthogonal physical spacing; union bounding box plus 1-voxel padding",
+  "surfaceMetricsComputed": true,
+  "thresholds": {
+    "allowVanishedReferenceStructures": false,
+    "labelAgreement": 0.995,
+    "minimumForegroundDice": 0.99,
+    "minimumReferenceVoxelsForDiceGate": 100
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "acknowledgementDefinition": "Published UI state changed to Cancelando; frame presentation latency requires the separate UI test",
+  "appExecutableSHA256": "fbc81a175b222ff8fcccb3b3f5f851b6bfdaef2647b67ec85d96d38a073008b4",
+  "eventOffsetsSeconds": [
+    {
+      "event": "appEnteredBackground",
+      "seconds": 0.0
+    },
+    {
+      "event": "cancellationRequested",
+      "seconds": 1.7791695427149534e-05
+    },
+    {
+      "event": "cancellationAcknowledged",
+      "seconds": 3.425002796575427e-05
+    },
+    {
+      "event": "workerFinished",
+      "seconds": 0.9688738333643414
+    }
+  ],
+  "finalStatus": "Cancelado",
+  "footprintReadFailures": 0,
+  "includedInOriginalPerformanceProtocol": false,
+  "kind": "external-background",
+  "maximumSampleGapMilliseconds": 53.51766664534807,
+  "mlxActiveBytesAfterWorker": 0,
+  "mlxCacheBytesAfterWorker": 0,
+  "networkSettingsChanged": false,
+  "observedBackgroundDefinition": "SwiftUI scenePhase changed to background in the running app",
+  "passed": true,
+  "pressureTest": "not requested",
+  "previousImmutableMaskPreserved": true,
+  "reachedPatchInference": true,
+  "sampleWriteFailures": 0,
+  "samplingCadencePassed": true,
+  "schema": "ts-sanitized-ipad-background-v1",
+  "scratchFilesAfterWorker": 0,
+  "trigger": "CoreDevice activated Settings after the second inference reached patchInference; the same Isis process was reactivated without forced termination",
+  "uiAutomationUsed": false,
+  "uiStateAcknowledgementSeconds": 1.6458332538604736e-05,
+  "workerCleanupSeconds": 0.9688560416689143
+}
