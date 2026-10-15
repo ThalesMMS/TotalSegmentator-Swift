@@ -13,13 +13,22 @@ GIB = 1024 ** 3
 
 def summarize(directory: Path) -> dict:
     report = json.loads((directory / "report.json").read_text())
+    if report.get("peakFootprintBytes") is None:
+        raise ValueError("Report is missing peakFootprintBytes")
+    duration = report.get("durationSeconds")
+    if duration is None:
+        duration = report.get("lastObservedSeconds")
     runs_path = directory / "runs.json"
     runs = json.loads(runs_path.read_text()) if runs_path.is_file() else []
-    rows = list(csv.DictReader((directory / "samples.csv").open()))
+    rows = []
+    samples = directory / "samples.csv"
+    if samples.is_file():
+        with samples.open() as handle:
+            rows = list(csv.DictReader(handle))
     start = report.get("startedAtUptimeSeconds")
     # Earlier exports can remain in the private container after a rejected run.
-    if start is not None:
-        end = start + report.get("durationSeconds", 0)
+    if start is not None and duration is not None:
+        end = start + duration
         runs = [run for run in runs if start <= run["startedAtUptimeSeconds"] <= end]
     else:
         runs = []
@@ -45,7 +54,7 @@ def summarize(directory: Path) -> dict:
     residual = None
     if len(runs) > 1 and start is not None:
         first_end = runs[1]["startedAtUptimeSeconds"] - start
-        final_end = report["durationSeconds"]
+        final_end = duration
         windows = [[int(row["footprintBytes"]) for row in rows
                     if end - 1 <= float(row["seconds"]) <= end
                     and row["stage"] == "discard" and row["footprintBytes"]]
@@ -74,7 +83,7 @@ def summarize(directory: Path) -> dict:
             "physicalMemoryBytes": report.get("physicalMemoryBytes"),
             "metalDevice": report.get("metalDevice"), "configuration": report.get("configuration"),
             "peakGiB": report["peakFootprintBytes"] / GIB,
-            "durationSeconds": report.get("durationSeconds", report.get("lastObservedSeconds")),
+            "durationSeconds": duration,
             "maxGapMilliseconds": max(gaps, default=0), "gapsOver100Milliseconds": sum(gap > 100 for gap in gaps),
             "readFailures": report.get("footprintReadFailures"), "writeFailures": report.get("sampleWriteFailures"),
             "postDiscardResidual": residual, "csvStageSummary": stages,

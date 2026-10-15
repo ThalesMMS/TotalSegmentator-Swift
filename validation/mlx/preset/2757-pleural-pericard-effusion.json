@@ -1,0 +1,137 @@
+{
+  "format": "ts-mlx-preset-validation-v1",
+  "issue": "ThalesMMS/Isis-DICOM-Viewer#2757",
+  "date": "2026-09-25",
+  "machine": "Mac M4 Pro, macOS 27, Release validators",
+  "commands": [
+    "Build/Products/Release/ts-mlx-volume-validate .mlx-models/v2/315-<precision> ../../TotalSegmentator/tests/reference_files/example_ct.nii.gz .mlx-validation/v2757/315/mlx-<precision> --task pleural_pericard_effusion --profile standard --crop-bundle ../Packages/Binaries/TotalSegmentator/total-fast-fp16",
+    "PYTHONPATH=tools .mlx-export-venv/bin/python tools/mlx_preset_reference.py --task pleural_pericard_effusion --input ../../TotalSegmentator/tests/reference_files/example_ct.nii.gz --output .mlx-validation/v2757/315/upstream --isis-crop-labels <Isis total fast labels on example_ct> --native mlx-fp32=... --native mlx-fp16=..."
+  ],
+  "isisCropModel": "included total fast FP16 bundle (Dataset297), step 0.5",
+  "isisBoxXYZ": {
+    "float32": {
+      "lower": [
+        4,
+        11,
+        95
+      ],
+      "upper": [
+        112,
+        84,
+        112
+      ]
+    },
+    "float16": {
+      "lower": [
+        4,
+        11,
+        95
+      ],
+      "upper": [
+        112,
+        84,
+        112
+      ]
+    }
+  },
+  "isisSeconds": {
+    "float32": 3.6920080184936523,
+    "float16": 2.8359999656677246
+  },
+  "reference": {
+    "box": [
+      [
+        4,
+        112
+      ],
+      [
+        11,
+        84
+      ],
+      [
+        95,
+        112
+      ]
+    ],
+    "boxFromIsisCropLabels": [
+      [
+        4,
+        112
+      ],
+      [
+        11,
+        84
+      ],
+      [
+        95,
+        112
+      ]
+    ],
+    "comparisons": {
+      "mlx-fp16": {
+        "agreement": 0.9999985507918473,
+        "dice": {
+          "1": 0.9997388352050144
+        },
+        "minimumDice": 0.9997388352050144,
+        "missingStructures": [],
+        "passed": true,
+        "sha256": "b242965e30d7bdcc9ffe5cfdafe893b86f0bf61e9eae51fc2bc2e624c9acc7c8"
+      },
+      "mlx-fp32": {
+        "agreement": 1.0,
+        "dice": {
+          "1": 1.0
+        },
+        "minimumDice": 1.0,
+        "missingStructures": [],
+        "passed": true,
+        "sha256": "7530c056e481aefa362ab598a776f9cf2b78ebbf32febe99feeb4e427a97dbbe"
+      }
+    },
+    "cropLabelAgreement": 0.9997905894219399,
+    "cropModel": {
+      "dataset": 297,
+      "marginMillimeters": [
+        20,
+        20,
+        20
+      ],
+      "regionLabels": [
+        "lung_upper_lobe_left",
+        "lung_lower_lobe_left",
+        "lung_upper_lobe_right",
+        "lung_middle_lobe_right",
+        "lung_lower_lobe_right"
+      ],
+      "trainer": "nnUNetTrainer_4000epochs_NoMirroring"
+    },
+    "format": "ts-mlx-preset-reference-v1",
+    "input": {
+      "file": "example_ct.nii.gz",
+      "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+      "shapeXYZ": [
+        122,
+        101,
+        112
+      ]
+    },
+    "labels": {
+      "counts": {
+        "0": 1378113,
+        "1": 1915,
+        "3": 36
+      },
+      "file": "labels.u8",
+      "sha256": "7530c056e481aefa362ab598a776f9cf2b78ebbf32febe99feeb4e427a97dbbe"
+    },
+    "profile": "standard",
+    "reference": "upstream nnUNet_predict_image on CPU, no TTA, --robust_crop",
+    "task": "pleural_pericard_effusion",
+    "upstreamCommit": "d75c48db3b677181976fc548f9ef0c6344ac9867"
+  },
+  "totalFastThroughThePreset": {
+    "input": "example_ct.nii.gz",
+    "labelsSHA256": "068c9ac99b2c73aa41ed252d23c13b5292d683c653434884d2af10a65b47e5b0"
+  }
+}

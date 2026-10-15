@@ -1,0 +1,755 @@
+{
+  "format": "ts-mlx-plan-preprocessing-validation-v1",
+  "issue": "ThalesMMS/Isis-DICOM-Viewer#2756",
+  "date": "2026-09-25",
+  "machine": "Mac M4 Pro, macOS 27, Release build with -enable-testing",
+  "commands": [
+    "PYTHONPATH=tools .mlx-export-venv/bin/python tools/mlx_preprocessing_reference.py --plan-cases --output .mlx-validation/v2756/plan-reference",
+    "TS_PLAN_REFERENCE_ROOT=$PWD/.mlx-validation/v2756/plan-reference TS_UPSTREAM_ROOT=../../TotalSegmentator swift test -c release -Xswiftc -enable-testing --filter CompactPlanReferenceTests"
+  ],
+  "tolerance": "Bit-identical input without inner resampling; with it, at most 1e-6 (separable spline evaluation). Restored labels identical.",
+  "reference": {
+    "cases": [
+      {
+        "bundle": "775-float32",
+        "cropBoundsDHW": [
+          [
+            0,
+            286
+          ],
+          [
+            0,
+            334
+          ],
+          [
+            0,
+            466
+          ]
+        ],
+        "file": "anisotropic-775-preprocessed.f32",
+        "name": "anisotropic-775",
+        "outerSpacingXYZ": [
+          0.75,
+          0.75,
+          1.0
+        ],
+        "plan": {
+          "data_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 3,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "gaussian": true,
+          "logits_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 1,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "mirror_axes": [],
+          "normalizations": [
+            {
+              "lower": -1023.9999389648438,
+              "mean": -304.76422640124446,
+              "scheme": "CTNormalization",
+              "std": 441.19350785444936,
+              "upper": 822.0,
+              "use_mask": false
+            }
+          ],
+          "patch_size": [
+            80,
+            160,
+            160
+          ],
+          "spacing": [
+            1.0,
+            0.75,
+            0.75
+          ],
+          "step_fraction": 0.5,
+          "transpose_forward": [
+            0,
+            1,
+            2
+          ]
+        },
+        "preprocessedSHA256": "dfbc86613eb38cbaacd6adba8b479f40fc361dcf32577564f04196050232962c",
+        "preprocessedShapeDHW": [
+          286,
+          334,
+          466
+        ],
+        "shapeAfterCropDHW": [
+          286,
+          334,
+          466
+        ],
+        "shapeBeforeCropDHW": [
+          286,
+          334,
+          466
+        ],
+        "source": "aorta",
+        "sourceFile": "tests/reference_files/aorta_report/example_ct.nii.gz",
+        "sourceSHA256": "372d98723e3283a8d4a0ae2f0ef1e581c0ad17b673b30b2e8d3e215180cc2a12",
+        "sourceZoomsOverride": null,
+        "spacingDHW": [
+          1.0,
+          0.75,
+          0.75
+        ],
+        "upstreamSHA256": "372d98723e3283a8d4a0ae2f0ef1e581c0ad17b673b30b2e8d3e215180cc2a12"
+      },
+      {
+        "bundle": "552-float32",
+        "cropBoundsDHW": [
+          [
+            0,
+            168
+          ],
+          [
+            0,
+            352
+          ],
+          [
+            0,
+            417
+          ]
+        ],
+        "file": "anisotropic-552-preprocessed.f32",
+        "name": "anisotropic-552",
+        "outerSpacingXYZ": [
+          0.4384765625,
+          0.4345703125,
+          1.0
+        ],
+        "plan": {
+          "data_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 3,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "gaussian": true,
+          "logits_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 1,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "mirror_axes": [],
+          "normalizations": [
+            {
+              "lower": -23.0,
+              "mean": 7.983348369598389,
+              "scheme": "CTNormalization",
+              "std": 54.944271087646484,
+              "upper": 42.0,
+              "use_mask": false
+            }
+          ],
+          "patch_size": [
+            64,
+            192,
+            160
+          ],
+          "spacing": [
+            1.0,
+            0.4345703125,
+            0.4384765625
+          ],
+          "step_fraction": 0.5,
+          "transpose_forward": [
+            0,
+            1,
+            2
+          ]
+        },
+        "preprocessedSHA256": "a129a87aace680a542b2af3aece0779f87a996d6a7c53d5ba2c515c26688122c",
+        "preprocessedShapeDHW": [
+          168,
+          352,
+          417
+        ],
+        "shapeAfterCropDHW": [
+          168,
+          352,
+          417
+        ],
+        "shapeBeforeCropDHW": [
+          168,
+          352,
+          417
+        ],
+        "source": "pulmonary",
+        "sourceFile": "tests/reference_files/pulmonary_report/models/ct_cropped.nii.gz",
+        "sourceSHA256": "4da078fe43c9aa4d358903ac95105cea4fbe93b029474e4701bdde4db72126eb",
+        "sourceZoomsOverride": null,
+        "spacingDHW": [
+          1.0,
+          0.4345703125,
+          0.4384765625
+        ],
+        "upstreamSHA256": "4da078fe43c9aa4d358903ac95105cea4fbe93b029474e4701bdde4db72126eb"
+      },
+      {
+        "bundle": "315-float32",
+        "channels": 4,
+        "cropBoundsDHW": [
+          [
+            0,
+            112
+          ],
+          [
+            0,
+            101
+          ],
+          [
+            0,
+            122
+          ]
+        ],
+        "file": "null-315-preprocessed.f32",
+        "labelsFile": "null-315-labels.u8",
+        "labelsSHA256": "c6dea8c7904a0fbcc4fa0b26a9299967dc6e196fe73d9ce2f474f7970d78e97d",
+        "labelsShapeXYZ": [
+          122,
+          101,
+          112
+        ],
+        "logitsFile": "null-315-logits.f32",
+        "logitsSHA256": "90d141b19b9a504b4c36239a66193399137414a30ec3677ce00c3bf3eddb26fd",
+        "name": "null-315",
+        "outerSpacingXYZ": null,
+        "plan": {
+          "data_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 3,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "gaussian": true,
+          "logits_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 1,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "mirror_axes": [],
+          "normalizations": [
+            {
+              "lower": -962.0,
+              "mean": -721.3034057617188,
+              "scheme": "CTNormalization",
+              "std": 262.6121826171875,
+              "upper": 110.0,
+              "use_mask": false
+            }
+          ],
+          "patch_size": [
+            128,
+            128,
+            128
+          ],
+          "spacing": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "step_fraction": 0.5,
+          "transpose_forward": [
+            0,
+            1,
+            2
+          ]
+        },
+        "preprocessedSHA256": "1cee79cf70467ea32f543b4763acb4aebc784e5966d3d21a2b0952bd4c47383a",
+        "preprocessedShapeDHW": [
+          224,
+          202,
+          244
+        ],
+        "shapeAfterCropDHW": [
+          112,
+          101,
+          122
+        ],
+        "shapeBeforeCropDHW": [
+          112,
+          101,
+          122
+        ],
+        "source": "example_ct",
+        "sourceFile": "tests/reference_files/example_ct.nii.gz",
+        "sourceSHA256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+        "sourceZoomsOverride": null,
+        "spacingDHW": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "upstreamSHA256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1"
+      },
+      {
+        "bundle": "315-float32",
+        "channels": 4,
+        "cropBoundsDHW": [
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            101
+          ],
+          [
+            0,
+            122
+          ]
+        ],
+        "file": "null-315-thick-slices-preprocessed.f32",
+        "labelsFile": "null-315-thick-slices-labels.u8",
+        "labelsSHA256": "fe4d221508839f190b397165b9ac365c39df94db286936a3e02068bb20646b5c",
+        "labelsShapeXYZ": [
+          122,
+          101,
+          30
+        ],
+        "logitsFile": "null-315-thick-slices-logits.f32",
+        "logitsSHA256": "7aa8cd201b09faa06f0e336417fd904e7cd19076ce68d58eafa1872c4facaae9",
+        "name": "null-315-thick-slices",
+        "outerSpacingXYZ": null,
+        "plan": {
+          "data_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 3,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "gaussian": true,
+          "logits_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 1,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "mirror_axes": [],
+          "normalizations": [
+            {
+              "lower": -962.0,
+              "mean": -721.3034057617188,
+              "scheme": "CTNormalization",
+              "std": 262.6121826171875,
+              "upper": 110.0,
+              "use_mask": false
+            }
+          ],
+          "patch_size": [
+            128,
+            128,
+            128
+          ],
+          "spacing": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "step_fraction": 0.5,
+          "transpose_forward": [
+            0,
+            1,
+            2
+          ]
+        },
+        "preprocessedSHA256": "79b7e639154db02eb459bfa8254e0bb5b95c6d41195bce82075e15d3b9c0bd60",
+        "preprocessedShapeDHW": [
+          60,
+          54,
+          65
+        ],
+        "shapeAfterCropDHW": [
+          30,
+          101,
+          122
+        ],
+        "shapeBeforeCropDHW": [
+          30,
+          101,
+          122
+        ],
+        "source": "example_ct_sm",
+        "sourceFile": "null-315-thick-slices-source.nii.gz",
+        "sourceSHA256": "c5338d7281bfcee368da0351b806cf27564a9aa4844219d3f78b34115a37c7a8",
+        "sourceZoomsOverride": [
+          0.8,
+          0.8,
+          3.0
+        ],
+        "spacingDHW": [
+          3.0,
+          0.800000011920929,
+          0.800000011920929
+        ],
+        "upstreamSHA256": "e50c00b2914e2cac0aaee8e7f3b5f57d44d9f21bfd5c0577271c54c0cb49e9fb"
+      },
+      {
+        "bundle": "315-float32",
+        "cropBoundsDHW": [
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            182
+          ],
+          [
+            0,
+            233
+          ]
+        ],
+        "file": "mr-zscore-preprocessed.f32",
+        "name": "mr-zscore",
+        "outerSpacingXYZ": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "plan": {
+          "data_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 3,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "gaussian": true,
+          "logits_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 1,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "mirror_axes": [],
+          "normalizations": [
+            {
+              "scheme": "ZScoreNormalization",
+              "use_mask": false
+            }
+          ],
+          "patch_size": [
+            128,
+            128,
+            128
+          ],
+          "spacing": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "step_fraction": 0.5,
+          "transpose_forward": [
+            0,
+            1,
+            2
+          ]
+        },
+        "preprocessedSHA256": "cd3ab4ec19bc22e224566757f1fcb962c1a325f8c7758e7d1ec46962a417d136",
+        "preprocessedShapeDHW": [
+          40,
+          182,
+          233
+        ],
+        "shapeAfterCropDHW": [
+          40,
+          182,
+          233
+        ],
+        "shapeBeforeCropDHW": [
+          40,
+          182,
+          234
+        ],
+        "source": "example_mr_sm",
+        "sourceFile": "tests/reference_files/example_mr_sm.nii.gz",
+        "sourceSHA256": "209b46efaff595dd54a9332872e17a722b62654bbb68dbd89acd5090701bbd4f",
+        "sourceZoomsOverride": null,
+        "spacingDHW": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "upstreamSHA256": "209b46efaff595dd54a9332872e17a722b62654bbb68dbd89acd5090701bbd4f"
+      },
+      {
+        "bundle": "315-float32",
+        "channels": 4,
+        "cropBoundsDHW": [
+          [
+            0,
+            20
+          ],
+          [
+            0,
+            91
+          ],
+          [
+            0,
+            116
+          ]
+        ],
+        "file": "mr-zscore-mask-null-preprocessed.f32",
+        "labelsFile": "mr-zscore-mask-null-labels.u8",
+        "labelsSHA256": "e902028ccb907a4c400f1908228d43b9e875d74a9a73f2baccd2b773682cc629",
+        "labelsShapeXYZ": [
+          117,
+          91,
+          20
+        ],
+        "logitsFile": "mr-zscore-mask-null-logits.f32",
+        "logitsSHA256": "b59cb54a327bbc94db7073e42288c98a7c4ff31897f1706d962c87d2e1fd0293",
+        "name": "mr-zscore-mask-null",
+        "outerSpacingXYZ": null,
+        "plan": {
+          "data_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 3,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "gaussian": true,
+          "logits_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 1,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "mirror_axes": [],
+          "normalizations": [
+            {
+              "scheme": "ZScoreNormalization",
+              "use_mask": true
+            }
+          ],
+          "patch_size": [
+            128,
+            128,
+            128
+          ],
+          "spacing": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "step_fraction": 0.5,
+          "transpose_forward": [
+            0,
+            1,
+            2
+          ]
+        },
+        "preprocessedSHA256": "e3938d65dea72308ce42ca014866ba9ddf111b6970dc5af62d47101d812d52c6",
+        "preprocessedShapeDHW": [
+          40,
+          182,
+          232
+        ],
+        "shapeAfterCropDHW": [
+          20,
+          91,
+          116
+        ],
+        "shapeBeforeCropDHW": [
+          20,
+          91,
+          117
+        ],
+        "source": "example_mr_sm",
+        "sourceFile": "tests/reference_files/example_mr_sm.nii.gz",
+        "sourceSHA256": "209b46efaff595dd54a9332872e17a722b62654bbb68dbd89acd5090701bbd4f",
+        "sourceZoomsOverride": null,
+        "spacingDHW": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "upstreamSHA256": "209b46efaff595dd54a9332872e17a722b62654bbb68dbd89acd5090701bbd4f"
+      },
+      {
+        "bundle": "315-float32",
+        "channels": 4,
+        "cropBoundsDHW": [
+          [
+            0,
+            122
+          ],
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            101
+          ]
+        ],
+        "file": "transpose-null-preprocessed.f32",
+        "labelsFile": "transpose-null-labels.u8",
+        "labelsSHA256": "1906af91eeeac94471eb0f5d80d8544c1fd842173da71b1cd9a4cd7af49f767b",
+        "labelsShapeXYZ": [
+          122,
+          101,
+          30
+        ],
+        "logitsFile": "transpose-null-logits.f32",
+        "logitsSHA256": "31d8025ade639f1a7c5a5ac39941aa6c1be6b763087589402a1cc47a4be9dadd",
+        "name": "transpose-null",
+        "outerSpacingXYZ": null,
+        "plan": {
+          "data_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 3,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "gaussian": true,
+          "logits_resampling": {
+            "anisotropy_threshold": 3.0,
+            "order": 1,
+            "order_z": 0,
+            "separate_z": "auto"
+          },
+          "mirror_axes": [],
+          "normalizations": [
+            {
+              "lower": -962.0,
+              "mean": -721.3034057617188,
+              "scheme": "CTNormalization",
+              "std": 262.6121826171875,
+              "upper": 110.0,
+              "use_mask": false
+            }
+          ],
+          "patch_size": [
+            128,
+            128,
+            128
+          ],
+          "spacing": [
+            1.5,
+            3.0,
+            2.0
+          ],
+          "step_fraction": 0.5,
+          "transpose_forward": [
+            2,
+            0,
+            1
+          ]
+        },
+        "preprocessedSHA256": "cf6a494cb5f5de5eabe87c63787ee71027098f24294945bdf16ca8d1050e857b",
+        "preprocessedShapeDHW": [
+          244,
+          30,
+          152
+        ],
+        "shapeAfterCropDHW": [
+          122,
+          30,
+          101
+        ],
+        "shapeBeforeCropDHW": [
+          122,
+          30,
+          101
+        ],
+        "source": "example_ct_sm",
+        "sourceFile": "tests/reference_files/example_ct_sm.nii.gz",
+        "sourceSHA256": "e50c00b2914e2cac0aaee8e7f3b5f57d44d9f21bfd5c0577271c54c0cb49e9fb",
+        "sourceZoomsOverride": null,
+        "spacingDHW": [
+          3.0,
+          3.0,
+          3.0
+        ],
+        "upstreamSHA256": "e50c00b2914e2cac0aaee8e7f3b5f57d44d9f21bfd5c0577271c54c0cb49e9fb"
+      }
+    ],
+    "format": "ts-mlx-plan-preprocessing-reference-v1",
+    "license": "Upstream repository Apache-2.0; data remains local pending redistribution review.",
+    "nnunetVersion": "2.6.2",
+    "numpyVersion": "2.4.2",
+    "reference": "nnU-Net DefaultPreprocessor.run_case_npy and convert_predicted_logits_to_segmentation_with_correct_shape",
+    "scope": "Public upstream test volumes; synthetic plans and logits where marked."
+  },
+  "native": [
+    {
+      "case": "anisotropic-775",
+      "differentVoxels": 0,
+      "innerResampling": false,
+      "maximumError": 0,
+      "prepareSeconds": 1.6870399713516235,
+      "voxels": 44514184
+    },
+    {
+      "case": "anisotropic-552",
+      "differentVoxels": 0,
+      "innerResampling": false,
+      "maximumError": 0,
+      "prepareSeconds": 0.7090109586715698,
+      "voxels": 24659712
+    },
+    {
+      "case": "null-315",
+      "differentVoxels": 1,
+      "innerResampling": true,
+      "labelVoxels": 1380064,
+      "maximumError": 2.384185791015625e-07,
+      "mismatchedLabels": 0,
+      "prepareSeconds": 0.1900709867477417,
+      "restoreSeconds": 0.06155109405517578,
+      "voxels": 11040512
+    },
+    {
+      "case": "null-315-thick-slices",
+      "differentVoxels": 0,
+      "innerResampling": true,
+      "labelVoxels": 369660,
+      "maximumError": 0,
+      "mismatchedLabels": 0,
+      "prepareSeconds": 0.017223000526428223,
+      "restoreSeconds": 0.003264904022216797,
+      "voxels": 210600
+    },
+    {
+      "case": "mr-zscore",
+      "differentVoxels": 0,
+      "innerResampling": false,
+      "maximumError": 0,
+      "prepareSeconds": 0.04979300498962402,
+      "voxels": 1696240
+    },
+    {
+      "case": "mr-zscore-mask-null",
+      "differentVoxels": 0,
+      "innerResampling": true,
+      "labelVoxels": 212940,
+      "maximumError": 0,
+      "mismatchedLabels": 0,
+      "prepareSeconds": 0.030727028846740723,
+      "restoreSeconds": 0.011386990547180176,
+      "voxels": 1688960
+    },
+    {
+      "case": "transpose-null",
+      "differentVoxels": 0,
+      "innerResampling": true,
+      "labelVoxels": 369660,
+      "maximumError": 0,
+      "mismatchedLabels": 0,
+      "prepareSeconds": 0.025855064392089844,
+      "restoreSeconds": 0.009462952613830566,
+      "voxels": 1112640
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+ "format": "isis-mlx-task-equivalence-v1",
+ "issue": 2769,
+ "date": "2026-09-25",
+ "machine": "Apple M4 Pro, 24 GB, macOS 27",
+ "criteria": "agreement >= 99.5 %, Dice >= 0.99 for structures of at least 100 voxels, no structure missing",
+ "method": "Isis ts-mlx-volume-validate Release, FP16 bundles, against upstream nnUNet_predict_image on MPS without TTA at upstream's window step; a cropping task's own model is compared on the box of the Isis region labels (--crop-by-isis-region); sameStep repeats the reference with the Isis catalog step (--isis-step)",
+ "cases": [
+  {
+   "task": "abdominal_muscles",
+   "profile": "standard",
+   "input": {
+    "file": "example_ct.nii.gz",
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeXYZ": [
+     122,
+     101,
+     112
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": true,
+   "stages": [
+    {
+     "boxFromIsisRegion": [
+      [
+       0,
+       122
+      ],
+      [
+       0,
+       101
+      ],
+      [
+       0,
+       112
+      ]
+     ],
+     "cropModel": {
+      "dataset": 300,
+      "profile": "fast",
+      "task": "body"
+     },
+     "croppedByIsisRegion": true,
+     "marginMillimeters": [
+      20,
+      20,
+      20
+     ],
+     "regionLabels": [
+      "body_trunc"
+     ],
+     "task": "abdominal_muscles"
+    }
+   ],
+   "upstreamLabels": {
+    "counts": {
+     "0": 1301670,
+     "11": 5751,
+     "12": 5861,
+     "13": 2892,
+     "14": 3100,
+     "15": 13732,
+     "16": 14012,
+     "17": 4638,
+     "18": 4617,
+     "19": 4565,
+     "2": 6,
+     "20": 4068,
+     "21": 1944,
+     "22": 2098,
+     "3": 3037,
+     "4": 4321,
+     "5": 2,
+     "6": 22,
+     "7": 2139,
+     "8": 1588,
+     "9": 1
+    },
+    "file": "labels.u8",
+    "sha256": "78302d0496d55a56c322709d107c4f3e4fbfa249dc71c82950de87e78344eabd"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.9999876817307023,
+     "minimumDice": 0.999508116084604,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "645eeafe6bcda705549578923978cf1d35041d92c7e9471062a6589cd94d660d"
+    }
+   },
+   "isis": {
+    "seconds": 65.5,
+    "peakMLXBytes": 3505615990,
+    "blocks": 169,
+    "secondsPerBlock": 0.365,
+    "crop": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      122,
+      101,
+      112
+     ]
+    ]
+   }
+  },
+  {
+   "task": "abdominal_muscles",
+   "profile": "standard",
+   "input": {
+    "file": "melanix-ct.nii.gz",
+    "sha256": "671b910db15278a1c0bf162e1a031aae26a09d73d3735086327aa64a147e9dee",
+    "shapeXYZ": [
+     512,
+     512,
+     1203
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": true,
+   "stages": [
+    {
+     "boxFromIsisRegion": [
+      [
+       33,
+       485
+      ],
+      [
+       127,
+       385
+      ],
+      [
+       591,
+       1057
+      ]
+     ],
+     "cropModel": {
+      "dataset": 300,
+      "profile": "fast",
+      "task": "body"
+     },
+     "croppedByIsisRegion": true,
+     "marginMillimeters": [
+      20,
+      20,
+      20
+     ],
+     "regionLabels": [
+      "body_trunc"
+     ],
+     "task": "abdominal_muscles"
+    }
+   ],
+   "upstreamLabels": {
+    "counts": {
+     "0": 313217744,
+     "1": 116307,
+     "10": 44226,
+     "11": 82871,
+     "12": 89947,
+     "13": 37025,
+     "14": 43229,
+     "15": 251770,
+     "16": 266010,
+     "17": 115776,
+     "18": 119701,
+     "19": 82798,
+     "2": 121204,
+     "20": 77705,
+     "21": 34276,
+     "22": 31923,
+     "3": 82095,
+     "4": 86117,
+     "5": 65387,
+     "6": 65187,
+     "7": 146081,
+     "8": 138627,
+     "9": 43226
+    },
+    "file": "labels.u8",
+    "sha256": "204d1b65dc20149e71d61376f3d262019f0363ebd87b3ec4b8c2e5c624c7f700"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.9999983130349582,
+     "minimumDice": 0.9996946932527209,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "007ebda911742a9a5a07517522fee74ff5f23f284542dfd3632c3d031c736c4a"
+    }
+   },
+   "isis": {
+    "seconds": 148.5,
+    "peakMLXBytes": 3662509174,
+    "blocks": 386,
+    "secondsPerBlock": 0.338,
+    "crop": [
+     [
+      33,
+      127,
+      591
+     ],
+     [
+      485,
+      385,
+      1057
+     ]
+    ]
+   }
+  },
+  {
+   "task": "body",
+   "profile": "fast",
+   "input": {
+    "file": "example_ct.nii.gz",
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeXYZ": [
+     122,
+     101,
+     112
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": false,
+   "stages": [],
+   "upstreamLabels": {
+    "counts": {
+     "0": 516176,
+     "1": 863888
+    },
+    "file": "labels.u8",
+    "sha256": "991eb6356d5729263d8d1a4c0f784d805d99c029617eab020c89b77cdea0339f"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.9999942031673893,
+     "minimumDice": 0.9999953697487163,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "b830bae34e06b1c5c60c6c7727566b0f2961e234902edb73330b6e2433da3fd0"
+    }
+   },
+   "isis": {
+    "seconds": 0.2,
+    "peakMLXBytes": 158650598,
+    "blocks": 1,
+    "secondsPerBlock": 0.103,
+    "crop": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "task": "body",
+   "profile": "fast",
+   "input": {
+    "file": "melanix-ct.nii.gz",
+    "sha256": "671b910db15278a1c0bf162e1a031aae26a09d73d3735086327aa64a147e9dee",
+    "shapeXYZ": [
+     512,
+     512,
+     1203
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": false,
+   "stages": [],
+   "upstreamLabels": {
+    "counts": {
+     "0": 273475991,
+     "1": 22447464,
+     "2": 19435777
+    },
+    "file": "labels.u8",
+    "sha256": "9ee692f60aadd10b8d6f9635d034a628829e34a7e36c0102398dec97cd562650"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.9999971080599283,
+     "minimumDice": 0.9999808599806222,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "2385d6f554d1183ebdabd13cf5fdff0b474022f34b82cec9c26a0bf73a87585f"
+    }
+   },
+   "isis": {
+    "seconds": 2.4,
+    "peakMLXBytes": 163746070,
+    "blocks": 36,
+    "secondsPerBlock": 0.053,
+    "crop": [
+     null,
+     null
+    ]
+   }
+  }
+ ]
+}

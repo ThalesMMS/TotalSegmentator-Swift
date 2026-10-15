@@ -1,0 +1,412 @@
+{
+  "cases": [
+    {
+      "comparisons": {
+        "mlx-fp16": {
+          "agreement": 1.0,
+          "minimumDice": 1.0,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "9c4b88a82649467454d3c7310f4cd7e90df420594ca9b121c77a9a75caf11969"
+        },
+        "mlx-fp32": {
+          "agreement": 1.0,
+          "minimumDice": 1.0,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "9c4b88a82649467454d3c7310f4cd7e90df420594ca9b121c77a9a75caf11969"
+        }
+      },
+      "input": {
+        "file": "example_ct.nii.gz",
+        "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+        "shapeXYZ": [
+          122,
+          101,
+          112
+        ]
+      },
+      "isis": {
+        "float16": {
+          "peakFootprintBytes": 1643955232,
+          "peakMLXBytes": 1215432154,
+          "preset": {
+            "cropLowerXYZ": [
+              4,
+              15,
+              0
+            ],
+            "cropUpperXYZ": [
+              111,
+              93,
+              112
+            ],
+            "task": "kidney_cysts"
+          },
+          "seconds": 5.8
+        },
+        "float32": {
+          "peakFootprintBytes": 2831697000,
+          "peakMLXBytes": 2356212260,
+          "preset": {
+            "cropLowerXYZ": [
+              4,
+              15,
+              0
+            ],
+            "cropUpperXYZ": [
+              111,
+              93,
+              112
+            ],
+            "task": "kidney_cysts"
+          },
+          "seconds": 7.0
+        }
+      },
+      "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+      "stages": [
+        {
+          "box": [
+            [
+              4,
+              111
+            ],
+            [
+              15,
+              93
+            ],
+            [
+              0,
+              112
+            ]
+          ],
+          "boxFromIsisRegion": [
+            [
+              4,
+              111
+            ],
+            [
+              15,
+              93
+            ],
+            [
+              0,
+              112
+            ]
+          ],
+          "cropModel": {
+            "dataset": 297,
+            "profile": "fast",
+            "task": "total"
+          },
+          "marginMillimeters": [
+            20,
+            20,
+            20
+          ],
+          "regionAgreement": 0.9997905894219399,
+          "regionLabels": [
+            "kidney_left",
+            "kidney_right",
+            "liver",
+            "spleen",
+            "colon"
+          ],
+          "task": "kidney_cysts"
+        }
+      ],
+      "task": "kidney_cysts",
+      "upstreamLabels": {
+        "counts": {
+          "0": 1380064
+        },
+        "sha256": "9c4b88a82649467454d3c7310f4cd7e90df420594ca9b121c77a9a75caf11969"
+      }
+    },
+    {
+      "comparisons": {
+        "mlx-fp16": {
+          "agreement": 0.9999971015836947,
+          "minimumDice": 0.9999977159563291,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "a5b6ea8db3f43621b076239ae57eb62a20d1595ec5cd7bf9c891c03aac53d5aa"
+        },
+        "mlx-fp32": {
+          "agreement": 1.0,
+          "minimumDice": 1.0,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "2b35fb05bb05de607d9fba2f8564f4b69d4432b1dcf534ac01a0d6ecca5098cb"
+        }
+      },
+      "input": {
+        "file": "example_ct.nii.gz",
+        "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+        "shapeXYZ": [
+          122,
+          101,
+          112
+        ]
+      },
+      "isis": {
+        "float16": {
+          "peakFootprintBytes": 1493287920,
+          "peakMLXBytes": 1117619542,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "body"
+          },
+          "seconds": 9.9
+        },
+        "float32": {
+          "peakFootprintBytes": 2652406888,
+          "peakMLXBytes": 2175136028,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "body"
+          },
+          "seconds": 12.2
+        }
+      },
+      "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+      "stages": null,
+      "task": "body",
+      "upstreamLabels": {
+        "counts": {
+          "0": 504424,
+          "1": 875640
+        },
+        "sha256": "2b35fb05bb05de607d9fba2f8564f4b69d4432b1dcf534ac01a0d6ecca5098cb"
+      }
+    },
+    {
+      "comparisons": {
+        "mlx-fp16": {
+          "agreement": 0.9999992753959237,
+          "minimumDice": 0.999604273842501,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "0481bbeb3551f8316a2eb3e019b539bc7303e063a871b35e13db68935f6f4a72"
+        },
+        "mlx-fp32": {
+          "agreement": 1.0,
+          "minimumDice": 1.0,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "cfe9c40d8e167340f06fb012087ac7637ba79051ff1d13ba1e27ef09295b64a9"
+        }
+      },
+      "input": {
+        "file": "example_ct.nii.gz",
+        "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+        "shapeXYZ": [
+          122,
+          101,
+          112
+        ]
+      },
+      "isis": {
+        "float16": {
+          "peakFootprintBytes": 1764738008,
+          "peakMLXBytes": 1395215106,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "vertebrae_pp"
+          },
+          "seconds": 10.6
+        },
+        "float32": {
+          "peakFootprintBytes": 2942616632,
+          "peakMLXBytes": 2452733044,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "vertebrae_pp"
+          },
+          "seconds": 12.8
+        }
+      },
+      "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+      "stages": null,
+      "task": "vertebrae_pp",
+      "upstreamLabels": {
+        "counts": {
+          "0": 1372116,
+          "19": 1128,
+          "20": 1330,
+          "21": 1348,
+          "22": 1438,
+          "23": 1440,
+          "24": 1264
+        },
+        "sha256": "cfe9c40d8e167340f06fb012087ac7637ba79051ff1d13ba1e27ef09295b64a9"
+      }
+    },
+    {
+      "comparisons": {
+        "mlx-fp16": {
+          "agreement": 0.9999985064651603,
+          "minimumDice": 0.999990238508271,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "266cd850fc8e51e42ad370bba64db76ae751b16c0d7a92b19d222dd9069b8a7d"
+        },
+        "mlx-fp32": {
+          "agreement": 1.0,
+          "minimumDice": 1.0,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "31c94a2a9bb5a907ff620a781dd933e97b6bbddbac98383a538e67537ab3c678"
+        }
+      },
+      "input": {
+        "file": "melanix-ct.nii.gz",
+        "sha256": "671b910db15278a1c0bf162e1a031aae26a09d73d3735086327aa64a147e9dee",
+        "shapeXYZ": [
+          512,
+          512,
+          1203
+        ]
+      },
+      "isis": {
+        "float16": {
+          "peakFootprintBytes": 5672029952,
+          "peakMLXBytes": 1492797542,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "body"
+          },
+          "seconds": 167.5
+        },
+        "float32": {
+          "peakFootprintBytes": 7165300528,
+          "peakMLXBytes": 2727637276,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "body"
+          },
+          "seconds": 204.7
+        }
+      },
+      "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+      "stages": null,
+      "task": "body",
+      "upstreamLabels": {
+        "counts": {
+          "0": 273447565,
+          "1": 22498718,
+          "2": 19412949
+        },
+        "sha256": "31c94a2a9bb5a907ff620a781dd933e97b6bbddbac98383a538e67537ab3c678"
+      },
+      "upstreamPeakFootprintBytes": 15947099992,
+      "upstreamSeconds": 452.6
+    },
+    {
+      "comparisons": {
+        "mlx-fp16": {
+          "agreement": 0.9999999365802615,
+          "minimumDice": 0.9998008285532186,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "9425c70921cbf5d9b16437c0e79572b60dd562215a33e96913b907dac40576a6"
+        },
+        "mlx-fp32": {
+          "agreement": 1.0,
+          "minimumDice": 1.0,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "9b94d687ca9f30200bf250d93f18084cc593670a4270dbdf1b4fbd28d2f1bfc3"
+        }
+      },
+      "input": {
+        "file": "melanix-ct.nii.gz",
+        "sha256": "671b910db15278a1c0bf162e1a031aae26a09d73d3735086327aa64a147e9dee",
+        "shapeXYZ": [
+          512,
+          512,
+          1203
+        ]
+      },
+      "isis": {
+        "float16": {
+          "peakFootprintBytes": 6330797824,
+          "peakMLXBytes": 2049952514,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "vertebrae_pp"
+          },
+          "seconds": 187.4
+        },
+        "float32": {
+          "peakFootprintBytes": 7684575024,
+          "peakMLXBytes": 3352181876,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "vertebrae_pp"
+          },
+          "seconds": 223.0
+        }
+      },
+      "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+      "stages": null,
+      "task": "vertebrae_pp",
+      "upstreamLabels": {
+        "counts": {
+          "0": 315106668,
+          "1": 3174,
+          "10": 5560,
+          "11": 5880,
+          "12": 6575,
+          "13": 7727,
+          "14": 8731,
+          "15": 10076,
+          "16": 10942,
+          "17": 13206,
+          "18": 16316,
+          "19": 18486,
+          "2": 4598,
+          "20": 20265,
+          "21": 21800,
+          "22": 25109,
+          "23": 26323,
+          "24": 23035,
+          "3": 2110,
+          "4": 2212,
+          "5": 2659,
+          "6": 3332,
+          "7": 4012,
+          "8": 4973,
+          "9": 5463
+        },
+        "sha256": "9b94d687ca9f30200bf250d93f18084cc593670a4270dbdf1b4fbd28d2f1bfc3"
+      },
+      "upstreamPeakFootprintBytes": 26820919664,
+      "upstreamSeconds": 600.9
+    }
+  ],
+  "commands": [
+    "Build/Products/Release/ts-mlx-volume-validate .mlx-models/v2/<dataset>-<precision> <input> <output> --task <task> --profile standard [--crop-bundle ../Packages/Binaries/TotalSegmentator/total-fast-fp16]",
+    "PYTHONPATH=tools .mlx-export-venv/bin/python tools/mlx_preset_reference.py --device mps --task <task> --input <input> --output <dir> --native mlx-fp32=... --native mlx-fp16=..."
+  ],
+  "criteria": "agreement >= 99.5 %, Dice >= 0.99 for structures of at least 100 voxels, no structure missing",
+  "date": "2026-09-25",
+  "format": "ts-mlx-postprocessing-validation-v1",
+  "inputs": {
+    "example_ct.nii.gz": "public, TotalSegmentator tests/reference_files",
+    "melanix-ct.nii.gz": "anonymized MELANIX whole-body CT from ../DICOM_Example, not in Git"
+  },
+  "issue": "ThalesMMS/Isis-DICOM-Viewer#2760",
+  "machine": "Mac M4 Pro, 24 GB, macOS 27, Release validator; Isis footprints include the validator's Float64 NIfTI buffer",
+  "rules": "validation/mlx/postprocessing/2760-rules.json",
+  "upstreamPostprocessing": "inside nnUNet_predict_image with task_name=<task>: remove_auxiliary_labels, body rules, postprocess_vertebrae_pp"
+}

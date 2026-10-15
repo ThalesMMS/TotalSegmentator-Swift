@@ -1,0 +1,141 @@
+{
+ "format": "isis-mlx-device-measurements-v1",
+ "issue": 2761,
+ "device": "iPhone 13 Pro Max (iPhone14,3), Release",
+ "runs": [
+  {
+   "run": "body-melanix",
+   "task": "body standard",
+   "status": "Failed: Not enough memory for the selected profile (2564 MiB needed, 1501 MiB free)",
+   "seconds": 15.1,
+   "secondsPerBlock": null,
+   "footprintAtStartMiB": 1573,
+   "availableAtStartMiB": 2523,
+   "peakFootprintMiB": 2594,
+   "peakAboveStartMiB": 1021,
+   "estimatedAdmissionMiB": 2881,
+   "thermalStates": [
+    2
+   ],
+   "series": "MELANIX CT WB_Native_2mm (512×512×1203, 0.98×0.98×1.5 mm), public OsiriX sample"
+  },
+  {
+   "run": "cerebral-bleed-manix",
+   "task": "cerebral_bleed standard",
+   "status": "Failed: Metal command buffer aborted (kIOGPUCommandBufferCallbackErrorImpactingInteractivity), issue #2790",
+   "seconds": 108.4,
+   "secondsPerBlock": 2.17,
+   "footprintAtStartMiB": 385,
+   "availableAtStartMiB": 3711,
+   "peakFootprintMiB": 2020,
+   "peakAboveStartMiB": 1634,
+   "estimatedAdmissionMiB": 3039,
+   "thermalStates": [
+    2
+   ],
+   "series": "MANIX ANGIO CT (512×512×460, 0.49×0.49×0.7 mm), public OsiriX sample"
+  },
+  {
+   "run": "headneck-muscles-melanix",
+   "task": "headneck_muscles standard",
+   "status": "Completed",
+   "seconds": 271.2,
+   "secondsPerBlock": 3.9,
+   "footprintAtStartMiB": 1418,
+   "availableAtStartMiB": 2678,
+   "peakFootprintMiB": 3300,
+   "peakAboveStartMiB": 1882,
+   "estimatedAdmissionMiB": 14076,
+   "thermalStates": [
+    2
+   ],
+   "series": "MELANIX CT WB_Native_2mm (512×512×1203, 0.98×0.98×1.5 mm), public OsiriX sample"
+  },
+  {
+   "run": "teeth-manix",
+   "task": "teeth standard",
+   "status": "Completed",
+   "seconds": 889.3,
+   "secondsPerBlock": 4.29,
+   "footprintAtStartMiB": 371,
+   "availableAtStartMiB": 3725,
+   "peakFootprintMiB": 2340,
+   "peakAboveStartMiB": 1969,
+   "estimatedAdmissionMiB": 6760,
+   "thermalStates": [
+    2
+   ],
+   "series": "MANIX ANGIO CT (512×512×460, 0.49×0.49×0.7 mm), public OsiriX sample"
+  },
+  {
+   "run": "total-fast-melanix",
+   "task": "total fast",
+   "status": "Completed",
+   "seconds": 113.4,
+   "secondsPerBlock": 2.48,
+   "footprintAtStartMiB": 734,
+   "availableAtStartMiB": 3362,
+   "peakFootprintMiB": 2503,
+   "peakAboveStartMiB": 1769,
+   "estimatedAdmissionMiB": 4446,
+   "thermalStates": [
+    0,
+    1,
+    2
+   ],
+   "series": "MELANIX CT WB_Native_2mm (512×512×1203, 0.98×0.98×1.5 mm), public OsiriX sample"
+  },
+  {
+   "run": "total-standard-melanix",
+   "task": "total standard",
+   "status": "Failed: Not enough memory for the selected profile (3253 MiB needed, 1496 MiB free)",
+   "seconds": 14.2,
+   "secondsPerBlock": null,
+   "footprintAtStartMiB": 1609,
+   "availableAtStartMiB": 2487,
+   "peakFootprintMiB": 2599,
+   "peakAboveStartMiB": 990,
+   "estimatedAdmissionMiB": 5849,
+   "thermalStates": [
+    2
+   ],
+   "series": "MELANIX CT WB_Native_2mm (512×512×1203, 0.98×0.98×1.5 mm), public OsiriX sample"
+  },
+  {
+   "run": "ventricle-parts-melanix",
+   "task": "ventricle_parts standard",
+   "status": "Failed: Not enough memory for the selected profile (2209 MiB needed, 2032 MiB free)",
+   "seconds": 16.5,
+   "secondsPerBlock": null,
+   "footprintAtStartMiB": 1552,
+   "availableAtStartMiB": 2544,
+   "peakFootprintMiB": 2563,
+   "peakAboveStartMiB": 1011,
+   "estimatedAdmissionMiB": 36993,
+   "thermalStates": [
+    2
+   ],
+   "series": "MELANIX CT WB_Native_2mm (512×512×1203, 0.98×0.98×1.5 mm), public OsiriX sample"
+  },
+  {
+   "run": "vertebrae-refined-melanix",
+   "task": "vertebrae_pp standard",
+   "status": "Failed: Not enough memory for the selected profile (3253 MiB needed, 1498 MiB free)",
+   "seconds": 14.2,
+   "secondsPerBlock": null,
+   "footprintAtStartMiB": 1570,
+   "availableAtStartMiB": 2526,
+   "peakFootprintMiB": 2598,
+   "peakAboveStartMiB": 1028,
+   "estimatedAdmissionMiB": 5368,
+   "thermalStates": [
+    2
+   ],
+   "series": "MELANIX CT WB_Native_2mm (512×512×1203, 0.98×0.98×1.5 mm), public OsiriX sample"
+  }
+ ],
+ "date": "2026-09-25",
+ "memoryAdmissionVersion": "process-limit-v4",
+ "method": "Release app, --uitest-totalsegmentator-autorun with UITEST_AUTORUN_TASK; the report samples the process footprint at every status. Peak above start is the run's own; the estimate is the panel's, reserve included. The runs follow each other, so the viewer keeps the series loaded (about 1.4-1.6 GB) in the MELANIX runs after the first.",
+ "processLimit": "about 4.1 GiB (footprint + os_proc_available_memory at start)"
+}

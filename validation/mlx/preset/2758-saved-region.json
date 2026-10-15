@@ -1,0 +1,59 @@
+{
+  "format": "ts-mlx-preset-reuse-validation-v1",
+  "issue": "ThalesMMS/Isis-DICOM-Viewer#2758",
+  "date": "2026-09-25",
+  "machine": "Mac M4 Pro, macOS 27, Release validator",
+  "input": {
+    "file": "example_ct.nii.gz",
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1"
+  },
+  "task": "pleural_pericard_effusion standard, 315 FP16",
+  "savedCropLabels": {
+    "source": "total fast run of the included FP16 bundle on the same input",
+    "sha256": "068c9ac99b2c73aa41ed252d23c13b5292d683c653434884d2af10a65b47e5b0"
+  },
+  "paths": {
+    "cropModelRun": {
+      "command": "ts-mlx-volume-validate .mlx-models/v2/315-float16 example_ct.nii.gz OUT --task pleural_pericard_effusion --profile standard --crop-bundle total-fast-fp16",
+      "modelsLoaded": [
+        "297",
+        "315"
+      ],
+      "box": {
+        "lower": [
+          4,
+          11,
+          95
+        ],
+        "upper": [
+          112,
+          84,
+          112
+        ]
+      },
+      "labelsSHA256": "b242965e30d7bdcc9ffe5cfdafe893b86f0bf61e9eae51fc2bc2e624c9acc7c8",
+      "seconds": 2.84
+    },
+    "savedResult": {
+      "command": "... --crop-labels <saved total fast labels>",
+      "modelsLoaded": [
+        "315"
+      ],
+      "box": {
+        "lower": [
+          4,
+          11,
+          95
+        ],
+        "upper": [
+          112,
+          84,
+          112
+        ]
+      },
+      "labelsSHA256": "b242965e30d7bdcc9ffe5cfdafe893b86f0bf61e9eae51fc2bc2e624c9acc7c8",
+      "seconds": 2.32
+    }
+  },
+  "identical": true
+}

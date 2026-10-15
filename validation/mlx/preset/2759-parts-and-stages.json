@@ -1,0 +1,514 @@
+{
+  "cases": [
+    {
+      "comparisons": {
+        "mlx-fp16": {
+          "agreement": 0.999952176130962,
+          "minimumDice": 0.9970149253731343,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "78135c90294451451db3c51f3bcd5a09b1bb1ddf336012a491b08ad93696edef"
+        },
+        "mlx-fp32": {
+          "agreement": 1.0,
+          "minimumDice": 1.0,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "137d1d29969ec170751a3907ee159aacf26da6fb9cf334853607b86f7ddda1c4"
+        }
+      },
+      "input": {
+        "file": "example_ct.nii.gz",
+        "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+        "shapeXYZ": [
+          122,
+          101,
+          112
+        ]
+      },
+      "isis": {
+        "float16": {
+          "peakMLXBytes": 1420446598,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "total"
+          },
+          "seconds": 28.6
+        },
+        "float32": {
+          "peakMLXBytes": 2477964668,
+          "preset": {
+            "cropLowerXYZ": null,
+            "cropUpperXYZ": null,
+            "task": "total"
+          },
+          "seconds": 34.3
+        }
+      },
+      "profile": "standard",
+      "reference": "upstream nnUNet_predict_image on CPU, no TTA",
+      "task": "total",
+      "upstreamLabelsSHA256": "137d1d29969ec170751a3907ee159aacf26da6fb9cf334853607b86f7ddda1c4"
+    },
+    {
+      "input": {
+        "file": "manix-head-ct.nii.gz",
+        "sha256": "bc7bd97a8462f2ef58fbf0b2b7c19fd638b74a3460e3a0c135ad107ae99bba16",
+        "shapeXYZ": [
+          512,
+          512,
+          460
+        ]
+      },
+      "isis": {
+        "float16": {
+          "peakMLXBytes": 1092065452,
+          "preset": {
+            "cropLowerXYZ": [
+              206,
+              125,
+              168
+            ],
+            "cropUpperXYZ": [
+              347,
+              244,
+              222
+            ],
+            "task": "teeth"
+          },
+          "seconds": 102.9
+        },
+        "float32": {
+          "peakMLXBytes": 1917704136,
+          "preset": {
+            "cropLowerXYZ": [
+              206,
+              125,
+              168
+            ],
+            "cropUpperXYZ": [
+              347,
+              244,
+              222
+            ],
+            "task": "teeth"
+          },
+          "seconds": 133.4
+        }
+      },
+      "profile": "standard",
+      "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+      "sameRegion": {
+        "comparisons": {
+          "mlx-fp16": {
+            "agreement": 0.9999996102374533,
+            "minimumDice": 0.9956331877729258,
+            "missingStructures": [],
+            "passed": true,
+            "sha256": "6500bf55082a712e981abdf5f87d4c2c6216fc1ecb0c41617b4ac190d673af96"
+          },
+          "mlx-fp32": {
+            "agreement": 1.0,
+            "minimumDice": 1.0,
+            "missingStructures": [],
+            "passed": true,
+            "sha256": "4d05026f286321e952ec6d0e92a51cc412f5315b6a5561f44a02c5063a78eeb2"
+          }
+        },
+        "stages": [
+          {
+            "boxFromIsisRegion": [
+              [
+                206,
+                347
+              ],
+              [
+                125,
+                244
+              ],
+              [
+                168,
+                222
+              ]
+            ],
+            "cropModel": {
+              "task": "craniofacial_structures"
+            },
+            "croppedByIsisRegion": true,
+            "marginMillimeters": [
+              10,
+              10,
+              10
+            ],
+            "regionLabels": [
+              "teeth_lower",
+              "teeth_upper"
+            ],
+            "task": "teeth"
+          }
+        ],
+        "upstreamLabelsSHA256": "4d05026f286321e952ec6d0e92a51cc412f5315b6a5561f44a02c5063a78eeb2"
+      },
+      "task": "teeth",
+      "upstreamRegion": {
+        "comparisons": {
+          "mlx-fp16": {
+            "agreement": 0.999975876186205,
+            "minimumDice": 0.0,
+            "missingStructures": [
+              2
+            ],
+            "passed": false,
+            "sha256": "6500bf55082a712e981abdf5f87d4c2c6216fc1ecb0c41617b4ac190d673af96"
+          },
+          "mlx-fp32": {
+            "agreement": 0.9999759259431259,
+            "minimumDice": 0.0,
+            "missingStructures": [
+              2
+            ],
+            "passed": false,
+            "sha256": "4d05026f286321e952ec6d0e92a51cc412f5315b6a5561f44a02c5063a78eeb2"
+          }
+        },
+        "difference": "the upstream recursion crops craniofacial_structures by Dataset298 (no --robust_crop); Isis uses Dataset297",
+        "stages": [
+          {
+            "box": [
+              [
+                91,
+                458
+              ],
+              [
+                42,
+                483
+              ],
+              [
+                133,
+                460
+              ]
+            ],
+            "cropModel": {
+              "dataset": 298,
+              "profile": "fastest",
+              "task": "total"
+            },
+            "marginMillimeters": [
+              20,
+              20,
+              20
+            ],
+            "regionLabels": [
+              "skull"
+            ],
+            "task": "craniofacial_structures"
+          },
+          {
+            "box": [
+              [
+                206,
+                348
+              ],
+              [
+                125,
+                244
+              ],
+              [
+                168,
+                223
+              ]
+            ],
+            "boxFromIsisRegion": [
+              [
+                206,
+                347
+              ],
+              [
+                125,
+                244
+              ],
+              [
+                168,
+                222
+              ]
+            ],
+            "cropModel": {
+              "task": "craniofacial_structures"
+            },
+            "marginMillimeters": [
+              10,
+              10,
+              10
+            ],
+            "regionAgreement": 0.9976316120313562,
+            "regionLabels": [
+              "teeth_lower",
+              "teeth_upper"
+            ],
+            "task": "teeth"
+          }
+        ],
+        "upstreamLabelsSHA256": "9a5010b37cee139632274ebc80f851bf1829085b6aaa22bfdec146db9b70d80f"
+      }
+    },
+    {
+      "input": {
+        "file": "melanix-ct.nii.gz",
+        "sha256": "671b910db15278a1c0bf162e1a031aae26a09d73d3735086327aa64a147e9dee",
+        "shapeXYZ": [
+          512,
+          512,
+          1203
+        ]
+      },
+      "isis": {
+        "float16": {
+          "peakMLXBytes": 1458096106,
+          "preset": {
+            "cropLowerXYZ": [
+              121,
+              194,
+              950
+            ],
+            "cropUpperXYZ": [
+              395,
+              361,
+              1108
+            ],
+            "task": "headneck_muscles"
+          },
+          "seconds": 69.8
+        },
+        "float32": {
+          "peakMLXBytes": 2696656452,
+          "preset": {
+            "cropLowerXYZ": [
+              121,
+              194,
+              950
+            ],
+            "cropUpperXYZ": [
+              395,
+              361,
+              1108
+            ],
+            "task": "headneck_muscles"
+          },
+          "seconds": 76.8
+        }
+      },
+      "profile": "standard",
+      "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+      "sameRegion": {
+        "comparisons": {
+          "mlx-fp16": {
+            "agreement": 0.9999999048703924,
+            "minimumDice": 0.9995933306222041,
+            "missingStructures": [],
+            "passed": true,
+            "sha256": "03b7a9bd8c902df44a8f6b3c874fbaa00aebc5f5be938d2c3df91a07a7c2a2b1"
+          },
+          "mlx-fp32": {
+            "agreement": 1.0,
+            "minimumDice": 1.0,
+            "missingStructures": [],
+            "passed": true,
+            "sha256": "6bbd9972b4c434b9fb4deacbf66a7a5da8ccbbf2476c343bd7aace6da4ba3071"
+          }
+        },
+        "stages": [
+          {
+            "boxFromIsisRegion": [
+              [
+                121,
+                395
+              ],
+              [
+                194,
+                361
+              ],
+              [
+                950,
+                1108
+              ]
+            ],
+            "cropModel": {
+              "dataset": 297,
+              "profile": "fast",
+              "task": "total"
+            },
+            "croppedByIsisRegion": true,
+            "marginMillimeters": [
+              20,
+              20,
+              20
+            ],
+            "regionLabels": [
+              "clavicula_left",
+              "clavicula_right",
+              "vertebrae_C1",
+              "vertebrae_C5",
+              "vertebrae_T1",
+              "vertebrae_T4"
+            ],
+            "task": "headneck_muscles"
+          }
+        ],
+        "upstreamLabelsSHA256": "6bbd9972b4c434b9fb4deacbf66a7a5da8ccbbf2476c343bd7aace6da4ba3071"
+      },
+      "task": "headneck_muscles",
+      "upstreamRegion": {
+        "comparisons": {
+          "mlx-fp16": {
+            "agreement": 0.9999828164218766,
+            "minimumDice": 0.9522821576763485,
+            "missingStructures": [],
+            "passed": false,
+            "sha256": "03b7a9bd8c902df44a8f6b3c874fbaa00aebc5f5be938d2c3df91a07a7c2a2b1"
+          },
+          "mlx-fp32": {
+            "agreement": 0.9999827973959551,
+            "minimumDice": 0.9522821576763485,
+            "missingStructures": [],
+            "passed": false,
+            "sha256": "6bbd9972b4c434b9fb4deacbf66a7a5da8ccbbf2476c343bd7aace6da4ba3071"
+          }
+        },
+        "difference": "upstream total fast on MPS and Isis MLX total fast differ at the clavicles",
+        "stages": [
+          {
+            "box": [
+              [
+                121,
+                398
+              ],
+              [
+                194,
+                361
+              ],
+              [
+                950,
+                1108
+              ]
+            ],
+            "cropModel": {
+              "dataset": 297,
+              "profile": "fast",
+              "task": "total"
+            },
+            "marginMillimeters": [
+              20,
+              20,
+              20
+            ],
+            "regionLabels": [
+              "clavicula_left",
+              "clavicula_right",
+              "vertebrae_C1",
+              "vertebrae_C5",
+              "vertebrae_T1",
+              "vertebrae_T4"
+            ],
+            "task": "headneck_muscles"
+          }
+        ],
+        "upstreamLabelsSHA256": "a9189777d7fd58339d40afa8ad8c4720c6258966552f7adb17c38ab4568d134b"
+      }
+    },
+    {
+      "comparisons": {
+        "mlx-fp32": {
+          "agreement": 0.9999999668287194,
+          "minimumDice": 0.9999998610296011,
+          "missingStructures": [],
+          "passed": true,
+          "sha256": "09d31b2a512855069d1e8873de462ffe4207b5569187204f534c04cdf90e7ebe"
+        }
+      },
+      "input": {
+        "file": "manix-head-ct.nii.gz",
+        "sha256": "bc7bd97a8462f2ef58fbf0b2b7c19fd638b74a3460e3a0c135ad107ae99bba16",
+        "shapeXYZ": [
+          512,
+          512,
+          460
+        ]
+      },
+      "isis": {
+        "float32": {
+          "peakMLXBytes": 3018962624,
+          "preset": {
+            "cropLowerXYZ": [
+              88,
+              38,
+              126
+            ],
+            "cropUpperXYZ": [
+              455,
+              486,
+              460
+            ],
+            "task": "craniofacial_structures"
+          },
+          "seconds": 126.4
+        }
+      },
+      "profile": "standard",
+      "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+      "role": "first stage of teeth",
+      "stages": [
+        {
+          "box": [
+            [
+              88,
+              455
+            ],
+            [
+              38,
+              486
+            ],
+            [
+              126,
+              460
+            ]
+          ],
+          "cropModel": {
+            "dataset": 297,
+            "profile": "fast",
+            "task": "total"
+          },
+          "marginMillimeters": [
+            20,
+            20,
+            20
+          ],
+          "regionLabels": [
+            "skull"
+          ],
+          "task": "craniofacial_structures"
+        }
+      ],
+      "task": "craniofacial_structures",
+      "upstreamLabelsSHA256": "4c5640bc6a2fb0d7284d4944d7cf67cbcbc8749ae064cee4caeb638752d980ec"
+    }
+  ],
+  "commands": [
+    "Build/Products/Release/ts-mlx-volume-validate .mlx-models/v2/<dataset>-<precision> <input> <output> --task <task> --profile standard --crop-bundle ../Packages/Binaries/TotalSegmentator/total-fast-fp16 --bundles-root .mlx-models/v2",
+    "PYTHONPATH=tools .mlx-export-venv/bin/python tools/mlx_preset_reference.py --task <task> --input <input> --output <dir> [--device mps] [--isis-region TASK=LABELS --crop-by-isis-region] --native mlx-fp32=... --native mlx-fp16=..."
+  ],
+  "criteria": "agreement >= 99.5 %, Dice >= 0.99 for structures of at least 100 voxels, no structure missing",
+  "date": "2026-09-25",
+  "deferred": {
+    "iPhone measurement": "#2761, needs the part bundles installed by the library of #2763",
+    "vertebrae_pp_refined": "#2760"
+  },
+  "format": "ts-mlx-preset-validation-v2",
+  "inputs": {
+    "example_ct.nii.gz": "public, TotalSegmentator tests/reference_files",
+    "manix-head-ct.nii.gz": "anonymized MANIX head CT from ../DICOM_Example, not in Git",
+    "melanix-ct.nii.gz": "anonymized MELANIX whole-body CT from ../DICOM_Example, not in Git"
+  },
+  "issue": "ThalesMMS/Isis-DICOM-Viewer#2759",
+  "machine": "Mac M4 Pro, 24 GB, macOS 27, Release validators"
+}

@@ -1,0 +1,168 @@
+{
+  "chunks" : {
+    "cancellationPreservedModel" : true,
+    "expectedChannels" : 118,
+    "externalCancellationObservedBetweenBlocks" : true,
+    "maximumAbsoluteDifferenceFromFull" : 0,
+    "memoryAfterChunks" : {
+      "activeBytes" : 66226648,
+      "cacheBytes" : 67108864,
+      "peakBytes" : 358795736
+    },
+    "receivedChannels" : 118,
+    "receivedChunks" : 30,
+    "reentrantUnloadRejected" : true
+  },
+  "forwards" : [
+    {
+      "comparison" : {
+        "maximumAbsoluteError" : 0.00023651123,
+        "meanAbsoluteError" : 6.587069550476193e-06,
+        "mismatchedLabels" : 0,
+        "mismatchedLogits" : 0,
+        "passed" : true,
+        "totalLogits" : 30932992,
+        "totalVoxels" : 262144
+      },
+      "elapsedSeconds" : 0.7341409921646118,
+      "iteration" : 0,
+      "memoryAfterForward" : {
+        "activeBytes" : 189958616,
+        "cacheBytes" : 67108864,
+        "peakBytes" : 358795736
+      },
+      "memoryAfterRelease" : {
+        "activeBytes" : 66226648,
+        "cacheBytes" : 67108864,
+        "peakBytes" : 358795736
+      },
+      "shape" : [
+        1,
+        64,
+        64,
+        64,
+        118
+      ]
+    }
+  ],
+  "load" : {
+    "elapsedSeconds" : 0.1778320074081421,
+    "folds" : 1,
+    "gpu" : "Apple M4 Pro",
+    "memory" : {
+      "activeBytes" : 66226648,
+      "cacheBytes" : 0,
+      "peakBytes" : 66226648
+    },
+    "precision" : "float32",
+    "revision" : "ab924c82ead3b970caaa1c0ac11171de23f0305a",
+    "weightsSHA256" : "88ec6f580bacb793b483bf737e927e2291722661b6e71b16a2609d775f9cf7ee"
+  },
+  "platform" : "Version 27.0 (Build 26A428)",
+  "smoke" : {
+    "elapsedSeconds" : 0.009794950485229492,
+    "gpu" : "Apple M4 Pro",
+    "memory" : {
+      "activeBytes" : 0,
+      "cacheBytes" : 39284,
+      "peakBytes" : 37016
+    },
+    "mlxRevision" : "ab924c82ead3b970caaa1c0ac11171de23f0305a",
+    "precision" : "float32",
+    "results" : [
+      {
+        "maximumAbsoluteError" : 0,
+        "name" : "conv3d_padding1",
+        "passed" : true,
+        "shape" : [
+          1,
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "maximumAbsoluteError" : 0,
+        "name" : "conv3d_stride2",
+        "passed" : true,
+        "shape" : [
+          1,
+          2,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "maximumAbsoluteError" : 0,
+        "name" : "convTransposed3d_stride2",
+        "passed" : true,
+        "shape" : [
+          1,
+          4,
+          4,
+          4,
+          1
+        ]
+      },
+      {
+        "maximumAbsoluteError" : 0,
+        "name" : "strideTwoTransposeGEMM_multichannel",
+        "passed" : true,
+        "shape" : [
+          1,
+          4,
+          4,
+          4,
+          2
+        ]
+      },
+      {
+        "maximumAbsoluteError" : 4.7683716e-07,
+        "name" : "instanceNorm3d_fp32_reduction",
+        "passed" : true,
+        "shape" : [
+          1,
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "maximumAbsoluteError" : 4.7683716e-07,
+        "name" : "leakyReLU",
+        "passed" : true,
+        "shape" : [
+          1,
+          3,
+          3,
+          3,
+          1
+        ]
+      },
+      {
+        "maximumAbsoluteError" : 4.7683716e-07,
+        "name" : "channel_concatenation",
+        "passed" : true,
+        "shape" : [
+          1,
+          3,
+          3,
+          3,
+          2
+        ]
+      },
+      {
+        "maximumAbsoluteError" : 1.7881393e-07,
+        "name" : "spatial_mean",
+        "passed" : true,
+        "shape" : [
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}

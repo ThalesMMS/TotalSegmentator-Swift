@@ -1,0 +1,552 @@
+{
+ "format": "isis-mlx-task-equivalence-v1",
+ "issue": 2768,
+ "date": "2026-09-25",
+ "machine": "Apple M4 Pro, 24 GB, macOS 27",
+ "criteria": "agreement >= 99.5 %, Dice >= 0.99 for structures of at least 100 voxels, no structure missing",
+ "method": "Isis ts-mlx-volume-validate Release, FP16 bundles, against upstream nnUNet_predict_image on MPS without TTA at upstream's window step; a cropping task's own model is compared on the box of the Isis region labels (--crop-by-isis-region); sameStep repeats the reference with the Isis catalog step (--isis-step)",
+ "cases": [
+  {
+   "task": "body_mr",
+   "profile": "fast",
+   "input": {
+    "file": "beaufix-mr.nii.gz",
+    "sha256": "980e5f7eef3fe1b651b79ec227575f095294b37222274c5cb2e6d8fa76cd2c6d",
+    "shapeXYZ": [
+     448,
+     576,
+     72
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": false,
+   "stages": [],
+   "upstreamLabels": {
+    "counts": {
+     "0": 783095,
+     "1": 17796361
+    },
+    "file": "labels.u8",
+    "sha256": "02e93925c0425b5c5bda0837c0c4696b6163dba88d1bd80edbaafb71d166aabe"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 1.0,
+     "minimumDice": 1.0,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "02e93925c0425b5c5bda0837c0c4696b6163dba88d1bd80edbaafb71d166aabe"
+    }
+   },
+   "isis": {
+    "seconds": 0.7,
+    "peakMLXBytes": 48185814,
+    "blocks": 2,
+    "secondsPerBlock": 0.277,
+    "crop": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "task": "body_mr",
+   "profile": "standard",
+   "input": {
+    "file": "beaufix-mr.nii.gz",
+    "sha256": "980e5f7eef3fe1b651b79ec227575f095294b37222274c5cb2e6d8fa76cd2c6d",
+    "shapeXYZ": [
+     448,
+     576,
+     72
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": false,
+   "stages": [],
+   "upstreamLabels": {
+    "counts": {
+     "0": 463718,
+     "1": 18115738
+    },
+    "file": "labels.u8",
+    "sha256": "59c661c3ebdaecaf004dba708bdc30b2b501f55e042769dc8eac8bda0c7cf1bb"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.999988643370398,
+     "minimumDice": 0.9999941763294288,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "0ba7c02f28dfd5298612147fdd87d8efcf7ed57c55c51d4ea7f2d3742fa6f196"
+    }
+   },
+   "isis": {
+    "seconds": 3.9,
+    "peakMLXBytes": 1065189590,
+    "blocks": 8,
+    "secondsPerBlock": 0.384,
+    "crop": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "task": "liver_lesions_mr",
+   "profile": "standard",
+   "input": {
+    "file": "beaufix-mr.nii.gz",
+    "sha256": "980e5f7eef3fe1b651b79ec227575f095294b37222274c5cb2e6d8fa76cd2c6d",
+    "shapeXYZ": [
+     448,
+     576,
+     72
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": true,
+   "stages": [
+    {
+     "boxFromIsisRegion": [
+      [
+       0,
+       273
+      ],
+      [
+       68,
+       397
+      ],
+      [
+       0,
+       72
+      ]
+     ],
+     "cropModel": {
+      "dataset": 852,
+      "profile": "fast",
+      "task": "total_mr"
+     },
+     "croppedByIsisRegion": true,
+     "marginMillimeters": [
+      20,
+      20,
+      20
+     ],
+     "regionLabels": [
+      "liver"
+     ],
+     "task": "liver_lesions_mr"
+    }
+   ],
+   "upstreamLabels": {
+    "counts": {
+     "0": 18579140,
+     "1": 316
+    },
+    "file": "labels.u8",
+    "sha256": "091249210edf25bea5822a91f6b223a52337250bb71dc6cb5547c07b9b5861fd"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 1.0,
+     "minimumDice": 1.0,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "091249210edf25bea5822a91f6b223a52337250bb71dc6cb5547c07b9b5861fd"
+    }
+   },
+   "isis": {
+    "seconds": 3.2,
+    "peakMLXBytes": 1163838740,
+    "blocks": 8,
+    "secondsPerBlock": 0.324,
+    "crop": [
+     [
+      0,
+      68,
+      0
+     ],
+     [
+      273,
+      397,
+      72
+     ]
+    ]
+   }
+  },
+  {
+   "task": "liver_segments_mr",
+   "profile": "standard",
+   "input": {
+    "file": "beaufix-mr.nii.gz",
+    "sha256": "980e5f7eef3fe1b651b79ec227575f095294b37222274c5cb2e6d8fa76cd2c6d",
+    "shapeXYZ": [
+     448,
+     576,
+     72
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": true,
+   "stages": [
+    {
+     "boxFromIsisRegion": [
+      [
+       0,
+       273
+      ],
+      [
+       68,
+       397
+      ],
+      [
+       0,
+       72
+      ]
+     ],
+     "cropModel": {
+      "dataset": 852,
+      "profile": "fast",
+      "task": "total_mr"
+     },
+     "croppedByIsisRegion": true,
+     "marginMillimeters": [
+      20,
+      20,
+      20
+     ],
+     "regionLabels": [
+      "liver"
+     ],
+     "task": "liver_segments_mr"
+    }
+   ],
+   "upstreamLabels": {
+    "counts": {
+     "0": 16949892,
+     "1": 45687,
+     "2": 23276,
+     "4": 23865,
+     "5": 251975,
+     "6": 415040,
+     "7": 535766,
+     "8": 333955
+    },
+    "file": "labels.u8",
+    "sha256": "3ba631fe9786fcea7ad123e6134694b83d87fe0a46ac7d7610a621e352419693"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.999987728381283,
+     "minimumDice": 0.99922726882459,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "ffb3a01a32e85f2d00857bd17e2b1976b176945c67a01385801cf8191532d6b4"
+    }
+   },
+   "isis": {
+    "seconds": 1.6,
+    "peakMLXBytes": 1079100002,
+    "blocks": 4,
+    "secondsPerBlock": 0.294,
+    "crop": [
+     [
+      0,
+      68,
+      0
+     ],
+     [
+      273,
+      397,
+      72
+     ]
+    ]
+   }
+  },
+  {
+   "task": "total_mr",
+   "profile": "fast",
+   "input": {
+    "file": "beaufix-mr.nii.gz",
+    "sha256": "980e5f7eef3fe1b651b79ec227575f095294b37222274c5cb2e6d8fa76cd2c6d",
+    "shapeXYZ": [
+     448,
+     576,
+     72
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": false,
+   "stages": [],
+   "upstreamLabels": {
+    "counts": {
+     "0": 12014632,
+     "1": 310860,
+     "10": 702674,
+     "11": 881734,
+     "12": 3510,
+     "13": 396963,
+     "14": 30738,
+     "15": 213423,
+     "18": 67905,
+     "19": 329728,
+     "2": 215547,
+     "20": 124604,
+     "21": 84508,
+     "22": 178199,
+     "23": 74156,
+     "24": 124442,
+     "25": 23328,
+     "26": 7401,
+     "27": 7474,
+     "28": 9710,
+     "29": 13856,
+     "3": 268994,
+     "38": 42220,
+     "39": 55977,
+     "4": 4060,
+     "42": 35713,
+     "43": 88484,
+     "45": 9785,
+     "46": 124790,
+     "47": 107140,
+     "48": 261863,
+     "49": 258372,
+     "5": 1386654,
+     "6": 99473,
+     "7": 17739,
+     "8": 1340,
+     "9": 1460
+    },
+    "file": "labels.u8",
+    "sha256": "8fb237fd6da61b4ce12916c526f873ef3b4c4f36b7725ab20f8c1dd60a2a3b2f"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.9994865834607859,
+     "minimumDice": 0.9964905713349866,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "da5a9beade551618d8e2e898cc8a93068c8a5a49944bf909e1b05c5658506d86"
+    }
+   },
+   "isis": {
+    "seconds": 0.6,
+    "peakMLXBytes": 711499062,
+    "blocks": 2,
+    "secondsPerBlock": 0.233,
+    "crop": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "task": "total_mr",
+   "profile": "fast",
+   "input": {
+    "file": "lombix-mr.nii.gz",
+    "sha256": "691443be7f8eaa65da03a44f3a81a14bab516e0d13e5dace07f8683e2b68d98d",
+    "shapeXYZ": [
+     640,
+     640,
+     25
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": false,
+   "stages": [],
+   "upstreamLabels": {
+    "counts": {
+     "0": 7825395,
+     "13": 8132,
+     "14": 100,
+     "15": 2122,
+     "18": 50005,
+     "19": 348712,
+     "20": 170504,
+     "21": 59110,
+     "23": 34093,
+     "24": 61044,
+     "26": 9195,
+     "27": 7200,
+     "28": 7568,
+     "29": 7717,
+     "3": 26633,
+     "38": 36682,
+     "39": 56040,
+     "42": 1781,
+     "43": 9901,
+     "46": 452695,
+     "47": 441168,
+     "48": 297412,
+     "49": 293815,
+     "5": 32976
+    },
+    "file": "labels.u8",
+    "sha256": "347aaade5e7b1a9aa2101c647e881464c99a007c4baf41d51c0c61d4edfbe3eb"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.9996541015625,
+     "minimumDice": 0.9468367889420521,
+     "missingStructures": [],
+     "passed": false,
+     "sha256": "2835423b23e7137ffe3f30f51a864c9deae837db0afdc193e2252cc6aa3d0ccf"
+    },
+    "mlx-fp32": {
+     "agreement": 1.0,
+     "minimumDice": 1.0,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "347aaade5e7b1a9aa2101c647e881464c99a007c4baf41d51c0c61d4edfbe3eb"
+    }
+   },
+   "isis": {
+    "seconds": 0.3,
+    "peakMLXBytes": 710909238,
+    "blocks": 1,
+    "secondsPerBlock": 0.25,
+    "crop": [
+     null,
+     null
+    ]
+   },
+   "sameStep": {
+    "isisStep": true,
+    "comparisons": {
+     "mlx-fp16": {
+      "agreement": 0.9996541015625,
+      "minimumDice": 0.9468367889420521,
+      "missingStructures": [],
+      "passed": false,
+      "sha256": "2835423b23e7137ffe3f30f51a864c9deae837db0afdc193e2252cc6aa3d0ccf"
+     }
+    }
+   }
+  },
+  {
+   "task": "total_mr",
+   "profile": "fastest",
+   "input": {
+    "file": "beaufix-mr.nii.gz",
+    "sha256": "980e5f7eef3fe1b651b79ec227575f095294b37222274c5cb2e6d8fa76cd2c6d",
+    "shapeXYZ": [
+     448,
+     576,
+     72
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": false,
+   "stages": [],
+   "upstreamLabels": {
+    "counts": {
+     "0": 12708352,
+     "1": 318583,
+     "10": 682812,
+     "11": 843703,
+     "12": 1580,
+     "13": 267594,
+     "14": 33779,
+     "15": 170760,
+     "18": 84475,
+     "19": 300210,
+     "2": 206617,
+     "20": 61313,
+     "21": 80302,
+     "22": 147117,
+     "23": 79143,
+     "24": 72035,
+     "25": 17323,
+     "26": 7990,
+     "27": 10075,
+     "28": 6954,
+     "29": 15628,
+     "3": 251961,
+     "38": 11542,
+     "39": 16592,
+     "46": 70580,
+     "47": 86649,
+     "48": 195905,
+     "49": 221285,
+     "5": 1462630,
+     "6": 131892,
+     "7": 10030,
+     "8": 1660,
+     "9": 2385
+    },
+    "file": "labels.u8",
+    "sha256": "31d4d2f5ef7e6f9fb1606693eda11833b30ff7b083b2f47422847fad82b0b5a7"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.9993132199349647,
+     "minimumDice": 0.8120300751879699,
+     "missingStructures": [],
+     "passed": false,
+     "sha256": "9a66a86e9cab0caacd07846d30ec09d720c1d7d15e615421f83e943192b3bca7"
+    }
+   },
+   "isis": {
+    "seconds": 0.7,
+    "peakMLXBytes": 96120378,
+    "blocks": 2,
+    "secondsPerBlock": 0.292,
+    "crop": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "task": "vertebrae_mr",
+   "profile": "standard",
+   "input": {
+    "file": "lombix-mr.nii.gz",
+    "sha256": "691443be7f8eaa65da03a44f3a81a14bab516e0d13e5dace07f8683e2b68d98d",
+    "shapeXYZ": [
+     640,
+     640,
+     25
+    ]
+   },
+   "reference": "upstream nnUNet_predict_image on MPS, no TTA",
+   "cropByIsisRegion": false,
+   "stages": [],
+   "upstreamLabels": {
+    "counts": {
+     "0": 9708212,
+     "1": 57350,
+     "2": 113553,
+     "3": 90186,
+     "4": 114648,
+     "5": 83956,
+     "6": 72095
+    },
+    "file": "labels.u8",
+    "sha256": "b5721a80fdcdc332a5b3735b42213e18f3cd18ee823f26a1a680af2d32751f4b"
+   },
+   "comparisons": {
+    "mlx-fp16": {
+     "agreement": 0.99997900390625,
+     "minimumDice": 0.9995640802092415,
+     "missingStructures": [],
+     "passed": true,
+     "sha256": "328a6037f88adce04d9eb91f94019abde2623d4eee441b50c9377ac3a57670dc"
+    }
+   },
+   "isis": {
+    "seconds": 1.2,
+    "peakMLXBytes": 1265158980,
+    "blocks": 2,
+    "secondsPerBlock": 0.408,
+    "crop": [
+     null,
+     null
+    ]
+   }
+  }
+ ]
+}

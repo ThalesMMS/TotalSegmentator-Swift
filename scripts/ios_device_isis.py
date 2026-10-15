@@ -39,7 +39,11 @@ def annotate_report(report: dict, isis: Path, derived: Path) -> None:
 
 
 def incomplete_report(directory: Path, launch_log: Path, run_id: str) -> dict:
-    rows = list(csv.DictReader((directory / "samples.csv").open()))
+    rows = []
+    samples = directory / "samples.csv"
+    if samples.is_file():
+        with samples.open() as handle:
+            rows = list(csv.DictReader(handle))
     signal = re.search(r"App terminated due to signal (\d+)", launch_log.read_text())
     return {
         "schema": "ts-isis-host-failure-v1", "runID": run_id, "status": "failed",

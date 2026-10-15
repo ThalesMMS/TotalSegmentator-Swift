@@ -1,0 +1,242 @@
+{
+ "format": "isis-mlx-device-measurements-v1",
+ "device": "iPhone 13 Pro Max (iPhone14,3), Release",
+ "runs": [
+  {
+   "run": "abdominal-muscles-celiac",
+   "task": "abdominal_muscles standard",
+   "status": "Completed",
+   "seconds": 155.8,
+   "secondsPerBlock": 2.01,
+   "footprintAtStartMiB": 299,
+   "availableAtStartMiB": 3797,
+   "peakFootprintMiB": 2615,
+   "peakAboveStartMiB": 2316,
+   "estimatedAdmissionMiB": 2984,
+   "thermalStates": [
+    0,
+    1,
+    2
+   ],
+   "series": "Celiac_Artery abdominal CT, axial 0.75 mm (512×512×279), public anonymized sample",
+   "block": "model's own"
+  },
+  {
+   "run": "abdominal-muscles-melanix",
+   "task": "abdominal_muscles standard",
+   "status": "Failed: Not enough memory for the selected profile (4227 MiB needed, 644 MiB free)",
+   "seconds": 26.2,
+   "secondsPerBlock": 0.19,
+   "footprintAtStartMiB": 3187,
+   "availableAtStartMiB": 909,
+   "peakFootprintMiB": 3502,
+   "peakAboveStartMiB": 315,
+   "estimatedAdmissionMiB": 21831,
+   "thermalStates": [
+    0,
+    1
+   ],
+   "series": "MELANIX CT WB (512×512×1203, 0.98×0.98×1.5 mm), public anonymized sample",
+   "block": "model's own"
+  },
+  {
+   "run": "body-fast-melanix",
+   "task": "body fast",
+   "status": "Completed",
+   "seconds": 17.3,
+   "secondsPerBlock": 0.2,
+   "footprintAtStartMiB": 1541,
+   "availableAtStartMiB": 2555,
+   "peakFootprintMiB": 2206,
+   "peakAboveStartMiB": 665,
+   "estimatedAdmissionMiB": 887,
+   "thermalStates": [
+    0,
+    1
+   ],
+   "series": "MELANIX CT WB (512×512×1203, 0.98×0.98×1.5 mm), public anonymized sample",
+   "block": "model's own"
+  },
+  {
+   "run": "body-standard-manix",
+   "task": "body standard",
+   "status": "Completed",
+   "seconds": 23.5,
+   "secondsPerBlock": 1.59,
+   "footprintAtStartMiB": 396,
+   "availableAtStartMiB": 3700,
+   "peakFootprintMiB": 1422,
+   "peakAboveStartMiB": 1026,
+   "estimatedAdmissionMiB": 1632,
+   "thermalStates": [
+    0,
+    1
+   ],
+   "series": "MANIX angio CT head (512×512×460), public anonymized sample",
+   "block": "model's own"
+  },
+  {
+   "run": "cerebral-bleed-manix-reduced",
+   "task": "cerebral_bleed standard",
+   "status": "Completed",
+   "seconds": 89.4,
+   "secondsPerBlock": 0.51,
+   "footprintAtStartMiB": 1208,
+   "availableAtStartMiB": 2888,
+   "peakFootprintMiB": 2719,
+   "peakAboveStartMiB": 1512,
+   "estimatedAdmissionMiB": 3039,
+   "thermalStates": [
+    0,
+    1,
+    2
+   ],
+   "series": "MANIX angio CT head (512×512×460), public anonymized sample",
+   "block": "reduced (¾)"
+  },
+  {
+   "run": "cerebral-bleed-manix-small",
+   "task": "cerebral_bleed standard",
+   "status": "Failed: Expected a 3D block that is a multiple of [4, 64, 64], no larger than the trained block, and 1...16 output channels per group.",
+   "seconds": 7.6,
+   "secondsPerBlock": 0.67,
+   "footprintAtStartMiB": 1473,
+   "availableAtStartMiB": 2623,
+   "peakFootprintMiB": 1704,
+   "peakAboveStartMiB": 231,
+   "estimatedAdmissionMiB": null,
+   "thermalStates": [
+    0
+   ],
+   "series": "MANIX angio CT head (512×512×460), public anonymized sample",
+   "block": "small (⅝)"
+  },
+  {
+   "run": "cerebral-bleed-manix",
+   "task": "cerebral_bleed standard",
+   "status": "Failed: Not enough memory for the selected profile (1881 MiB needed, 1839 MiB free)",
+   "seconds": 8.4,
+   "secondsPerBlock": null,
+   "footprintAtStartMiB": 1208,
+   "availableAtStartMiB": 2888,
+   "peakFootprintMiB": 2292,
+   "peakAboveStartMiB": 1084,
+   "estimatedAdmissionMiB": 3039,
+   "thermalStates": [
+    0
+   ],
+   "series": "MANIX angio CT head (512×512×460), public anonymized sample",
+   "block": "model's own"
+  },
+  {
+   "run": "cerebral-bleed-phenix",
+   "task": "cerebral_bleed standard",
+   "status": "Completed",
+   "seconds": 74.3,
+   "secondsPerBlock": 1.23,
+   "footprintAtStartMiB": 350,
+   "availableAtStartMiB": 3746,
+   "peakFootprintMiB": 2312,
+   "peakAboveStartMiB": 1962,
+   "estimatedAdmissionMiB": 2386,
+   "thermalStates": [
+    0,
+    1,
+    2
+   ],
+   "series": "Phenix head and face CT, 1.5 mm (512×512×361), public anonymized sample",
+   "block": "model's own"
+  },
+  {
+   "run": "liver-segments-mr-beaufix",
+   "task": "liver_segments_mr standard",
+   "status": "Completed",
+   "seconds": 7.8,
+   "secondsPerBlock": 1.71,
+   "footprintAtStartMiB": 190,
+   "availableAtStartMiB": 3906,
+   "peakFootprintMiB": 1259,
+   "peakAboveStartMiB": 1069,
+   "estimatedAdmissionMiB": 1826,
+   "thermalStates": [
+    0,
+    1
+   ],
+   "series": "BEAUFIX MR, mra_highres (72 slices), public anonymized sample",
+   "block": "model's own"
+  },
+  {
+   "run": "total-standard-manix",
+   "task": "total standard",
+   "status": "Completed",
+   "seconds": 92.0,
+   "secondsPerBlock": 2.19,
+   "footprintAtStartMiB": 762,
+   "availableAtStartMiB": 3334,
+   "peakFootprintMiB": 1973,
+   "peakAboveStartMiB": 1211,
+   "estimatedAdmissionMiB": 1887,
+   "thermalStates": [
+    0,
+    1,
+    2
+   ],
+   "series": "MANIX angio CT head (512×512×460), public anonymized sample",
+   "block": "model's own"
+  },
+  {
+   "run": "vertebrae-body-melanix",
+   "task": "vertebrae_body standard",
+   "status": "Failed: Not enough memory for the selected profile (2564 MiB needed, 1526 MiB free)",
+   "seconds": 6.5,
+   "secondsPerBlock": null,
+   "footprintAtStartMiB": 1542,
+   "availableAtStartMiB": 2554,
+   "peakFootprintMiB": 2569,
+   "peakAboveStartMiB": 1027,
+   "estimatedAdmissionMiB": 2881,
+   "thermalStates": [
+    0
+   ],
+   "series": "MELANIX CT WB (512×512×1203, 0.98×0.98×1.5 mm), public anonymized sample",
+   "block": "model's own"
+  },
+  {
+   "run": "cerebral-bleed-manix-2831",
+   "task": "cerebral_bleed standard",
+   "status": "Completed",
+   "seconds": 69.6,
+   "secondsPerBlock": 1.15,
+   "footprintAtStartMiB": 781,
+   "availableAtStartMiB": 3315,
+   "peakFootprintMiB": 2666,
+   "peakAboveStartMiB": 1885,
+   "estimatedAdmissionMiB": 3039,
+   "thermalStates": [
+    0,
+    1,
+    2
+   ],
+   "series": "MANIX CT (512×512×460), public anonymized sample, with its saved SEGs",
+   "block": "model's own"
+  }
+ ],
+ "date": "2026-09-25",
+ "issues": [
+  2767,
+  2768,
+  2769,
+  2770,
+  2790,
+  2831
+ ],
+ "memoryAdmissionVersion": "process-limit-v4",
+ "processLimit": "about 4.1 GiB (footprint + os_proc_available_memory at start)",
+ "method": "Release app, --uitest-totalsegmentator-autorun with UITEST_AUTORUN_TASK and UITEST_AUTORUN_SERIES_UID, 2 minutes between runs; the report samples the process footprint at every status. Reopening a series loads its saved SEG as volume layers (issue #2831), which is why footprints at start grow within a series.",
+ "notes": [
+  "cerebral_bleed with the reduced block completes on the device but disagrees with upstream on the Mac (MANIX, minimum Dice 0.18 against 0.9987 with the model's own block); the reduced and small blocks are experimental.",
+  "The small block of the old settings (a fixed 80-voxel cube) was refused by cerebral_bleed; blocks are now a share of each model's own (0e1e779c2).",
+  "liver_segments_mr failed with 'This total fast model requires a CT series' before 5f8f14e36; the run checked CT for every task.",
+  "cerebral_bleed on MANIX with the series' saved SEGs was refused (1881 MiB needed, 1839 MiB free, footprint 1208 MiB at start); with the saved SEG layers released during the run (bad6622e6) it starts at 781 MiB and completes."
+ ]
+}

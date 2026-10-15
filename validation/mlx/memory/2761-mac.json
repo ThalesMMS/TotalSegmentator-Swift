@@ -1,0 +1,399 @@
+{
+ "format": "isis-mlx-memory-measurements-v1",
+ "issue": 2761,
+ "machine": "Apple M4 Pro, 24 GB, macOS 27, Release ts-mlx-volume-validate",
+ "memoryAdmissionVersion": "process-limit-v4",
+ "method": "Footprint sampled every 50 ms above the footprint before the run (after reading the NIfTI), per model and stage; the estimate is MLXPresetPipeline.estimatedAdmissionBytes for the same volume, reserve of 256 MiB included.",
+ "runs": [
+  {
+   "run": "body-melanix",
+   "task": "body",
+   "volume": "MELANIX CT WB_Native_2mm (public OsiriX sample, 512x512x1203, 0.98x0.98x1.5 mm)",
+   "shapeXYZ": [
+    512,
+    512,
+    1203
+   ],
+   "networkPrecision": "fp16",
+   "estimatedAdmissionMiB": 2881,
+   "estimatedWithoutReserveMiB": 2625,
+   "measuredPeakAboveBaselineMiB": 2050,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 654,
+    "1.patchInference": 2050,
+    "1.prepare": 511,
+    "1.restore": 1055,
+    "1.start": 2
+   },
+   "seconds": 170.8,
+   "blocks": 450,
+   "secondsPerBlock": 0.325,
+   "processPeakFootprintMiB": 5352,
+   "spacingXYZ": [
+    0.976562,
+    0.976562,
+    1.5
+   ],
+   "dataset": 299,
+   "profile": "standard"
+  },
+  {
+   "run": "cerebral-bleed-manix",
+   "task": "cerebral_bleed",
+   "volume": "MANIX ANGIO CT (public OsiriX sample, 512x512x460)",
+   "shapeXYZ": [
+    512,
+    512,
+    460
+   ],
+   "networkPrecision": "fp16",
+   "estimatedAdmissionMiB": 3039,
+   "estimatedWithoutReserveMiB": 2783,
+   "measuredPeakAboveBaselineMiB": 2188,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 119,
+    "1.patchInference": 1159,
+    "1.prepare": 8,
+    "1.restore": 617,
+    "1.start": 2,
+    "2.loadWeights": 1254,
+    "2.patchInference": 2188,
+    "2.prepare": 1101,
+    "2.restore": 1351
+   },
+   "seconds": 22.4,
+   "blocks": 49,
+   "secondsPerBlock": 0.263,
+   "processPeakFootprintMiB": 3452,
+   "spacingXYZ": [
+    0.488281,
+    0.488281,
+    0.7
+   ],
+   "dataset": 150,
+   "profile": "standard"
+  },
+  {
+   "run": "ensemble-total-fast-melanix",
+   "task": "total",
+   "volume": "MELANIX CT WB_Native_2mm (public OsiriX sample, 512x512x1203, 0.98x0.98x1.5 mm)",
+   "shapeXYZ": [
+    512,
+    512,
+    1203
+   ],
+   "networkPrecision": "fp32",
+   "estimatedAdmissionMiB": 5353,
+   "estimatedWithoutReserveMiB": 5097,
+   "measuredPeakAboveBaselineMiB": 2662,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 267,
+    "1.patchInference": 2662,
+    "1.prepare": 130,
+    "1.restore": 861,
+    "1.start": 2
+   },
+   "seconds": 39.8,
+   "blocks": 40,
+   "secondsPerBlock": 0.926,
+   "processPeakFootprintMiB": 6015,
+   "spacingXYZ": [
+    0.976562,
+    0.976562,
+    1.5
+   ],
+   "dataset": 297,
+   "profile": "fast"
+  },
+  {
+   "run": "headneck-muscles-melanix",
+   "task": "headneck_muscles",
+   "volume": "MELANIX CT WB_Native_2mm (public OsiriX sample, 512x512x1203, 0.98x0.98x1.5 mm)",
+   "shapeXYZ": [
+    512,
+    512,
+    1203
+   ],
+   "networkPrecision": "fp16",
+   "estimatedAdmissionMiB": 14076,
+   "estimatedWithoutReserveMiB": 13820,
+   "measuredPeakAboveBaselineMiB": 2204,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 242,
+    "1.patchInference": 1789,
+    "1.prepare": 130,
+    "1.restore": 557,
+    "1.start": 2,
+    "2.loadWeights": 753,
+    "2.patchInference": 2204,
+    "2.prepare": 627,
+    "2.restore": 857,
+    "3.loadWeights": 800,
+    "3.patchInference": 2189,
+    "3.prepare": 857,
+    "3.restore": 1061
+   },
+   "seconds": 48.5,
+   "blocks": 104,
+   "secondsPerBlock": 0.406,
+   "processPeakFootprintMiB": 5522,
+   "spacingXYZ": [
+    0.976562,
+    0.976562,
+    1.5
+   ],
+   "dataset": 778,
+   "profile": "standard"
+  },
+  {
+   "run": "teeth-manix",
+   "task": "teeth",
+   "volume": "MANIX ANGIO CT (public OsiriX sample, 512x512x460)",
+   "shapeXYZ": [
+    512,
+    512,
+    460
+   ],
+   "networkPrecision": "fp16",
+   "estimatedAdmissionMiB": 6760,
+   "estimatedWithoutReserveMiB": 6504,
+   "measuredPeakAboveBaselineMiB": 2394,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 120,
+    "1.patchInference": 1159,
+    "1.prepare": 8,
+    "1.restore": 617,
+    "1.start": 2,
+    "2.loadWeights": 836,
+    "2.patchInference": 2394,
+    "2.prepare": 699,
+    "2.restore": 633,
+    "3.loadWeights": 693,
+    "3.patchInference": 1627,
+    "3.prepare": 633,
+    "3.restore": 1036
+   },
+   "seconds": 87.2,
+   "blocks": 203,
+   "secondsPerBlock": 0.364,
+   "processPeakFootprintMiB": 3694,
+   "spacingXYZ": [
+    0.488281,
+    0.488281,
+    0.7
+   ],
+   "dataset": 113,
+   "profile": "standard"
+  },
+  {
+   "run": "total-fast-melanix",
+   "task": "total",
+   "volume": "MELANIX CT WB_Native_2mm (public OsiriX sample, 512x512x1203, 0.98x0.98x1.5 mm)",
+   "shapeXYZ": [
+    512,
+    512,
+    1203
+   ],
+   "networkPrecision": "fp16",
+   "estimatedAdmissionMiB": 4446,
+   "estimatedWithoutReserveMiB": 4190,
+   "measuredPeakAboveBaselineMiB": 1791,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 243,
+    "1.patchInference": 1791,
+    "1.prepare": 130,
+    "1.restore": 1267,
+    "1.start": 2
+   },
+   "seconds": 18.9,
+   "blocks": 40,
+   "secondsPerBlock": 0.407,
+   "processPeakFootprintMiB": 5088,
+   "spacingXYZ": [
+    0.976562,
+    0.976562,
+    1.5
+   ],
+   "dataset": 297,
+   "profile": "fast"
+  },
+  {
+   "run": "total-standard-example",
+   "task": "total",
+   "volume": "TotalSegmentator tests/reference_files/example_ct.nii.gz",
+   "shapeXYZ": [
+    122,
+    101,
+    112
+   ],
+   "networkPrecision": "fp16",
+   "estimatedAdmissionMiB": 2078,
+   "estimatedWithoutReserveMiB": 1822,
+   "measuredPeakAboveBaselineMiB": 1547,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 229,
+    "1.patchInference": 1423,
+    "1.prepare": 86,
+    "1.restore": 281,
+    "1.start": 2,
+    "2.loadWeights": 266,
+    "2.patchInference": 1547,
+    "2.prepare": 281,
+    "2.restore": 281,
+    "3.loadWeights": 277,
+    "3.patchInference": 1508,
+    "3.prepare": 217,
+    "3.restore": 293,
+    "4.loadWeights": 277,
+    "4.patchInference": 1440,
+    "4.prepare": 217,
+    "4.restore": 217,
+    "5.loadWeights": 277,
+    "5.patchInference": 1540,
+    "5.prepare": 217,
+    "5.restore": 295
+   },
+   "seconds": 26.9,
+   "blocks": 60,
+   "secondsPerBlock": 0.39,
+   "processPeakFootprintMiB": 1702,
+   "spacingXYZ": [
+    3.0,
+    3.0,
+    3.0
+   ],
+   "dataset": 291,
+   "profile": "standard"
+  },
+  {
+   "run": "total-standard-melanix",
+   "task": "total",
+   "volume": "MELANIX CT WB_Native_2mm (public OsiriX sample, 512x512x1203, 0.98x0.98x1.5 mm)",
+   "shapeXYZ": [
+    512,
+    512,
+    1203
+   ],
+   "networkPrecision": "fp16",
+   "estimatedAdmissionMiB": 5849,
+   "estimatedWithoutReserveMiB": 5593,
+   "measuredPeakAboveBaselineMiB": 2925,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 652,
+    "1.patchInference": 2601,
+    "1.prepare": 511,
+    "1.restore": 819,
+    "1.start": 2,
+    "2.loadWeights": 810,
+    "2.patchInference": 2797,
+    "2.prepare": 755,
+    "2.restore": 2624,
+    "3.loadWeights": 938,
+    "3.patchInference": 2708,
+    "3.prepare": 883,
+    "3.restore": 949,
+    "4.loadWeights": 938,
+    "4.patchInference": 2845,
+    "4.prepare": 884,
+    "4.restore": 2112,
+    "5.loadWeights": 938,
+    "5.patchInference": 2925,
+    "5.prepare": 884,
+    "5.restore": 1185
+   },
+   "seconds": 481.7,
+   "blocks": 960,
+   "secondsPerBlock": 0.381,
+   "processPeakFootprintMiB": 6254,
+   "spacingXYZ": [
+    0.976562,
+    0.976562,
+    1.5
+   ],
+   "dataset": 291,
+   "profile": "standard"
+  },
+  {
+   "run": "ventricle-parts-melanix",
+   "task": "ventricle_parts",
+   "volume": "MELANIX CT WB_Native_2mm (public OsiriX sample, 512x512x1203, 0.98x0.98x1.5 mm)",
+   "shapeXYZ": [
+    512,
+    512,
+    1203
+   ],
+   "networkPrecision": "fp16",
+   "estimatedAdmissionMiB": 28500,
+   "estimatedWithoutReserveMiB": 28244,
+   "measuredPeakAboveBaselineMiB": 2249,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 243,
+    "1.patchInference": 1787,
+    "1.prepare": 130,
+    "1.restore": 978,
+    "1.start": 2,
+    "2.loadWeights": 845,
+    "2.patchInference": 2249,
+    "2.prepare": 708,
+    "2.restore": 1149
+   },
+   "seconds": 47.8,
+   "blocks": 120,
+   "secondsPerBlock": 0.357,
+   "processPeakFootprintMiB": 5542,
+   "spacingXYZ": [
+    0.976562,
+    0.976562,
+    1.5
+   ],
+   "dataset": 552,
+   "profile": "standard"
+  },
+  {
+   "run": "vertebrae-refined-melanix",
+   "task": "vertebrae_pp_refined",
+   "volume": "MELANIX CT WB_Native_2mm (public OsiriX sample, 512x512x1203, 0.98x0.98x1.5 mm)",
+   "shapeXYZ": [
+    512,
+    512,
+    1203
+   ],
+   "networkPrecision": "fp16",
+   "estimatedAdmissionMiB": 5670,
+   "estimatedWithoutReserveMiB": 5414,
+   "measuredPeakAboveBaselineMiB": 2943,
+   "peakByModelStageMiB": {
+    "0.start": 2,
+    "1.loadWeights": 654,
+    "1.patchInference": 2638,
+    "1.prepare": 511,
+    "1.restore": 2115,
+    "1.start": 2,
+    "2.loadWeights": 1578,
+    "2.patchInference": 2943,
+    "2.prepare": 1449,
+    "2.restore": 2123
+   },
+   "seconds": 360.6,
+   "blocks": 900,
+   "secondsPerBlock": 0.347,
+   "processPeakFootprintMiB": 6266,
+   "spacingXYZ": [
+    0.976562,
+    0.976562,
+    1.5
+   ],
+   "dataset": 803,
+   "profile": "standard"
+  }
+ ]
+}
