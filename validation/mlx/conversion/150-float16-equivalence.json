@@ -1,0 +1,101 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 150,
+  "datasetName": "Dataset150_icb_v0",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999993642171224,
+        "finite": true,
+        "maxAbsoluteError": 0.022083282470703125,
+        "meanAbsoluteError": 0.0011945496080443263
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 0,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": null,
+        "passed": true,
+        "preprocessedShape": [
+          31,
+          322,
+          326
+        ],
+        "seconds": {
+          "mlx": 8.216448541963473,
+          "pytorch": 6.558448374969885
+        },
+        "shape": [
+          29,
+          36,
+          37
+        ],
+        "structures": {
+          "blood": {
+            "candidateVoxels": 4,
+            "dice": 1.0,
+            "referenceVoxels": 4
+          }
+        }
+      },
+      "weightsSHA256": "32846ade81df2259535b564cba550537a65b0fe0f63ec85c18939af883fe4170"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "6ddf7cac49ddf134268be45ab6968b24c523818fba5226a55b161f8157f997d0",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      44,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      29,
+      36,
+      37
+    ],
+    "volumeCropStartDHW": [
+      41,
+      32,
+      42
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "cerebral_bleed"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 576,
+  "datasetName": "Dataset576_mri_liver_segments_120subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 1.0,
+        "finite": true,
+        "maxAbsoluteError": 0.1364119052886963,
+        "meanAbsoluteError": 0.0020286671351641417
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 3,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 1.0,
+        "passed": true,
+        "preprocessedShape": [
+          70,
+          202,
+          283
+        ],
+        "seconds": {
+          "mlx": 38.22462295903824,
+          "pytorch": 8.853610667050816
+        },
+        "shape": [
+          70,
+          80,
+          106
+        ],
+        "structures": {
+          "liver_segment_3": {
+            "candidateVoxels": 124,
+            "dice": 1.0,
+            "referenceVoxels": 124
+          },
+          "liver_segment_4": {
+            "candidateVoxels": 43,
+            "dice": 1.0,
+            "referenceVoxels": 43
+          },
+          "liver_segment_5": {
+            "candidateVoxels": 2434,
+            "dice": 1.0,
+            "referenceVoxels": 2434
+          },
+          "liver_segment_6": {
+            "candidateVoxels": 3603,
+            "dice": 1.0,
+            "referenceVoxels": 3603
+          }
+        }
+      },
+      "weightsSHA256": "cd56726aadf9f95a15e93d1bdd8a6eb664cc9245a6fbfd5913d48d42c3ef9187"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "f96e009082b6ce23155b6e26050ea45f8a83e39d54793f1ef4287dddddb04eff",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      28,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      70,
+      80,
+      106
+    ],
+    "volumeCropStartDHW": [
+      21,
+      10,
+      8
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "liver_segments_mr"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+TotalSegmentator MLX bundles
+
+The weights in these bundles are converted from the public TotalSegmentator models
+(https://github.com/wasserth/TotalSegmentator) by Jakob Wasserthal and TotalSegmentator contributors,
+offered under the Apache License 2.0 (see LICENSE). Only open tasks are included; the commercially
+licensed subtasks are neither converted nor published.
+
+Each bundle carries its own LICENSE-TotalSegmentator.txt and NOTICE.txt, which name the source archive,
+its release and the conversion. The conversion changes only the tensor layout and precision (MLX safetensors),
+following the documented tensor permutations of shirtlessman/totalsegmentator-mlx; no port source code is
+included.
+
+Converted and checked by the tools of the Isis DICOM Viewer.

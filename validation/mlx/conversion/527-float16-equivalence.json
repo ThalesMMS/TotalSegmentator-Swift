@@ -1,0 +1,95 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 527,
+  "datasetName": "Dataset527_breasts_1559subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 1.0,
+        "finite": true,
+        "maxAbsoluteError": 0.017180442810058594,
+        "meanAbsoluteError": 0.0016216274816542864
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 0,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": null,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 41.297428374993615,
+          "pytorch": 8.176234166021459
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {}
+      },
+      "weightsSHA256": "8052dea93abc1f87a6d2813e6a588832b9914fd80cf4096276bd20f96f63ddc8"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "a9a0039e80adf75199a7819e561a1f8a41a28270ae329a1a3aa79e94259b4ddb",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "breasts"
+    }
+  ]
+}

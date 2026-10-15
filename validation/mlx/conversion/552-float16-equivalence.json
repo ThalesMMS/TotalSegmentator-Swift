@@ -1,0 +1,106 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 552,
+  "datasetName": "Dataset552_ventricle_parts_38subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 1.0,
+        "finite": true,
+        "maxAbsoluteError": 0.061092376708984375,
+        "meanAbsoluteError": 0.0024633053690195084
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 1,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 1.0,
+        "passed": true,
+        "preprocessedShape": [
+          80,
+          240,
+          200
+        ],
+        "seconds": {
+          "mlx": 52.77794187492691,
+          "pytorch": 50.06058666703757
+        },
+        "shape": [
+          115,
+          214,
+          180
+        ],
+        "structures": {
+          "fourth_ventricle": {
+            "candidateVoxels": 104,
+            "dice": 1.0,
+            "referenceVoxels": 104
+          },
+          "ventricle_occipital_horn_right": {
+            "candidateVoxels": 17,
+            "dice": 1.0,
+            "referenceVoxels": 17
+          }
+        }
+      },
+      "weightsSHA256": "8ebfdb65ffab892f010306d7043bd70511bc3aeb7dc836986554b779e2828804"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "0aa66c45e44b41a35d3e8f2e9345d8378eae42d709ea0fc391054391cbb80d47",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch CPU, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "manix-head-ct.nii.gz",
+    "patchStartDHW": [
+      198,
+      160,
+      176
+    ],
+    "sha256": "bc7bd97a8462f2ef58fbf0b2b7c19fd638b74a3460e3a0c135ad107ae99bba16",
+    "shapeDHW": [
+      460,
+      512,
+      512
+    ],
+    "spacingDHW": [
+      0.699999988079071,
+      0.48828125,
+      0.48828125
+    ],
+    "volumeCropShapeDHW": [
+      115,
+      214,
+      180
+    ],
+    "volumeCropStartDHW": [
+      172,
+      149,
+      166
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "ventricle_parts"
+    }
+  ]
+}

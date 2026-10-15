@@ -1,0 +1,181 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres_high",
+  "dataset": 775,
+  "datasetName": "Dataset775_head_glands_cavities_492subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.99998828125,
+        "finite": true,
+        "maxAbsoluteError": 0.04062652587890625,
+        "meanAbsoluteError": 0.00199786270968616
+      },
+      "volume": {
+        "agreement": 0.9999878368384862,
+        "disappearingStructures": [],
+        "eligibleStructures": 17,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9995061728395062,
+        "passed": true,
+        "preprocessedShape": [
+          100,
+          201,
+          201
+        ],
+        "seconds": {
+          "mlx": 57.32908054208383,
+          "pytorch": 295.3637117909966
+        },
+        "shape": [
+          143,
+          308,
+          308
+        ],
+        "structures": {
+          "auditory_canal_left": {
+            "candidateVoxels": 10695,
+            "dice": 0.9998129792406957,
+            "referenceVoxels": 10693
+          },
+          "auditory_canal_right": {
+            "candidateVoxels": 9761,
+            "dice": 0.999948778363981,
+            "referenceVoxels": 9762
+          },
+          "eye_left": {
+            "candidateVoxels": 28560,
+            "dice": 0.9998949469482088,
+            "referenceVoxels": 28554
+          },
+          "eye_lens_left": {
+            "candidateVoxels": 1051,
+            "dice": 0.9995244888254874,
+            "referenceVoxels": 1052
+          },
+          "eye_lens_right": {
+            "candidateVoxels": 1012,
+            "dice": 0.9995061728395062,
+            "referenceVoxels": 1013
+          },
+          "eye_right": {
+            "candidateVoxels": 19819,
+            "dice": 0.9998738425049832,
+            "referenceVoxels": 19814
+          },
+          "hard_palate": {
+            "candidateVoxels": 8591,
+            "dice": 0.9996507160321342,
+            "referenceVoxels": 8587
+          },
+          "hypopharynx": {
+            "candidateVoxels": 23174,
+            "dice": 0.999892122807396,
+            "referenceVoxels": 23175
+          },
+          "nasal_cavity_left": {
+            "candidateVoxels": 62624,
+            "dice": 0.9997125519003514,
+            "referenceVoxels": 62616
+          },
+          "nasal_cavity_right": {
+            "candidateVoxels": 68482,
+            "dice": 0.9997590695704868,
+            "referenceVoxels": 68487
+          },
+          "nasopharynx": {
+            "candidateVoxels": 34428,
+            "dice": 0.9998983341321366,
+            "referenceVoxels": 34425
+          },
+          "oropharynx": {
+            "candidateVoxels": 43496,
+            "dice": 0.9998850336851303,
+            "referenceVoxels": 43486
+          },
+          "parotid_gland_left": {
+            "candidateVoxels": 42589,
+            "dice": 0.9997887075947881,
+            "referenceVoxels": 42601
+          },
+          "parotid_gland_right": {
+            "candidateVoxels": 69383,
+            "dice": 0.9999351458857271,
+            "referenceVoxels": 69390
+          },
+          "soft_palate": {
+            "candidateVoxels": 13565,
+            "dice": 0.9997787936882466,
+            "referenceVoxels": 13559
+          },
+          "submandibular_gland_left": {
+            "candidateVoxels": 32001,
+            "dice": 0.9998750117176515,
+            "referenceVoxels": 32005
+          },
+          "submandibular_gland_right": {
+            "candidateVoxels": 31061,
+            "dice": 0.9997584813306069,
+            "referenceVoxels": 31046
+          }
+        }
+      },
+      "weightsSHA256": "b9b3eb41c179b20315359b157f24b9381390680c70cc2d1b050f0e8e344ec803"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "8e3c0a3675b0833b42c2b82ff0368f703d6de66a8bed6b1ed01226255406ffd4",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch CPU, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "manix-head-ct.nii.gz",
+    "patchStartDHW": [
+      190,
+      176,
+      176
+    ],
+    "sha256": "bc7bd97a8462f2ef58fbf0b2b7c19fd638b74a3460e3a0c135ad107ae99bba16",
+    "shapeDHW": [
+      460,
+      512,
+      512
+    ],
+    "spacingDHW": [
+      0.699999988079071,
+      0.48828125,
+      0.48828125
+    ],
+    "volumeCropShapeDHW": [
+      143,
+      308,
+      308
+    ],
+    "volumeCropStartDHW": [
+      158,
+      102,
+      102
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "head_glands_cavities"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_lowres_high",
+  "dataset": 113,
+  "datasetName": "Dataset113_ToothFairy3",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999530029296875,
+        "finite": true,
+        "maxAbsoluteError": 0.1607379913330078,
+        "meanAbsoluteError": 0.0045886896550655365
+      },
+      "volume": {
+        "agreement": 0.999876421156698,
+        "disappearingStructures": [],
+        "eligibleStructures": 1,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9989189189189189,
+        "passed": true,
+        "preprocessedShape": [
+          84,
+          204,
+          204
+        ],
+        "seconds": {
+          "mlx": 22.327900083968416,
+          "pytorch": 7.14872516610194
+        },
+        "shape": [
+          14,
+          34,
+          34
+        ],
+        "structures": {
+          "bridge": {
+            "candidateVoxels": 3,
+            "dice": 1.0,
+            "referenceVoxels": 3
+          },
+          "crown": {
+            "candidateVoxels": 80,
+            "dice": 0.9937106918238994,
+            "referenceVoxels": 79
+          },
+          "left_inferior_alveolar_canal": {
+            "candidateVoxels": 3,
+            "dice": 1.0,
+            "referenceVoxels": 3
+          },
+          "lower_jawbone": {
+            "candidateVoxels": 463,
+            "dice": 0.9989189189189189,
+            "referenceVoxels": 462
+          },
+          "lower_left_first_premolar_fdi34": {
+            "candidateVoxels": 2,
+            "dice": 1.0,
+            "referenceVoxels": 2
+          },
+          "lower_left_third_molar_fdi38": {
+            "candidateVoxels": 5,
+            "dice": 1.0,
+            "referenceVoxels": 5
+          },
+          "pharynx": {
+            "candidateVoxels": 4,
+            "dice": 1.0,
+            "referenceVoxels": 4
+          },
+          "right_inferior_alveolar_canal": {
+            "candidateVoxels": 1,
+            "dice": 1.0,
+            "referenceVoxels": 1
+          },
+          "upper_jawbone": {
+            "candidateVoxels": 81,
+            "dice": 1.0,
+            "referenceVoxels": 81
+          },
+          "upper_left_second_molar_fdi27": {
+            "candidateVoxels": 1,
+            "dice": 1.0,
+            "referenceVoxels": 1
+          }
+        }
+      },
+      "weightsSHA256": "db14316861a0f531cf0d7f5d6ba394c453337c545f9b0bcf24c67fb44f787ab6"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "da980d96405fa303a8b6e4294b8b5d479f9a39396b0a2b8518b7c3850c117000",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      24,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      14,
+      34,
+      34
+    ],
+    "volumeCropStartDHW": [
+      49,
+      33,
+      44
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "teeth"
+    }
+  ]
+}

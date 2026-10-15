@@ -1,0 +1,131 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 292,
+  "datasetName": "Dataset292_TotalSegmentator_part2_vertebrae_1532subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999990463256836,
+        "finite": true,
+        "maxAbsoluteError": 0.026826858520507812,
+        "meanAbsoluteError": 0.0010847862577065825
+      },
+      "volume": {
+        "agreement": 0.999998046875,
+        "disappearingStructures": [],
+        "eligibleStructures": 7,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.999796541200407,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 39.00594529195223,
+          "pytorch": 8.01818616699893
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {
+          "sacrum": {
+            "candidateVoxels": 5754,
+            "dice": 1.0,
+            "referenceVoxels": 5754
+          },
+          "vertebrae_L1": {
+            "candidateVoxels": 884,
+            "dice": 1.0,
+            "referenceVoxels": 884
+          },
+          "vertebrae_L2": {
+            "candidateVoxels": 2255,
+            "dice": 1.0,
+            "referenceVoxels": 2255
+          },
+          "vertebrae_L3": {
+            "candidateVoxels": 2500,
+            "dice": 1.0,
+            "referenceVoxels": 2500
+          },
+          "vertebrae_L4": {
+            "candidateVoxels": 2435,
+            "dice": 1.0,
+            "referenceVoxels": 2435
+          },
+          "vertebrae_L5": {
+            "candidateVoxels": 2458,
+            "dice": 0.999796541200407,
+            "referenceVoxels": 2457
+          },
+          "vertebrae_S1": {
+            "candidateVoxels": 1844,
+            "dice": 1.0,
+            "referenceVoxels": 1844
+          }
+        }
+      },
+      "weightsSHA256": "bc68eb8bc4ec528da2871e247aa785185dc80f41e737b733ffb43cd35a441900"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "dc4c299b0a063eb6c786d2c173f2ba813a432c416cf6a006058d38c141f9f334",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "total"
+    }
+  ]
+}

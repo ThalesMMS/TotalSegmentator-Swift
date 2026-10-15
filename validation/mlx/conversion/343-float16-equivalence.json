@@ -1,0 +1,101 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 343,
+  "datasetName": "Dataset343_mediastinum_1786subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999947547912598,
+        "finite": true,
+        "maxAbsoluteError": 0.017124176025390625,
+        "meanAbsoluteError": 0.0014727754751220345
+      },
+      "volume": {
+        "agreement": 0.999994140625,
+        "disappearingStructures": [],
+        "eligibleStructures": 1,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9999935708545405,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 27.608628416084684,
+          "pytorch": 7.714743791962974
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {
+          "abdominal_cavity": {
+            "candidateVoxels": 233314,
+            "dice": 0.9999935708545405,
+            "referenceVoxels": 233311
+          }
+        }
+      },
+      "weightsSHA256": "23270c5270f7cf0931c494ef81f21e29a41cba294046a9a08026f0c183dff13a"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "163f5e743e2d1c57087be76adbf9f3540aa43c21b804a25df231fc98a42cf5f6",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "trunk_cavities"
+    }
+  ]
+}

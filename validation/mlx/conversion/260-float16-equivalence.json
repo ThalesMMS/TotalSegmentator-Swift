@@ -1,0 +1,95 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 260,
+  "datasetName": "Dataset260_hip_implant_71subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 1.0,
+        "finite": true,
+        "maxAbsoluteError": 0.0058956146240234375,
+        "meanAbsoluteError": 0.0008355191675946116
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 0,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": null,
+        "passed": true,
+        "preprocessedShape": [
+          124,
+          207,
+          161
+        ],
+        "seconds": {
+          "mlx": 14.8586226250045,
+          "pytorch": 8.162869042018428
+        },
+        "shape": [
+          33,
+          27,
+          21
+        ],
+        "structures": {}
+      },
+      "weightsSHA256": "bd84d3a4512ae9baade006d0eafb73cb6c1fbde9c573576b42e53f76c6f25f84"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "d42449152b1d0384aae4cc56c4993a3647db244797bdacdea271349bfbfad684",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      8,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      33,
+      27,
+      21
+    ],
+    "volumeCropStartDHW": [
+      39,
+      37,
+      50
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "hip_implant"
+    }
+  ]
+}

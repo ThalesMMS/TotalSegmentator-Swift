@@ -1,0 +1,95 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres_high",
+  "dataset": 776,
+  "datasetName": "Dataset776_headneck_bones_vessels_492subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999983723958333,
+        "finite": true,
+        "maxAbsoluteError": 0.06233787536621094,
+        "meanAbsoluteError": 0.0012112611439079046
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 0,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": null,
+        "passed": true,
+        "preprocessedShape": [
+          120,
+          200,
+          200
+        ],
+        "seconds": {
+          "mlx": 23.367764084017836,
+          "pytorch": 9.143356415908784
+        },
+        "shape": [
+          40,
+          50,
+          50
+        ],
+        "structures": {}
+      },
+      "weightsSHA256": "d997738b7bd637eaec298088e37875b0233adc7695d3c3cabc042265e34a1a32"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "d98c93e43eae16d1f4b512a39ed223baa6e2b2db2b8d7d885a3b5a54db4f040e",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      8,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      40,
+      50,
+      50
+    ],
+    "volumeCropStartDHW": [
+      36,
+      25,
+      36
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "headneck_bones_vessels"
+    }
+  ]
+}

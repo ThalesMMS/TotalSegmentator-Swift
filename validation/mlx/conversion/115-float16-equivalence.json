@@ -1,0 +1,111 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 115,
+  "datasetName": "Dataset115_mandible",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9998849051339286,
+        "finite": true,
+        "maxAbsoluteError": 0.058216094970703125,
+        "meanAbsoluteError": 0.0016464295331388712
+      },
+      "volume": {
+        "agreement": 0.9997276688453159,
+        "disappearingStructures": [],
+        "eligibleStructures": 1,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9993764290168364,
+        "passed": true,
+        "preprocessedShape": [
+          144,
+          204,
+          162
+        ],
+        "seconds": {
+          "mlx": 55.69907166599296,
+          "pytorch": 9.015918291988783
+        },
+        "shape": [
+          24,
+          34,
+          27
+        ],
+        "structures": {
+          "head": {
+            "candidateVoxels": 4814,
+            "dice": 0.9993764290168364,
+            "referenceVoxels": 4808
+          },
+          "skull": {
+            "candidateVoxels": 29,
+            "dice": 1.0,
+            "referenceVoxels": 29
+          },
+          "teeth_upper": {
+            "candidateVoxels": 1,
+            "dice": 1.0,
+            "referenceVoxels": 1
+          }
+        }
+      },
+      "weightsSHA256": "cc919766dae09e24e06882254a63bce8759049f1413ab156dc34926bc0b63598"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "8d6cb2f2b1e436c6d6da0ee63cef20760ade9754ca5e29714aeebbe844ae2495",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      24,
+      34,
+      27
+    ],
+    "volumeCropStartDHW": [
+      44,
+      33,
+      47
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "craniofacial_structures"
+    }
+  ]
+}

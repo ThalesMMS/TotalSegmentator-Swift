@@ -1,0 +1,171 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 294,
+  "datasetName": "Dataset294_TotalSegmentator_part4_muscles_1559subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999933242797852,
+        "finite": true,
+        "maxAbsoluteError": 0.032527923583984375,
+        "meanAbsoluteError": 0.0014768769033253193
+      },
+      "volume": {
+        "agreement": 0.99998828125,
+        "disappearingStructures": [],
+        "eligibleStructures": 15,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9999163249937244,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 35.101871166960336,
+          "pytorch": 7.87235833297018
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {
+          "autochthon_left": {
+            "candidateVoxels": 12264,
+            "dice": 0.9999184671830412,
+            "referenceVoxels": 12266
+          },
+          "autochthon_right": {
+            "candidateVoxels": 11951,
+            "dice": 0.9999163249937244,
+            "referenceVoxels": 11951
+          },
+          "femur_left": {
+            "candidateVoxels": 268,
+            "dice": 1.0,
+            "referenceVoxels": 268
+          },
+          "femur_right": {
+            "candidateVoxels": 155,
+            "dice": 1.0,
+            "referenceVoxels": 155
+          },
+          "gluteus_maximus_left": {
+            "candidateVoxels": 4958,
+            "dice": 1.0,
+            "referenceVoxels": 4958
+          },
+          "gluteus_maximus_right": {
+            "candidateVoxels": 5825,
+            "dice": 1.0,
+            "referenceVoxels": 5825
+          },
+          "gluteus_medius_left": {
+            "candidateVoxels": 3162,
+            "dice": 1.0,
+            "referenceVoxels": 3162
+          },
+          "gluteus_medius_right": {
+            "candidateVoxels": 3395,
+            "dice": 1.0,
+            "referenceVoxels": 3395
+          },
+          "gluteus_minimus_left": {
+            "candidateVoxels": 1022,
+            "dice": 1.0,
+            "referenceVoxels": 1022
+          },
+          "gluteus_minimus_right": {
+            "candidateVoxels": 2035,
+            "dice": 1.0,
+            "referenceVoxels": 2035
+          },
+          "hip_left": {
+            "candidateVoxels": 8476,
+            "dice": 1.0,
+            "referenceVoxels": 8476
+          },
+          "hip_right": {
+            "candidateVoxels": 9240,
+            "dice": 1.0,
+            "referenceVoxels": 9240
+          },
+          "iliopsoas_left": {
+            "candidateVoxels": 9204,
+            "dice": 0.9999456787440926,
+            "referenceVoxels": 9205
+          },
+          "iliopsoas_right": {
+            "candidateVoxels": 9056,
+            "dice": 0.999944791034064,
+            "referenceVoxels": 9057
+          },
+          "spinal_cord": {
+            "candidateVoxels": 1218,
+            "dice": 1.0,
+            "referenceVoxels": 1218
+          }
+        }
+      },
+      "weightsSHA256": "64d0fa531eb2ba05e4f18bacf1d6ac2069f0f770f3b0d18426d2231b9d2af2f6"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "d72cacf0083a6e6921f5cc8aba6afa7947dedf418f61c27ce82d1fdb431a3c40",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "total"
+    }
+  ]
+}

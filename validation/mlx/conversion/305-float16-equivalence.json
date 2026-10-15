@@ -1,0 +1,106 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 305,
+  "datasetName": "Dataset305_vertebrae_discs_1559subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999990463256836,
+        "finite": true,
+        "maxAbsoluteError": 0.01670551300048828,
+        "meanAbsoluteError": 0.0008089340408332646
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 2,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 1.0,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 27.360235999920405,
+          "pytorch": 7.699785167002119
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {
+          "intervertebral_discs": {
+            "candidateVoxels": 2576,
+            "dice": 1.0,
+            "referenceVoxels": 2576
+          },
+          "vertebrae_body": {
+            "candidateVoxels": 8647,
+            "dice": 1.0,
+            "referenceVoxels": 8647
+          }
+        }
+      },
+      "weightsSHA256": "34abb9d5742c5691dea3508260b3bc7e1da8e3d1ef227b4e90a2c1413d013b42"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "62dd070aaa021802dfa11377e5f4fb70079866297a3a49f652bb51a7c7f05ef8",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "vertebrae_body"
+    }
+  ]
+}

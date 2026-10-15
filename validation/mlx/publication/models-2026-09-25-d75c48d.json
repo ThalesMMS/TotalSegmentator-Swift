@@ -1,0 +1,1449 @@
+{
+ "allMatchAppCatalog": true,
+ "assets": 240,
+ "bytes": 2287446914,
+ "files": [
+  {
+   "asset": "8-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "8-float16-NOTICE.txt",
+   "bytes": 656,
+   "matchesAppCatalog": true,
+   "sha256": "d4b85136010d0acfe9df322b24a335e0c63e3cd2986391f88f78075a7dd2d1a0"
+  },
+  {
+   "asset": "8-float16-dataset.json",
+   "bytes": 403,
+   "matchesAppCatalog": true,
+   "sha256": "b428bb08eb7b1742a3961ec40994c4e351aedc38f2600be000ef10e6c003ed22"
+  },
+  {
+   "asset": "8-float16-mlx-manifest.json",
+   "bytes": 62844,
+   "matchesAppCatalog": true,
+   "sha256": "3861cfa22111e1840a41e71cf88533f1fed2ea7ad909b73c90548be1fd23fb92"
+  },
+  {
+   "asset": "8-float16-plans.json",
+   "bytes": 11440,
+   "matchesAppCatalog": true,
+   "sha256": "6dcc720c6ed67fa55cebb2a8d2d27758d14343b89f8180376fe0955a12ca7997"
+  },
+  {
+   "asset": "8-float16-weights-fold0.safetensors",
+   "bytes": 61579462,
+   "matchesAppCatalog": true,
+   "sha256": "a119c775ab7d6635bdb13034bbc6488d4c99865e7661ef9a140f6046f46c3189"
+  },
+  {
+   "asset": "113-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "113-float16-NOTICE.txt",
+   "bytes": 648,
+   "matchesAppCatalog": true,
+   "sha256": "fa3e83daf2396b27c78a96c001027b28e91ff45f6aa4ce33aa9f4a737f0d7fa8"
+  },
+  {
+   "asset": "113-float16-dataset.json",
+   "bytes": 3854,
+   "matchesAppCatalog": true,
+   "sha256": "f47f7aff7b7690c5239a8c696a1361f521c93635865f207c41998d87aadf884c"
+  },
+  {
+   "asset": "113-float16-mlx-manifest.json",
+   "bytes": 66187,
+   "matchesAppCatalog": true,
+   "sha256": "da980d96405fa303a8b6e4294b8b5d479f9a39396b0a2b8518b7c3850c117000"
+  },
+  {
+   "asset": "113-float16-plans.json",
+   "bytes": 16346,
+   "matchesAppCatalog": true,
+   "sha256": "42a68b962ecf6533b14e96de96b556f213f70258a3b8a2d66f2ae7e31ba1c125"
+  },
+  {
+   "asset": "113-float16-weights-fold0.safetensors",
+   "bytes": 61584428,
+   "matchesAppCatalog": true,
+   "sha256": "db14316861a0f531cf0d7f5d6ba394c453337c545f9b0bcf24c67fb44f787ab6"
+  },
+  {
+   "asset": "115-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "115-float16-NOTICE.txt",
+   "bytes": 656,
+   "matchesAppCatalog": true,
+   "sha256": "4b867195837dd5f090ad0f8dc52ebf10594f4da72e3954629c499d4f45557490"
+  },
+  {
+   "asset": "115-float16-dataset.json",
+   "bytes": 385,
+   "matchesAppCatalog": true,
+   "sha256": "d23ce3c12647fecab96d5e8b9e3602274fab1cb91ee89f2d535591cf8e0f84f5"
+  },
+  {
+   "asset": "115-float16-mlx-manifest.json",
+   "bytes": 63039,
+   "matchesAppCatalog": true,
+   "sha256": "8d6cb2f2b1e436c6d6da0ee63cef20760ade9754ca5e29714aeebbe844ae2495"
+  },
+  {
+   "asset": "115-float16-plans.json",
+   "bytes": 11608,
+   "matchesAppCatalog": true,
+   "sha256": "395d99a03f4b422ceaa40bdee121ab87c9e28e9bac312cd8fc117b3020199945"
+  },
+  {
+   "asset": "115-float16-weights-fold0.safetensors",
+   "bytes": 61579800,
+   "matchesAppCatalog": true,
+   "sha256": "cc919766dae09e24e06882254a63bce8759049f1413ab156dc34926bc0b63598"
+  },
+  {
+   "asset": "117-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "117-float16-NOTICE.txt",
+   "bytes": 699,
+   "matchesAppCatalog": true,
+   "sha256": "7f81aa23ee4c74df39380024b1b6366990f99ba67a57742000318604b8e55f2f"
+  },
+  {
+   "asset": "117-float16-dataset.json",
+   "bytes": 461,
+   "matchesAppCatalog": true,
+   "sha256": "7068c2b217d67c03287447831d364589b242c06cf7aa26b51bae1bf043e0fb2d"
+  },
+  {
+   "asset": "117-float16-mlx-manifest.json",
+   "bytes": 63076,
+   "matchesAppCatalog": true,
+   "sha256": "989a2032784bc60afed9715303ca093e855b80ef0fbc60f4822e1b0b11636932"
+  },
+  {
+   "asset": "117-float16-plans.json",
+   "bytes": 16314,
+   "matchesAppCatalog": true,
+   "sha256": "84619dace5d940b640f196c8150ae2526c1495b48c11fe143f7b90a2cd566802"
+  },
+  {
+   "asset": "117-float16-weights-fold0.safetensors",
+   "bytes": 61579602,
+   "matchesAppCatalog": true,
+   "sha256": "80a1bf7777709dff0444645b3b5d2e9d5546f85d893c08e42a0b1684940f6f65"
+  },
+  {
+   "asset": "150-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "150-float16-NOTICE.txt",
+   "bytes": 643,
+   "matchesAppCatalog": true,
+   "sha256": "1378ce907ca2d24b13728d66342007f66c8827c3c9b8a7fd9e7c966ba6d43217"
+  },
+  {
+   "asset": "150-float16-dataset.json",
+   "bytes": 383,
+   "matchesAppCatalog": true,
+   "sha256": "21996c4158b757f97a446cbf681a3239a2cc21a4ca0e762a2582a902761164d8"
+  },
+  {
+   "asset": "150-float16-mlx-manifest.json",
+   "bytes": 73433,
+   "matchesAppCatalog": true,
+   "sha256": "6ddf7cac49ddf134268be45ab6968b24c523818fba5226a55b161f8157f997d0"
+  },
+  {
+   "asset": "150-float16-plans.json",
+   "bytes": 11708,
+   "matchesAppCatalog": true,
+   "sha256": "a398431826ee81d8715f4ab380c26512615180e831b8e57d9d54ae590c95750a"
+  },
+  {
+   "asset": "150-float16-weights-fold0.safetensors",
+   "bytes": 87065588,
+   "matchesAppCatalog": true,
+   "sha256": "32846ade81df2259535b564cba550537a65b0fe0f63ec85c18939af883fe4170"
+  },
+  {
+   "asset": "258-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "258-float16-NOTICE.txt",
+   "bytes": 676,
+   "matchesAppCatalog": true,
+   "sha256": "e2ada86b842e3d46a3e4b6a3d6e14c5c3bc5f7e0d9889a440c5b90a9de715561"
+  },
+  {
+   "asset": "258-float16-dataset.json",
+   "bytes": 477,
+   "matchesAppCatalog": true,
+   "sha256": "92f35d95786d36de719174f5d8720ba44bd4ff057e2ab6eb243d868ade012c0a"
+  },
+  {
+   "asset": "258-float16-mlx-manifest.json",
+   "bytes": 62868,
+   "matchesAppCatalog": true,
+   "sha256": "8d0e2ea2486d04a50d83da5253d4418e2e2871de928680aed1b7b7b79466840e"
+  },
+  {
+   "asset": "258-float16-plans.json",
+   "bytes": 11211,
+   "matchesAppCatalog": true,
+   "sha256": "37d67b4e7d54c71465e6b64cfe00394d1e31015f4b9e6aa823385279e375ccc2"
+  },
+  {
+   "asset": "258-float16-weights-fold0.safetensors",
+   "bytes": 61579462,
+   "matchesAppCatalog": true,
+   "sha256": "2e8e93e79f988e40a87eb360bcdc9e373c384488d0b8c49570ca08244c2bb571"
+  },
+  {
+   "asset": "260-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "260-float16-NOTICE.txt",
+   "bytes": 664,
+   "matchesAppCatalog": true,
+   "sha256": "f01fd003481b02c0abe14fb43f0d6a4a19c35e99c5f6cc1578a6a79eb96ebf9a"
+  },
+  {
+   "asset": "260-float16-dataset.json",
+   "bytes": 401,
+   "matchesAppCatalog": true,
+   "sha256": "5d3801039ed94d3cebd392f9de10e73aa9f6d2259c00735c68f0aaba91f6eb86"
+  },
+  {
+   "asset": "260-float16-mlx-manifest.json",
+   "bytes": 62824,
+   "matchesAppCatalog": true,
+   "sha256": "d42449152b1d0384aae4cc56c4993a3647db244797bdacdea271349bfbfad684"
+  },
+  {
+   "asset": "260-float16-plans.json",
+   "bytes": 11427,
+   "matchesAppCatalog": true,
+   "sha256": "099113e1d0c60d547957a8115807f57da35134d5ef48183f7474e5fde108c4de"
+  },
+  {
+   "asset": "260-float16-weights-fold0.safetensors",
+   "bytes": 62233604,
+   "matchesAppCatalog": true,
+   "sha256": "bd84d3a4512ae9baade006d0eafb73cb6c1fbde9c573576b42e53f76c6f25f84"
+  },
+  {
+   "asset": "291-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "291-float16-NOTICE.txt",
+   "bytes": 698,
+   "matchesAppCatalog": true,
+   "sha256": "81420c89edc5f78cace10bcf4b7540b3814bc7d7c8fbe45887a3725998390e61"
+  },
+  {
+   "asset": "291-float16-dataset.json",
+   "bytes": 1035,
+   "matchesAppCatalog": true,
+   "sha256": "09089590277fe1e62e73857145617c2392f449fe98a6c752a67aa6dc2023b1e2"
+  },
+  {
+   "asset": "291-float16-mlx-manifest.json",
+   "bytes": 63553,
+   "matchesAppCatalog": true,
+   "sha256": "5f29a5502ab772cd34318441fef4fe0f1317c5f7e55d35ce25892ebf93775ed7"
+  },
+  {
+   "asset": "291-float16-plans.json",
+   "bytes": 11186,
+   "matchesAppCatalog": true,
+   "sha256": "d77d815eb2bd11ec79b623161561dab4cef3def17dec0a0fe0f8d8dee3a761d5"
+  },
+  {
+   "asset": "291-float16-weights-fold0.safetensors",
+   "bytes": 62400122,
+   "matchesAppCatalog": true,
+   "sha256": "6f845ad5d48050e2ead5942548e8a1b90cbf251299c4124df3be3ee5ab828f47"
+  },
+  {
+   "asset": "292-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "292-float16-NOTICE.txt",
+   "bytes": 704,
+   "matchesAppCatalog": true,
+   "sha256": "2720cfb56cab8490cc1e81dc200da98619b8567941b9cfae2b4e057a7a127684"
+  },
+  {
+   "asset": "292-float16-dataset.json",
+   "bytes": 1066,
+   "matchesAppCatalog": true,
+   "sha256": "5c967bfe82c846a6491473706e3c5d322f470ed4fce2eb5047a22c702ae64c79"
+  },
+  {
+   "asset": "292-float16-mlx-manifest.json",
+   "bytes": 63584,
+   "matchesAppCatalog": true,
+   "sha256": "dc4c299b0a063eb6c786d2c173f2ba813a432c416cf6a006058d38c141f9f334"
+  },
+  {
+   "asset": "292-float16-plans.json",
+   "bytes": 11188,
+   "matchesAppCatalog": true,
+   "sha256": "72fcde2fa59183f65b92fc86a12467acd81511d93d8d2577608550ad0c1938cd"
+  },
+  {
+   "asset": "292-float16-weights-fold0.safetensors",
+   "bytes": 62400254,
+   "matchesAppCatalog": true,
+   "sha256": "bc68eb8bc4ec528da2871e247aa785185dc80f41e737b733ffb43cd35a441900"
+  },
+  {
+   "asset": "293-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "293-float16-NOTICE.txt",
+   "bytes": 700,
+   "matchesAppCatalog": true,
+   "sha256": "be14ebad86ae679e0c0e6a53e890941970b017d5acaa149ec7576e255fd11817"
+  },
+  {
+   "asset": "293-float16-dataset.json",
+   "bytes": 974,
+   "matchesAppCatalog": true,
+   "sha256": "ac8ee8e6d0040938a0e621b025fddd9fb82d15842b427ef1e590e84c6bb390c5"
+  },
+  {
+   "asset": "293-float16-mlx-manifest.json",
+   "bytes": 63504,
+   "matchesAppCatalog": true,
+   "sha256": "f37c686cb4b4f658bcf43fa5fe3128081f6f5ff5ff70acd650ca5d245046c7af"
+  },
+  {
+   "asset": "293-float16-plans.json",
+   "bytes": 11184,
+   "matchesAppCatalog": true,
+   "sha256": "a048b27bfe30ca72a7a76f16cc5145ecc15f28911c6897793b93e6bea4b0e4a3"
+  },
+  {
+   "asset": "293-float16-weights-fold0.safetensors",
+   "bytes": 62399726,
+   "matchesAppCatalog": true,
+   "sha256": "11565db4466d77a44b8a144e4c27efbe0780913b2616effd0005d714b495ab6e"
+  },
+  {
+   "asset": "294-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "294-float16-NOTICE.txt",
+   "bytes": 700,
+   "matchesAppCatalog": true,
+   "sha256": "faea4961fe49dea8fe22e5b32d3a281d094a4279d44f67e80e33c67fa41cd50c"
+  },
+  {
+   "asset": "294-float16-dataset.json",
+   "bytes": 1028,
+   "matchesAppCatalog": true,
+   "sha256": "3c0002bc06677197f1597a5143ccfebd556508563edd9282a46f057d5a0d5965"
+  },
+  {
+   "asset": "294-float16-mlx-manifest.json",
+   "bytes": 63548,
+   "matchesAppCatalog": true,
+   "sha256": "d72cacf0083a6e6921f5cc8aba6afa7947dedf418f61c27ce82d1fdb431a3c40"
+  },
+  {
+   "asset": "294-float16-plans.json",
+   "bytes": 11185,
+   "matchesAppCatalog": true,
+   "sha256": "63c9175c2f3fdff5e67ae55ea56250fb44ba53034335f1781081da9b9bdea709"
+  },
+  {
+   "asset": "294-float16-weights-fold0.safetensors",
+   "bytes": 62400056,
+   "matchesAppCatalog": true,
+   "sha256": "64d0fa531eb2ba05e4f18bacf1d6ac2069f0f770f3b0d18426d2231b9d2af2f6"
+  },
+  {
+   "asset": "295-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "295-float16-NOTICE.txt",
+   "bytes": 694,
+   "matchesAppCatalog": true,
+   "sha256": "bcda4f4a3d1448eab838f4f7850a69951b2f7ecdaea8d9924162f9448cd2f036"
+  },
+  {
+   "asset": "295-float16-dataset.json",
+   "bytes": 1039,
+   "matchesAppCatalog": true,
+   "sha256": "71228770dbcb9d303e6943dd1017b19346857b3fbc30e912dba30a704d1ac8f6"
+  },
+  {
+   "asset": "295-float16-mlx-manifest.json",
+   "bytes": 63549,
+   "matchesAppCatalog": true,
+   "sha256": "ba641389ac68ecaa5bd3e46f5e92274cbfda206c3cdc89e1b9fa57f05c20222c"
+  },
+  {
+   "asset": "295-float16-plans.json",
+   "bytes": 11184,
+   "matchesAppCatalog": true,
+   "sha256": "241fa585e763462a7f4ab593d34e466a58cbce17c87b64d260a7ee5010416132"
+  },
+  {
+   "asset": "295-float16-weights-fold0.safetensors",
+   "bytes": 62400254,
+   "matchesAppCatalog": true,
+   "sha256": "ef52965c12c57395ead1d3d8e20def95784f1c0bf971c3e40920df6ac0f8d899"
+  },
+  {
+   "asset": "298-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "298-float16-NOTICE.txt",
+   "bytes": 691,
+   "matchesAppCatalog": true,
+   "sha256": "44082809c9b9f337434973ba516c3dde8645b7aa1773b1be7ab5ab89a07edb32"
+  },
+  {
+   "asset": "298-float16-dataset.json",
+   "bytes": 3796,
+   "matchesAppCatalog": true,
+   "sha256": "e804e08ad8912e3a6f541741c8c78799d75acbd3f4f3f18ff5f211bbd3da961a"
+  },
+  {
+   "asset": "298-float16-mlx-manifest.json",
+   "bytes": 55516,
+   "matchesAppCatalog": true,
+   "sha256": "58160b2356a62d618126baa6fcfcb357151bc54810265da3d26d4a8265712ed2"
+  },
+  {
+   "asset": "298-float16-plans.json",
+   "bytes": 6898,
+   "matchesAppCatalog": true,
+   "sha256": "bfd9ab6cfc0e094ced3aff7d7ad23e00e4d50376110b9fdfce0fbca5564c8ca8"
+  },
+  {
+   "asset": "298-float16-weights-fold0.safetensors",
+   "bytes": 33109636,
+   "matchesAppCatalog": true,
+   "sha256": "15b35b3e7770904f774e93a220f8271b5c2e307a18313670b6304c89e7a37655"
+  },
+  {
+   "asset": "299-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "299-float16-NOTICE.txt",
+   "bytes": 647,
+   "matchesAppCatalog": true,
+   "sha256": "2a6397bfa093f67c572ec907605f565c2510caa30ef30e8073afda9d0705a9c4"
+  },
+  {
+   "asset": "299-float16-dataset.json",
+   "bytes": 406,
+   "matchesAppCatalog": true,
+   "sha256": "e0b704e61fe7d3a38dadff40d3b1712633a965429a10b313efbe705b3b769510"
+  },
+  {
+   "asset": "299-float16-mlx-manifest.json",
+   "bytes": 62937,
+   "matchesAppCatalog": true,
+   "sha256": "27c8606598bdc716567211e13cafd7fffaecaa92e1125ad96a7a79b8a311bf9e"
+  },
+  {
+   "asset": "299-float16-plans.json",
+   "bytes": 11157,
+   "matchesAppCatalog": true,
+   "sha256": "dea1187d1a9b96859b06b828e3cffc74d41fae5fd4c3e2227e617a3579c813c2"
+  },
+  {
+   "asset": "299-float16-weights-fold0.safetensors",
+   "bytes": 62398662,
+   "matchesAppCatalog": true,
+   "sha256": "e866cdf74b52539fc98cb5d65d2a4bc3aa8ed6e2d183548af8f5fc96b97e574d"
+  },
+  {
+   "asset": "300-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "300-float16-NOTICE.txt",
+   "bytes": 651,
+   "matchesAppCatalog": true,
+   "sha256": "c66ffa8b0ea6ed4f85c7fa70cc83f236797caa050213a1464b5c623a97aa66bf"
+  },
+  {
+   "asset": "300-float16-dataset.json",
+   "bytes": 406,
+   "matchesAppCatalog": true,
+   "sha256": "e0b704e61fe7d3a38dadff40d3b1712633a965429a10b313efbe705b3b769510"
+  },
+  {
+   "asset": "300-float16-mlx-manifest.json",
+   "bytes": 52317,
+   "matchesAppCatalog": true,
+   "sha256": "09a96418643dd817f0a88a759fa8144c272bfadf965f28ba59a100733c08c763"
+  },
+  {
+   "asset": "300-float16-plans.json",
+   "bytes": 6874,
+   "matchesAppCatalog": true,
+   "sha256": "ab978efe380e7bb6c1ee1b34baa9580ee02c8b7199635f4c876b5d1a6dfd6937"
+  },
+  {
+   "asset": "300-float16-weights-fold0.safetensors",
+   "bytes": 33102030,
+   "matchesAppCatalog": true,
+   "sha256": "4ce9cfbf6ad81c18082025adf977c7229c3581b34cefcea87242913e1a1ad9a8"
+  },
+  {
+   "asset": "305-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "305-float16-NOTICE.txt",
+   "bytes": 679,
+   "matchesAppCatalog": true,
+   "sha256": "7a0fbed149758fced7cce965ddecb59b52cbbbc67aef24c3a72149386aa8f623"
+  },
+  {
+   "asset": "305-float16-dataset.json",
+   "bytes": 414,
+   "matchesAppCatalog": true,
+   "sha256": "46e1d8e6ee452b9155884c5e55c580c358115c0b5fd242f9a1f3b3771654526e"
+  },
+  {
+   "asset": "305-float16-mlx-manifest.json",
+   "bytes": 62985,
+   "matchesAppCatalog": true,
+   "sha256": "62dd070aaa021802dfa11377e5f4fb70079866297a3a49f652bb51a7c7f05ef8"
+  },
+  {
+   "asset": "305-float16-plans.json",
+   "bytes": 11168,
+   "matchesAppCatalog": true,
+   "sha256": "d43bba201ce6602a084bf1a54c24d8b5b8d2134ceebb34119a556d8f5ecb745d"
+  },
+  {
+   "asset": "305-float16-weights-fold0.safetensors",
+   "bytes": 62398662,
+   "matchesAppCatalog": true,
+   "sha256": "34abb9d5742c5691dea3508260b3bc7e1da8e3d1ef227b4e90a2c1413d013b42"
+  },
+  {
+   "asset": "315-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "315-float16-NOTICE.txt",
+   "bytes": 658,
+   "matchesAppCatalog": true,
+   "sha256": "653fea4f3041663759a08eb1663fbe0708c00917bdee42efe3d8a3b774c06890"
+  },
+  {
+   "asset": "315-float16-dataset.json",
+   "bytes": 448,
+   "matchesAppCatalog": true,
+   "sha256": "2175d6f274c4591fb2d8fbbe094a0e73747ccfdd1939c161a7b9ccb54764992e"
+  },
+  {
+   "asset": "315-float16-mlx-manifest.json",
+   "bytes": 62853,
+   "matchesAppCatalog": true,
+   "sha256": "3f62674cf62c86c99a351ad53945ee7fdbd52bf3b9109db9ee22c65f72e1139c"
+  },
+  {
+   "asset": "315-float16-plans.json",
+   "bytes": 11154,
+   "matchesAppCatalog": true,
+   "sha256": "779bff719b043483cbb20338c18f5645ea4a054794620beaa165a53eed9875af"
+  },
+  {
+   "asset": "315-float16-weights-fold0.safetensors",
+   "bytes": 62398728,
+   "matchesAppCatalog": true,
+   "sha256": "4899f264ab52ca075227ae9ac5ce0b079c74eebeb7cd06fd0ffdf03737c49528"
+  },
+  {
+   "asset": "343-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "343-float16-NOTICE.txt",
+   "bytes": 671,
+   "matchesAppCatalog": true,
+   "sha256": "dd74c435d70a1db48ca2ef46844ba1cd528ab6e220dfd70a6cc98fa8fc906a48"
+  },
+  {
+   "asset": "343-float16-dataset.json",
+   "bytes": 463,
+   "matchesAppCatalog": true,
+   "sha256": "9bfa7dcdfc61219d23c5e4c75b8bba27a6e231899f5ac191f776ddbc894aeb58"
+  },
+  {
+   "asset": "343-float16-mlx-manifest.json",
+   "bytes": 63042,
+   "matchesAppCatalog": true,
+   "sha256": "163f5e743e2d1c57087be76adbf9f3540aa43c21b804a25df231fc98a42cf5f6"
+  },
+  {
+   "asset": "343-float16-plans.json",
+   "bytes": 10480,
+   "matchesAppCatalog": true,
+   "sha256": "d42a2eeee742267bc450d1ecd5ba6cb5a705c2cadb65cc0663a657205cd8e916"
+  },
+  {
+   "asset": "343-float16-weights-fold0.safetensors",
+   "bytes": 62398802,
+   "matchesAppCatalog": true,
+   "sha256": "23270c5270f7cf0931c494ef81f21e29a41cba294046a9a08026f0c183dff13a"
+  },
+  {
+   "asset": "351-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "351-float16-NOTICE.txt",
+   "bytes": 685,
+   "matchesAppCatalog": true,
+   "sha256": "fd82e44160f75fe4dc1295d5aef8edcde260503ed197a1fa5fe89cf06e45d74c"
+  },
+  {
+   "asset": "351-float16-dataset.json",
+   "bytes": 1101,
+   "matchesAppCatalog": true,
+   "sha256": "8b5c8377eebc1ea05bc9123c654ffc209a0cf61dc808fa6911276b5d9506e283"
+  },
+  {
+   "asset": "351-float16-mlx-manifest.json",
+   "bytes": 63719,
+   "matchesAppCatalog": true,
+   "sha256": "45c38cf77499bbe589c4412bad6ce2ecf5817d305e0dc03f26d55dbab66a74fc"
+  },
+  {
+   "asset": "351-float16-plans.json",
+   "bytes": 11294,
+   "matchesAppCatalog": true,
+   "sha256": "3fcd50029512810c8caec0158761a9fcc0281ac5274b4a36e2821e34a70eb801"
+  },
+  {
+   "asset": "351-float16-weights-fold0.safetensors",
+   "bytes": 61580592,
+   "matchesAppCatalog": true,
+   "sha256": "5ca8cffdd7e7b44937d8c64d8d5862b411c4886e0211dfa6be5bda654116d83f"
+  },
+  {
+   "asset": "527-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "527-float16-NOTICE.txt",
+   "bytes": 656,
+   "matchesAppCatalog": true,
+   "sha256": "259784fc1885a6a7f81855c40ead12ea0b3d77ada3827c8f6f50fab2c9095efc"
+  },
+  {
+   "asset": "527-float16-dataset.json",
+   "bytes": 371,
+   "matchesAppCatalog": true,
+   "sha256": "cc2536280ef6590b4c4c6a15d2d3fed871d5650679ed8c996a1f51eb2645d06e"
+  },
+  {
+   "asset": "527-float16-mlx-manifest.json",
+   "bytes": 62897,
+   "matchesAppCatalog": true,
+   "sha256": "a9a0039e80adf75199a7819e561a1f8a41a28270ae329a1a3aa79e94259b4ddb"
+  },
+  {
+   "asset": "527-float16-plans.json",
+   "bytes": 11161,
+   "matchesAppCatalog": true,
+   "sha256": "5962fc74e68dfe4e75528e59e8859558bdffd58f0496ff6ea5fc9c586c6d7b4f"
+  },
+  {
+   "asset": "527-float16-weights-fold0.safetensors",
+   "bytes": 62398596,
+   "matchesAppCatalog": true,
+   "sha256": "8052dea93abc1f87a6d2813e6a588832b9914fd80cf4096276bd20f96f63ddc8"
+  },
+  {
+   "asset": "552-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "552-float16-NOTICE.txt",
+   "bytes": 676,
+   "matchesAppCatalog": true,
+   "sha256": "0a41f1fb34cae3ddaf750de0b36fb4c83cdb41ef2ccf4b6351f5eb232c6d646c"
+  },
+  {
+   "asset": "552-float16-dataset.json",
+   "bytes": 817,
+   "matchesAppCatalog": true,
+   "sha256": "cf549a338a703472bebac56a96c10733c705254686bb73c13a1b750a7bdffeea"
+  },
+  {
+   "asset": "552-float16-mlx-manifest.json",
+   "bytes": 63369,
+   "matchesAppCatalog": true,
+   "sha256": "0aa66c45e44b41a35d3e8f2e9345d8378eae42d709ea0fc391054391cbb80d47"
+  },
+  {
+   "asset": "552-float16-plans.json",
+   "bytes": 11214,
+   "matchesAppCatalog": true,
+   "sha256": "f0e4e25cee41140d5eb9220f31566a9e019330dbae2c4d9fb3660f0dfe0bb228"
+  },
+  {
+   "asset": "552-float16-weights-fold0.safetensors",
+   "bytes": 62234338,
+   "matchesAppCatalog": true,
+   "sha256": "8ebfdb65ffab892f010306d7043bd70511bc3aeb7dc836986554b779e2828804"
+  },
+  {
+   "asset": "570-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "570-float16-NOTICE.txt",
+   "bytes": 665,
+   "matchesAppCatalog": true,
+   "sha256": "c79387334cbcb981a5554c762266f30f700514875184b31c647f1b2bdb563c71"
+  },
+  {
+   "asset": "570-float16-dataset.json",
+   "bytes": 589,
+   "matchesAppCatalog": true,
+   "sha256": "9edfbb164c84d35ec6e512ddf78afd0383bb80cbf8dcf113751c197b524a7942"
+  },
+  {
+   "asset": "570-float16-mlx-manifest.json",
+   "bytes": 63157,
+   "matchesAppCatalog": true,
+   "sha256": "b7792111d8e7f57ccde2c1c0da948730ceab24f3653b4d56cc4e9a9cdbe46037"
+  },
+  {
+   "asset": "570-float16-plans.json",
+   "bytes": 11447,
+   "matchesAppCatalog": true,
+   "sha256": "a31e03d93a73a3110c10ebe03309f5023facd6ae7cccc47391d17e4d0e788ca6"
+  },
+  {
+   "asset": "570-float16-weights-fold0.safetensors",
+   "bytes": 61579866,
+   "matchesAppCatalog": true,
+   "sha256": "7d528c8faf0b565c8978ee3ab00dd4643633a31c8b2a90710a4566e32c7979ad"
+  },
+  {
+   "asset": "576-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "576-float16-NOTICE.txt",
+   "bytes": 686,
+   "matchesAppCatalog": true,
+   "sha256": "ec548261a24e23fcb6a7d8a4191d0843d194c673fc5cf606a077a9110495cd6a"
+  },
+  {
+   "asset": "576-float16-dataset.json",
+   "bytes": 589,
+   "matchesAppCatalog": true,
+   "sha256": "4d7eac1e61e1e7884daf8ae6159e86a565f54bc6695ccd403eca60f3c61f137e"
+  },
+  {
+   "asset": "576-float16-mlx-manifest.json",
+   "bytes": 63051,
+   "matchesAppCatalog": true,
+   "sha256": "f96e009082b6ce23155b6e26050ea45f8a83e39d54793f1ef4287dddddb04eff"
+  },
+  {
+   "asset": "576-float16-plans.json",
+   "bytes": 7601,
+   "matchesAppCatalog": true,
+   "sha256": "bd42931991bacfe0b8f64ca56bb324a44c81d95d770857f6cf2f6efdd9b05ff8"
+  },
+  {
+   "asset": "576-float16-weights-fold0.safetensors",
+   "bytes": 61414874,
+   "matchesAppCatalog": true,
+   "sha256": "cd56726aadf9f95a15e93d1bdd8a6eb664cc9245a6fbfd5913d48d42c3ef9187"
+  },
+  {
+   "asset": "589-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "589-float16-NOTICE.txt",
+   "bytes": 689,
+   "matchesAppCatalog": true,
+   "sha256": "26daaa11d85235c13a90d6d842fefbf5b97957800ebb4db185e05667104df6b8"
+  },
+  {
+   "asset": "589-float16-dataset.json",
+   "bytes": 376,
+   "matchesAppCatalog": true,
+   "sha256": "734b746c8dd80810c99bc95a1e9ec10cca1329aef3457e6d882f8204fc8b7009"
+  },
+  {
+   "asset": "589-float16-mlx-manifest.json",
+   "bytes": 62882,
+   "matchesAppCatalog": true,
+   "sha256": "a0d93ce710fefe05dee0165d22fa6b45ad3472ed4817e0318c007ea88ca33edc"
+  },
+  {
+   "asset": "589-float16-plans.json",
+   "bytes": 11247,
+   "matchesAppCatalog": true,
+   "sha256": "eda8ce779e31ed167d45bfac8389c2c7cccdace2d2adfd97e58eeb66e6dc2597"
+  },
+  {
+   "asset": "589-float16-weights-fold0.safetensors",
+   "bytes": 61579396,
+   "matchesAppCatalog": true,
+   "sha256": "cdcbc29d195ca5b49e188c853d711b7179f27611966c520521c817c40ab495fd"
+  },
+  {
+   "asset": "591-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "591-float16-NOTICE.txt",
+   "bytes": 683,
+   "matchesAppCatalog": true,
+   "sha256": "62f2e3ac434b03f2a34f99f49a4d001e8f8a931b455b0e46ed51c6595d424178"
+  },
+  {
+   "asset": "591-float16-dataset.json",
+   "bytes": 376,
+   "matchesAppCatalog": true,
+   "sha256": "17a5e21d8b72369f326a8a3819678f6d7089da6e0ed70f911903d6da8220bc09"
+  },
+  {
+   "asset": "591-float16-mlx-manifest.json",
+   "bytes": 62956,
+   "matchesAppCatalog": true,
+   "sha256": "9cd321afe2236ec669aa37fc979e68324e5181f37bd3e1da955a423c2f6e1947"
+  },
+  {
+   "asset": "591-float16-plans.json",
+   "bytes": 11462,
+   "matchesAppCatalog": true,
+   "sha256": "9812c80a650e8533e74ddb32fab2ce82631907ea12b89903642dbdfbdc5fd5ce"
+  },
+  {
+   "asset": "591-float16-weights-fold0.safetensors",
+   "bytes": 61579396,
+   "matchesAppCatalog": true,
+   "sha256": "ee13b8ddbea802d104bfd626acddac2d6ce23806c7956ddab43603acd7946e2f"
+  },
+  {
+   "asset": "597-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "597-float16-NOTICE.txt",
+   "bytes": 656,
+   "matchesAppCatalog": true,
+   "sha256": "be41c8a7b50168f165ba44d04ac3c758a020edaac51d384d9a8e96c3b3b81dc8"
+  },
+  {
+   "asset": "597-float16-dataset.json",
+   "bytes": 405,
+   "matchesAppCatalog": true,
+   "sha256": "e1ec01f2226774faa3d749163900b990272342e8bf6d1d9e927544f1d6df0398"
+  },
+  {
+   "asset": "597-float16-mlx-manifest.json",
+   "bytes": 62858,
+   "matchesAppCatalog": true,
+   "sha256": "fd581e7e5d9a4732a9a66f3aaaa59ebca15a56201955e78f32624d217bb5c06f"
+  },
+  {
+   "asset": "597-float16-plans.json",
+   "bytes": 7390,
+   "matchesAppCatalog": true,
+   "sha256": "805d9f0686845ad025140051fbe84f5faca4ba6afa658b13e7c7377e171a018f"
+  },
+  {
+   "asset": "597-float16-weights-fold0.safetensors",
+   "bytes": 61414470,
+   "matchesAppCatalog": true,
+   "sha256": "e2d2765eb7a15a3b56fc9aef721bcc0e5bec20baa67a64ecb6e225b24c3bbc11"
+  },
+  {
+   "asset": "598-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "598-float16-NOTICE.txt",
+   "bytes": 660,
+   "matchesAppCatalog": true,
+   "sha256": "3cb48602279b84f595dfa6da9b05b773f5f307c257e5f5d90e09bca1b5139d2b"
+  },
+  {
+   "asset": "598-float16-dataset.json",
+   "bytes": 405,
+   "matchesAppCatalog": true,
+   "sha256": "e1ec01f2226774faa3d749163900b990272342e8bf6d1d9e927544f1d6df0398"
+  },
+  {
+   "asset": "598-float16-mlx-manifest.json",
+   "bytes": 41608,
+   "matchesAppCatalog": true,
+   "sha256": "ebb71594aca743873c35576666b1505ea6ae71fa43663dd552940313e72c4559"
+  },
+  {
+   "asset": "598-float16-plans.json",
+   "bytes": 6455,
+   "matchesAppCatalog": true,
+   "sha256": "e5243758e5d86ed2be181bcd5a837a492861cb7b9f0a2f7d377922fd7bdd1364"
+  },
+  {
+   "asset": "598-float16-weights-fold0.safetensors",
+   "bytes": 11211766,
+   "matchesAppCatalog": true,
+   "sha256": "a609b2b488bad66fed605824263c03b21cc9c4565495c3107ecae1fde87496d9"
+  },
+  {
+   "asset": "756-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "756-float16-NOTICE.txt",
+   "bytes": 673,
+   "matchesAppCatalog": true,
+   "sha256": "018c91c3af628ed7d1eb31f3456f48dd8bcc82eab4001c98cb7ef24839c76046"
+  },
+  {
+   "asset": "756-float16-dataset.json",
+   "bytes": 1038,
+   "matchesAppCatalog": true,
+   "sha256": "1769d6e26532cf2cf3bef9baee98c19ec3ad8948e1ea3a9a45644766f6cfd754"
+  },
+  {
+   "asset": "756-float16-mlx-manifest.json",
+   "bytes": 63423,
+   "matchesAppCatalog": true,
+   "sha256": "1fdb0e58478eb5126af8c7d5d51dae2604e4c39757cdf09113043bfe0467855f"
+  },
+  {
+   "asset": "756-float16-plans.json",
+   "bytes": 7350,
+   "matchesAppCatalog": true,
+   "sha256": "09fd14259cdc3e38d20566508167d4c1d7c7cfb7a0edc713d6ba69ac602929a9"
+  },
+  {
+   "asset": "756-float16-weights-fold0.safetensors",
+   "bytes": 61580988,
+   "matchesAppCatalog": true,
+   "sha256": "d8b1aa0718e08e54c68aa0283bfd2cf957d08e30f8529401b19d75925d316ccf"
+  },
+  {
+   "asset": "775-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "775-float16-NOTICE.txt",
+   "bytes": 698,
+   "matchesAppCatalog": true,
+   "sha256": "298eec7b7a7e1ac83eab2bb216d3d9c1a6941f9e325539ca52d8d4d6eaab1884"
+  },
+  {
+   "asset": "775-float16-dataset.json",
+   "bytes": 935,
+   "matchesAppCatalog": true,
+   "sha256": "db731804f24eeaf531097082f279319f333a296388918a2426483e30c647995d"
+  },
+  {
+   "asset": "775-float16-mlx-manifest.json",
+   "bytes": 63490,
+   "matchesAppCatalog": true,
+   "sha256": "8e3c0a3675b0833b42c2b82ff0368f703d6de66a8bed6b1ed01226255406ffd4"
+  },
+  {
+   "asset": "775-float16-plans.json",
+   "bytes": 11478,
+   "matchesAppCatalog": true,
+   "sha256": "cbb807f4af0fd5b8f0974e9fddeef08b9157c750d4133d98e69cbfb359789785"
+  },
+  {
+   "asset": "775-float16-weights-fold0.safetensors",
+   "bytes": 61580592,
+   "matchesAppCatalog": true,
+   "sha256": "b9b3eb41c179b20315359b157f24b9381390680c70cc2d1b050f0e8e344ec803"
+  },
+  {
+   "asset": "776-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "776-float16-NOTICE.txt",
+   "bytes": 704,
+   "matchesAppCatalog": true,
+   "sha256": "d0ee4b155b3c1f57642770c63923d97ab6f15336ce3a9d90e6351665f4d19cef"
+  },
+  {
+   "asset": "776-float16-dataset.json",
+   "bytes": 771,
+   "matchesAppCatalog": true,
+   "sha256": "62ca4974fa45c75796d668a8c851ea0aca135199ab4826989a0b7dc4aecd7d89"
+  },
+  {
+   "asset": "776-float16-mlx-manifest.json",
+   "bytes": 63332,
+   "matchesAppCatalog": true,
+   "sha256": "d98c93e43eae16d1f4b512a39ed223baa6e2b2db2b8d7d885a3b5a54db4f040e"
+  },
+  {
+   "asset": "776-float16-plans.json",
+   "bytes": 11467,
+   "matchesAppCatalog": true,
+   "sha256": "35f01abee478bcfcd8730b4418dfbfa589e2140dec0df6238d715478702e7cc9"
+  },
+  {
+   "asset": "776-float16-weights-fold0.safetensors",
+   "bytes": 61580130,
+   "matchesAppCatalog": true,
+   "sha256": "d997738b7bd637eaec298088e37875b0233adc7695d3c3cabc042265e34a1a32"
+  },
+  {
+   "asset": "777-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "777-float16-NOTICE.txt",
+   "bytes": 674,
+   "matchesAppCatalog": true,
+   "sha256": "39f70342d1c1e76c3166a9cb7f673325e6c41205515c9bb07c0e6a61be1bff0f"
+  },
+  {
+   "asset": "777-float16-dataset.json",
+   "bytes": 697,
+   "matchesAppCatalog": true,
+   "sha256": "a20ee11b54d51c08dad500f3d3c15d14eed7dd5ae2fe760fc10804ad43c99d84"
+  },
+  {
+   "asset": "777-float16-mlx-manifest.json",
+   "bytes": 63229,
+   "matchesAppCatalog": true,
+   "sha256": "5a68d3794bcf06f8f9e92979da810d173e8853fe326ac306c49b7b6a954e6479"
+  },
+  {
+   "asset": "777-float16-plans.json",
+   "bytes": 11455,
+   "matchesAppCatalog": true,
+   "sha256": "018d30a29a4a520db2909f9b2645b82bbb6ec3a73da5104ab7b0865e769215b9"
+  },
+  {
+   "asset": "777-float16-weights-fold0.safetensors",
+   "bytes": 61580064,
+   "matchesAppCatalog": true,
+   "sha256": "a1ca456b75b1f78f6b628fa0d3f91e7e555e7a434a773bc8d3f43718d55a4f2d"
+  },
+  {
+   "asset": "778-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "778-float16-NOTICE.txt",
+   "bytes": 698,
+   "matchesAppCatalog": true,
+   "sha256": "4607d0cf61e130a45327c15261dc97c9aee97d8efa6928c412f03d911e9c3d4a"
+  },
+  {
+   "asset": "778-float16-dataset.json",
+   "bytes": 755,
+   "matchesAppCatalog": true,
+   "sha256": "740d767e52099c8889a73ceca189fb5a90f997b506e34ed42e0f3bc486fc295c"
+  },
+  {
+   "asset": "778-float16-mlx-manifest.json",
+   "bytes": 63308,
+   "matchesAppCatalog": true,
+   "sha256": "c4266ba5675ee5361da3c2eb084efea2ed178aba3f72fe1568de17a1483235bf"
+  },
+  {
+   "asset": "778-float16-plans.json",
+   "bytes": 11462,
+   "matchesAppCatalog": true,
+   "sha256": "5c4b78ab9c687c1a3624e3141f489975f2babc19099ba5bee4242e74b3c88209"
+  },
+  {
+   "asset": "778-float16-weights-fold0.safetensors",
+   "bytes": 61580064,
+   "matchesAppCatalog": true,
+   "sha256": "6ded4ac9093749f3d9ac596455f39af2d050cb904265f6ceeffdaef8226bc92c"
+  },
+  {
+   "asset": "779-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "779-float16-NOTICE.txt",
+   "bytes": 698,
+   "matchesAppCatalog": true,
+   "sha256": "a392ee23b1bc1a4eed7a687b72e290f62e94153ff7e62217130cefc4addb24b2"
+  },
+  {
+   "asset": "779-float16-dataset.json",
+   "bytes": 764,
+   "matchesAppCatalog": true,
+   "sha256": "203f7bace94af0cf6a2ea69e86559620f3246353b575b8936306f7910bf3e539"
+  },
+  {
+   "asset": "779-float16-mlx-manifest.json",
+   "bytes": 63319,
+   "matchesAppCatalog": true,
+   "sha256": "5979182770834a3a3558c7da2ac65b7df7479242422217da4c9cd1608b33591d"
+  },
+  {
+   "asset": "779-float16-plans.json",
+   "bytes": 11466,
+   "matchesAppCatalog": true,
+   "sha256": "766582854e3cdcf9e12baff5660d01996285b4880b71e98df627540e47e96d0e"
+  },
+  {
+   "asset": "779-float16-weights-fold0.safetensors",
+   "bytes": 61580130,
+   "matchesAppCatalog": true,
+   "sha256": "f748eb2ae5f329be3d825832b505c6ec1d5768040c071b77b2d28b64fec7da6a"
+  },
+  {
+   "asset": "789-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "789-float16-NOTICE.txt",
+   "bytes": 667,
+   "matchesAppCatalog": true,
+   "sha256": "af28787b60a523b9a8da9f240812a0c774206548aa0aa5a4d736af7c89b33ecb"
+  },
+  {
+   "asset": "789-float16-dataset.json",
+   "bytes": 465,
+   "matchesAppCatalog": true,
+   "sha256": "6a68b458701287277fa8d795ecc5bdc034f917ca3b7f3b99e094d2307d105cd0"
+  },
+  {
+   "asset": "789-float16-mlx-manifest.json",
+   "bytes": 62997,
+   "matchesAppCatalog": true,
+   "sha256": "01fb03d22efe22f8bb586abfb8bebff7b601828423a08ddad3b49a3cb1917047"
+  },
+  {
+   "asset": "789-float16-plans.json",
+   "bytes": 11164,
+   "matchesAppCatalog": true,
+   "sha256": "4d1097c50f115fbfe8c4c47e8f9f235e0a20381b9e28a5806d51ea7a6f346cd8"
+  },
+  {
+   "asset": "789-float16-weights-fold0.safetensors",
+   "bytes": 61579602,
+   "matchesAppCatalog": true,
+   "sha256": "9b148351867b1b8329d891df464ca9d5442dd9f627931c844adfa9733b1bb459"
+  },
+  {
+   "asset": "803-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "803-float16-NOTICE.txt",
+   "bytes": 742,
+   "matchesAppCatalog": true,
+   "sha256": "d864f815adf9e33529cc006098d5a3c2f47937a20b66dc48f8db6429b7379b66"
+  },
+  {
+   "asset": "803-float16-dataset.json",
+   "bytes": 1016,
+   "matchesAppCatalog": true,
+   "sha256": "5de364212663cdeab140a7e5a2b77783223221de61da8d2a5cda792c62c9e97e"
+  },
+  {
+   "asset": "803-float16-mlx-manifest.json",
+   "bytes": 63639,
+   "matchesAppCatalog": true,
+   "sha256": "b7ba375616e635f742cf1601131b0e785f8fb2dfaefcde71772072ed9a1116a5"
+  },
+  {
+   "asset": "803-float16-plans.json",
+   "bytes": 10796,
+   "matchesAppCatalog": true,
+   "sha256": "9fdc170ecd1b70f4a56894a3acfc65ade8f486f1f0b9f304fd3833c993d56de3"
+  },
+  {
+   "asset": "803-float16-weights-fold0.safetensors",
+   "bytes": 62400122,
+   "matchesAppCatalog": true,
+   "sha256": "2f3ec058ff8569a60f672dc3326f68109b5050a3a4e3648bb385ce2b2ab23296"
+  },
+  {
+   "asset": "850-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "850-float16-NOTICE.txt",
+   "bytes": 691,
+   "matchesAppCatalog": true,
+   "sha256": "ba075c73ebc70e04b2e598f685fa5090630976c83da5519d97b3b10e104fa05a"
+  },
+  {
+   "asset": "850-float16-dataset.json",
+   "bytes": 1145,
+   "matchesAppCatalog": true,
+   "sha256": "2cea5c15018ab5c6d622c9e65692c7bedeef06e91b959c3d2f79d4d20d80ace6"
+  },
+  {
+   "asset": "850-float16-mlx-manifest.json",
+   "bytes": 63541,
+   "matchesAppCatalog": true,
+   "sha256": "03d709e397f6b817b3b53fb5fc7486486b6f6c4c72b7404bcd6acaa763a66125"
+  },
+  {
+   "asset": "850-float16-plans.json",
+   "bytes": 7361,
+   "matchesAppCatalog": true,
+   "sha256": "2f10bd794515dad704570e2eae5ea709ad9517f3af8f6b0426d0159fbe07a7a3"
+  },
+  {
+   "asset": "850-float16-weights-fold0.safetensors",
+   "bytes": 61581252,
+   "matchesAppCatalog": true,
+   "sha256": "e974bae63c1a6144ae91d1acf5f50cf1deea11040292e7393cf6106435f32cac"
+  },
+  {
+   "asset": "851-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "851-float16-NOTICE.txt",
+   "bytes": 693,
+   "matchesAppCatalog": true,
+   "sha256": "0c7194fa1ab87eb713d81607ef0e59319f32afd643844c2250d23dcee0b44ef8"
+  },
+  {
+   "asset": "851-float16-dataset.json",
+   "bytes": 980,
+   "matchesAppCatalog": true,
+   "sha256": "ff9e0e19a366dc5e0b3812b367d0f1de6086ef6fcbb8d260d8867891c210cfd3"
+  },
+  {
+   "asset": "851-float16-mlx-manifest.json",
+   "bytes": 63394,
+   "matchesAppCatalog": true,
+   "sha256": "c42bb6fd8fa3770c2247906bd1814d432620053cdd99bb35e93e57c372a40b82"
+  },
+  {
+   "asset": "851-float16-plans.json",
+   "bytes": 7363,
+   "matchesAppCatalog": true,
+   "sha256": "a0997a711bb428ef7c0192a250462e17d6cfa9ea1a5e20a063e13e946447b663"
+  },
+  {
+   "asset": "851-float16-weights-fold0.safetensors",
+   "bytes": 61580724,
+   "matchesAppCatalog": true,
+   "sha256": "1a3ce2259eee826fdf6425b93cf0535d310511da0e7f06c60d824d4225aba06b"
+  },
+  {
+   "asset": "852-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "852-float16-NOTICE.txt",
+   "bytes": 681,
+   "matchesAppCatalog": true,
+   "sha256": "94d14fa28109b77f68f2e1964cc226116e4d4015c1b2909b49edf82de89b5b6d"
+  },
+  {
+   "asset": "852-float16-dataset.json",
+   "bytes": 1784,
+   "matchesAppCatalog": true,
+   "sha256": "bffca65d47dba5c992162f1d2d06cb6f6f3e1b5b433162c034f5d5c834fc9e05"
+  },
+  {
+   "asset": "852-float16-mlx-manifest.json",
+   "bytes": 53508,
+   "matchesAppCatalog": true,
+   "sha256": "ec781342e7735320e01a0bad4bfea988cdc237204cb06e814d85995252494447"
+  },
+  {
+   "asset": "852-float16-plans.json",
+   "bytes": 6902,
+   "matchesAppCatalog": true,
+   "sha256": "7aecce88df8c6d25164a7c9995868cc82bbee03942e9be165f6a658def9984c1"
+  },
+  {
+   "asset": "852-float16-weights-fold0.safetensors",
+   "bytes": 33105214,
+   "matchesAppCatalog": true,
+   "sha256": "34bf4a50cd87652e9d5babe3c552d66a365a2814b90106926e97724c6cca1584"
+  },
+  {
+   "asset": "853-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "853-float16-NOTICE.txt",
+   "bytes": 684,
+   "matchesAppCatalog": true,
+   "sha256": "4fe8b7ca0ff9f76245639a6bcfe66ba384a7ccae47f2218e5ced92ba8a0c4deb"
+  },
+  {
+   "asset": "853-float16-dataset.json",
+   "bytes": 1784,
+   "matchesAppCatalog": true,
+   "sha256": "bffca65d47dba5c992162f1d2d06cb6f6f3e1b5b433162c034f5d5c834fc9e05"
+  },
+  {
+   "asset": "853-float16-mlx-manifest.json",
+   "bytes": 42893,
+   "matchesAppCatalog": true,
+   "sha256": "f5bc001f6791d7feece6951c422637a68276587162b5257c9f3db16153b80917"
+  },
+  {
+   "asset": "853-float16-plans.json",
+   "bytes": 6449,
+   "matchesAppCatalog": true,
+   "sha256": "2d0ec02e555561b9cee4b9a749edc2247036e7a51df08a22d643367d700af6c5"
+  },
+  {
+   "asset": "853-float16-weights-fold0.safetensors",
+   "bytes": 11214942,
+   "matchesAppCatalog": true,
+   "sha256": "093da715a9918b6cff8c44ae97030d64717f4e4b3c32f64373a40d0e186b4b73"
+  },
+  {
+   "asset": "952-float16-LICENSE-TotalSegmentator.txt",
+   "bytes": 11357,
+   "matchesAppCatalog": true,
+   "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+   "asset": "952-float16-NOTICE.txt",
+   "bytes": 689,
+   "matchesAppCatalog": true,
+   "sha256": "0ed74cbb4a00976fa1f8d4fa27d7a611d3980a42685ae973b744be1696ecacdc"
+  },
+  {
+   "asset": "952-float16-dataset.json",
+   "bytes": 1147,
+   "matchesAppCatalog": true,
+   "sha256": "41bcc360a255b7e5467ef36762888afadd6562613b19288b82de6c12bed209c1"
+  },
+  {
+   "asset": "952-float16-mlx-manifest.json",
+   "bytes": 53082,
+   "matchesAppCatalog": true,
+   "sha256": "8dd1bbd082497b57b1cd85ca2a6bbde73471d3c1330f49f54056e8c8788d3134"
+  },
+  {
+   "asset": "952-float16-plans.json",
+   "bytes": 11341,
+   "matchesAppCatalog": true,
+   "sha256": "00ba34fd7f7675c45c633e25e1c6b7093cb987262785a9bcb323195ec63116a5"
+  },
+  {
+   "asset": "952-float16-weights-fold0.safetensors",
+   "bytes": 33103358,
+   "matchesAppCatalog": true,
+   "sha256": "8dd65065eb3146885440035cc753276c1a238ff690043d41986797502a1a9d83"
+  }
+ ],
+ "format": "totalsegmentator-mlx-download-verification-v1",
+ "release": "models-2026-09-25-d75c48d"
+}

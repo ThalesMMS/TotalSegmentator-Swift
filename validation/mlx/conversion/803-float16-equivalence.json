@@ -1,0 +1,125 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 803,
+  "datasetName": "Dataset803_TotalSegmentator_vertebrae_inner_1559subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999990463256836,
+        "finite": true,
+        "maxAbsoluteError": 0.029924392700195312,
+        "meanAbsoluteError": 0.0005252049886621535
+      },
+      "volume": {
+        "agreement": 0.999998046875,
+        "disappearingStructures": [],
+        "eligibleStructures": 5,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9993722536095417,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 35.36656154191587,
+          "pytorch": 7.872992707998492
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {
+          "vertebrae_L1": {
+            "candidateVoxels": 163,
+            "dice": 1.0,
+            "referenceVoxels": 163
+          },
+          "vertebrae_L2": {
+            "candidateVoxels": 796,
+            "dice": 0.9993722536095417,
+            "referenceVoxels": 797
+          },
+          "vertebrae_L3": {
+            "candidateVoxels": 834,
+            "dice": 1.0,
+            "referenceVoxels": 834
+          },
+          "vertebrae_L4": {
+            "candidateVoxels": 830,
+            "dice": 1.0,
+            "referenceVoxels": 830
+          },
+          "vertebrae_L5": {
+            "candidateVoxels": 723,
+            "dice": 1.0,
+            "referenceVoxels": 723
+          }
+        }
+      },
+      "weightsSHA256": "2f3ec058ff8569a60f672dc3326f68109b5050a3a4e3648bb385ce2b2ab23296"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "b7ba375616e635f742cf1601131b0e785f8fb2dfaefcde71772072ed9a1116a5",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "vertebrae_pp"
+    },
+    {
+      "profile": "standard",
+      "task": "vertebrae_pp_refined"
+    }
+  ]
+}

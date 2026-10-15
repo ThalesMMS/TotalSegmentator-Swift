@@ -1,0 +1,131 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 293,
+  "datasetName": "Dataset293_TotalSegmentator_part3_cardiac_1559subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.999997615814209,
+        "finite": true,
+        "maxAbsoluteError": 0.06160736083984375,
+        "meanAbsoluteError": 0.0026494211051613092
+      },
+      "volume": {
+        "agreement": 0.99999609375,
+        "disappearingStructures": [],
+        "eligibleStructures": 7,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9995619798510732,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 35.60622299998067,
+          "pytorch": 8.619881249964237
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {
+          "aorta": {
+            "candidateVoxels": 1078,
+            "dice": 1.0,
+            "referenceVoxels": 1078
+          },
+          "iliac_artery_left": {
+            "candidateVoxels": 516,
+            "dice": 1.0,
+            "referenceVoxels": 516
+          },
+          "iliac_artery_right": {
+            "candidateVoxels": 506,
+            "dice": 1.0,
+            "referenceVoxels": 506
+          },
+          "iliac_vena_left": {
+            "candidateVoxels": 1141,
+            "dice": 0.9995619798510732,
+            "referenceVoxels": 1142
+          },
+          "iliac_vena_right": {
+            "candidateVoxels": 900,
+            "dice": 1.0,
+            "referenceVoxels": 900
+          },
+          "inferior_vena_cava": {
+            "candidateVoxels": 1559,
+            "dice": 0.9996793844180827,
+            "referenceVoxels": 1560
+          },
+          "portal_vein_and_splenic_vein": {
+            "candidateVoxels": 391,
+            "dice": 1.0,
+            "referenceVoxels": 391
+          }
+        }
+      },
+      "weightsSHA256": "11565db4466d77a44b8a144e4c27efbe0780913b2616effd0005d714b495ab6e"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "f37c686cb4b4f658bcf43fa5fe3128081f6f5ff5ff70acd650ca5d245046c7af",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "total"
+    }
+  ]
+}

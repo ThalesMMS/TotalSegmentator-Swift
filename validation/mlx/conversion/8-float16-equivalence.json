@@ -1,0 +1,95 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 8,
+  "datasetName": "Dataset008_HepaticVessel",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 1.0,
+        "finite": true,
+        "maxAbsoluteError": 0.08551979064941406,
+        "meanAbsoluteError": 0.002043375512585044
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 0,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": null,
+        "passed": true,
+        "preprocessedShape": [
+          80,
+          240,
+          240
+        ],
+        "seconds": {
+          "mlx": 20.077343041077256,
+          "pytorch": 8.31715874990914
+        },
+        "shape": [
+          40,
+          64,
+          64
+        ],
+        "structures": {}
+      },
+      "weightsSHA256": "a119c775ab7d6635bdb13034bbc6488d4c99865e7661ef9a140f6046f46c3189"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "3861cfa22111e1840a41e71cf88533f1fed2ea7ad909b73c90548be1fd23fb92",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      24,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      40,
+      64,
+      64
+    ],
+    "volumeCropStartDHW": [
+      36,
+      18,
+      29
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "liver_vessels"
+    }
+  ]
+}

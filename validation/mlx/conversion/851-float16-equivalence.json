@@ -1,0 +1,156 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 851,
+  "datasetName": "Dataset851_TotalSegMRI_part2_muscles_1088subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999947684151785,
+        "finite": true,
+        "maxAbsoluteError": 0.018072128295898438,
+        "meanAbsoluteError": 0.0008128566551022232
+      },
+      "volume": {
+        "agreement": 0.9999892857142857,
+        "disappearingStructures": [],
+        "eligibleStructures": 12,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9998978862452772,
+        "passed": true,
+        "preprocessedShape": [
+          140,
+          160,
+          200
+        ],
+        "seconds": {
+          "mlx": 40.66340891702566,
+          "pytorch": 11.21366145904176
+        },
+        "shape": [
+          70,
+          80,
+          100
+        ],
+        "structures": {
+          "autochthon_left": {
+            "candidateVoxels": 10825,
+            "dice": 1.0,
+            "referenceVoxels": 10825
+          },
+          "autochthon_right": {
+            "candidateVoxels": 10509,
+            "dice": 0.999952419469953,
+            "referenceVoxels": 10508
+          },
+          "gluteus_maximus_left": {
+            "candidateVoxels": 4896,
+            "dice": 0.9998978862452772,
+            "referenceVoxels": 4897
+          },
+          "gluteus_maximus_right": {
+            "candidateVoxels": 5632,
+            "dice": 0.9999112294718153,
+            "referenceVoxels": 5633
+          },
+          "gluteus_medius_left": {
+            "candidateVoxels": 7244,
+            "dice": 1.0,
+            "referenceVoxels": 7244
+          },
+          "gluteus_medius_right": {
+            "candidateVoxels": 7353,
+            "dice": 0.9999320051676073,
+            "referenceVoxels": 7354
+          },
+          "gluteus_minimus_left": {
+            "candidateVoxels": 1847,
+            "dice": 1.0,
+            "referenceVoxels": 1847
+          },
+          "gluteus_minimus_right": {
+            "candidateVoxels": 1992,
+            "dice": 1.0,
+            "referenceVoxels": 1992
+          },
+          "hip_left": {
+            "candidateVoxels": 8546,
+            "dice": 0.9999414965190428,
+            "referenceVoxels": 8547
+          },
+          "hip_right": {
+            "candidateVoxels": 8530,
+            "dice": 0.9999413867885821,
+            "referenceVoxels": 8531
+          },
+          "iliopsoas_left": {
+            "candidateVoxels": 8595,
+            "dice": 1.0,
+            "referenceVoxels": 8595
+          },
+          "iliopsoas_right": {
+            "candidateVoxels": 8375,
+            "dice": 1.0,
+            "referenceVoxels": 8375
+          }
+        }
+      },
+      "weightsSHA256": "1a3ce2259eee826fdf6425b93cf0535d310511da0e7f06c60d824d4225aba06b"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "c42bb6fd8fa3770c2247906bd1814d432620053cdd99bb35e93e57c372a40b82",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      70,
+      80,
+      100
+    ],
+    "volumeCropStartDHW": [
+      21,
+      10,
+      11
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "total_mr"
+    }
+  ]
+}

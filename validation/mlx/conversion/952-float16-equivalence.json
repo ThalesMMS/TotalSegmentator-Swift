@@ -1,0 +1,136 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres_high",
+  "dataset": 952,
+  "datasetName": "Dataset952_abdominal_muscles_167subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 1.0,
+        "finite": true,
+        "maxAbsoluteError": 0.08790946006774902,
+        "meanAbsoluteError": 0.003308082465082407
+      },
+      "volume": {
+        "agreement": 0.9999779371207943,
+        "disappearingStructures": [],
+        "eligibleStructures": 6,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9998213966779782,
+        "passed": true,
+        "preprocessedShape": [
+          222,
+          140,
+          140
+        ],
+        "seconds": {
+          "mlx": 79.9074950410286,
+          "pytorch": 8.790757749928162
+        },
+        "shape": [
+          74,
+          35,
+          35
+        ],
+        "structures": {
+          "erector_spinae_left": {
+            "candidateVoxels": 106,
+            "dice": 1.0,
+            "referenceVoxels": 106
+          },
+          "erector_spinae_right": {
+            "candidateVoxels": 188,
+            "dice": 1.0,
+            "referenceVoxels": 188
+          },
+          "psoas_major_left": {
+            "candidateVoxels": 2799,
+            "dice": 0.9998213966779782,
+            "referenceVoxels": 2800
+          },
+          "psoas_major_right": {
+            "candidateVoxels": 3987,
+            "dice": 0.9998745766963502,
+            "referenceVoxels": 3986
+          },
+          "quadratus_lumborum_left": {
+            "candidateVoxels": 113,
+            "dice": 1.0,
+            "referenceVoxels": 113
+          },
+          "quadratus_lumborum_right": {
+            "candidateVoxels": 342,
+            "dice": 1.0,
+            "referenceVoxels": 342
+          },
+          "transversospinalis_left": {
+            "candidateVoxels": 16,
+            "dice": 1.0,
+            "referenceVoxels": 16
+          },
+          "transversospinalis_right": {
+            "candidateVoxels": 38,
+            "dice": 1.0,
+            "referenceVoxels": 38
+          }
+        }
+      },
+      "weightsSHA256": "8dd65065eb3146885440035cc753276c1a238ff690043d41986797502a1a9d83"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "8dd1bbd082497b57b1cd85ca2a6bbde73471d3c1330f49f54056e8c8788d3134",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      5
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      74,
+      35,
+      35
+    ],
+    "volumeCropStartDHW": [
+      19,
+      33,
+      43
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "abdominal_muscles"
+    }
+  ]
+}

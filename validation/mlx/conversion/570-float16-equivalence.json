@@ -1,0 +1,95 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 570,
+  "datasetName": "Dataset570_ct_liver_segments",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999915228949653,
+        "finite": true,
+        "maxAbsoluteError": 0.07535219192504883,
+        "meanAbsoluteError": 0.004491590429097414
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 0,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": null,
+        "passed": true,
+        "preprocessedShape": [
+          80,
+          242,
+          242
+        ],
+        "seconds": {
+          "mlx": 24.144939541001804,
+          "pytorch": 8.567480333033018
+        },
+        "shape": [
+          40,
+          65,
+          65
+        ],
+        "structures": {}
+      },
+      "weightsSHA256": "7d528c8faf0b565c8978ee3ab00dd4643633a31c8b2a90710a4566e32c7979ad"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "b7792111d8e7f57ccde2c1c0da948730ceab24f3653b4d56cc4e9a9cdbe46037",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      24,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      40,
+      65,
+      65
+    ],
+    "volumeCropStartDHW": [
+      36,
+      18,
+      28
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "liver_segments"
+    }
+  ]
+}

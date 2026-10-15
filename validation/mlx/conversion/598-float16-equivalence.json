@@ -1,0 +1,101 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 598,
+  "datasetName": "Dataset598_mri_body_6mm_139subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 1.0,
+        "finite": true,
+        "maxAbsoluteError": 0.035076141357421875,
+        "meanAbsoluteError": 0.0031977675389498472
+      },
+      "volume": {
+        "agreement": 0.9999516666666667,
+        "disappearingStructures": [],
+        "eligibleStructures": 1,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.999967199690546,
+        "passed": true,
+        "preprocessedShape": [
+          50,
+          50,
+          60
+        ],
+        "seconds": {
+          "mlx": 0.5314269579248503,
+          "pytorch": 0.36956645804457366
+        },
+        "shape": [
+          100,
+          100,
+          120
+        ],
+        "structures": {
+          "body_trunc": {
+            "candidateVoxels": 884124,
+            "dice": 0.999967199690546,
+            "referenceVoxels": 884152
+          }
+        }
+      },
+      "weightsSHA256": "a609b2b488bad66fed605824263c03b21cc9c4565495c3107ecae1fde87496d9"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "ebb71594aca743873c35576666b1505ea6ae71fa43663dd552940313e72c4559",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      36,
+      30,
+      37
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      100,
+      100,
+      120
+    ],
+    "volumeCropStartDHW": [
+      6,
+      0,
+      1
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "fast",
+      "task": "body_mr"
+    }
+  ]
+}

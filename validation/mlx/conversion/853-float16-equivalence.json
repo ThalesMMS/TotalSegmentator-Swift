@@ -1,0 +1,301 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 853,
+  "datasetName": "Dataset853_TotalSegMRI_total_6mm_1088subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9996880425347222,
+        "finite": true,
+        "maxAbsoluteError": 0.16792774200439453,
+        "meanAbsoluteError": 0.005670195445418358
+      },
+      "volume": {
+        "agreement": 0.9998413117072832,
+        "disappearingStructures": [],
+        "eligibleStructures": 40,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9951219512195122,
+        "passed": true,
+        "preprocessedShape": [
+          56,
+          50,
+          61
+        ],
+        "seconds": {
+          "mlx": 0.6227204999886453,
+          "pytorch": 0.3383550839498639
+        },
+        "shape": [
+          112,
+          101,
+          122
+        ],
+        "structures": {
+          "adrenal_gland_left": {
+            "candidateVoxels": 65,
+            "dice": 1.0,
+            "referenceVoxels": 65
+          },
+          "adrenal_gland_right": {
+            "candidateVoxels": 117,
+            "dice": 1.0,
+            "referenceVoxels": 117
+          },
+          "aorta": {
+            "candidateVoxels": 1664,
+            "dice": 0.9993990384615384,
+            "referenceVoxels": 1664
+          },
+          "autochthon_left": {
+            "candidateVoxels": 15038,
+            "dice": 0.9997339718010109,
+            "referenceVoxels": 15034
+          },
+          "autochthon_right": {
+            "candidateVoxels": 14133,
+            "dice": 0.9997523789309845,
+            "referenceVoxels": 14136
+          },
+          "colon": {
+            "candidateVoxels": 55992,
+            "dice": 0.9994019619219338,
+            "referenceVoxels": 56041
+          },
+          "duodenum": {
+            "candidateVoxels": 2363,
+            "dice": 0.999154334038055,
+            "referenceVoxels": 2367
+          },
+          "femur_left": {
+            "candidateVoxels": 4481,
+            "dice": 0.9994421510654915,
+            "referenceVoxels": 4482
+          },
+          "femur_right": {
+            "candidateVoxels": 4414,
+            "dice": 1.0,
+            "referenceVoxels": 4414
+          },
+          "gallbladder": {
+            "candidateVoxels": 1273,
+            "dice": 1.0,
+            "referenceVoxels": 1273
+          },
+          "gluteus_maximus_left": {
+            "candidateVoxels": 11085,
+            "dice": 0.999774459831296,
+            "referenceVoxels": 11084
+          },
+          "gluteus_maximus_right": {
+            "candidateVoxels": 13287,
+            "dice": 0.999962367816957,
+            "referenceVoxels": 13286
+          },
+          "gluteus_medius_left": {
+            "candidateVoxels": 8447,
+            "dice": 0.9998224116497958,
+            "referenceVoxels": 8446
+          },
+          "gluteus_medius_right": {
+            "candidateVoxels": 8541,
+            "dice": 0.9997072770915052,
+            "referenceVoxels": 8540
+          },
+          "gluteus_minimus_left": {
+            "candidateVoxels": 2212,
+            "dice": 0.999774011299435,
+            "referenceVoxels": 2213
+          },
+          "gluteus_minimus_right": {
+            "candidateVoxels": 2434,
+            "dice": 0.9995893223819302,
+            "referenceVoxels": 2436
+          },
+          "hip_left": {
+            "candidateVoxels": 13298,
+            "dice": 0.9996991576413959,
+            "referenceVoxels": 13294
+          },
+          "hip_right": {
+            "candidateVoxels": 13770,
+            "dice": 0.9997821350762527,
+            "referenceVoxels": 13770
+          },
+          "iliac_artery_left": {
+            "candidateVoxels": 408,
+            "dice": 0.9951219512195122,
+            "referenceVoxels": 412
+          },
+          "iliac_artery_right": {
+            "candidateVoxels": 423,
+            "dice": 1.0,
+            "referenceVoxels": 423
+          },
+          "iliac_vena_left": {
+            "candidateVoxels": 1128,
+            "dice": 0.9995565410199556,
+            "referenceVoxels": 1127
+          },
+          "iliac_vena_right": {
+            "candidateVoxels": 865,
+            "dice": 0.9994216310005783,
+            "referenceVoxels": 864
+          },
+          "iliopsoas_left": {
+            "candidateVoxels": 9788,
+            "dice": 0.9997446243424076,
+            "referenceVoxels": 9791
+          },
+          "iliopsoas_right": {
+            "candidateVoxels": 9656,
+            "dice": 0.9997928963446204,
+            "referenceVoxels": 9658
+          },
+          "inferior_vena_cava": {
+            "candidateVoxels": 1990,
+            "dice": 0.9994977398292315,
+            "referenceVoxels": 1992
+          },
+          "intervertebral_discs": {
+            "candidateVoxels": 2163,
+            "dice": 0.9997687861271676,
+            "referenceVoxels": 2162
+          },
+          "kidney_left": {
+            "candidateVoxels": 4705,
+            "dice": 0.9994689325544344,
+            "referenceVoxels": 4710
+          },
+          "kidney_right": {
+            "candidateVoxels": 6394,
+            "dice": 0.9996871578288753,
+            "referenceVoxels": 6392
+          },
+          "liver": {
+            "candidateVoxels": 41508,
+            "dice": 0.999903637677668,
+            "referenceVoxels": 41512
+          },
+          "lung_left": {
+            "candidateVoxels": 1407,
+            "dice": 1.0,
+            "referenceVoxels": 1407
+          },
+          "lung_right": {
+            "candidateVoxels": 2624,
+            "dice": 0.9996189024390244,
+            "referenceVoxels": 2624
+          },
+          "pancreas": {
+            "candidateVoxels": 464,
+            "dice": 0.9978494623655914,
+            "referenceVoxels": 466
+          },
+          "portal_vein_and_splenic_vein": {
+            "candidateVoxels": 728,
+            "dice": 0.997943797121316,
+            "referenceVoxels": 731
+          },
+          "prostate": {
+            "candidateVoxels": 536,
+            "dice": 0.9990680335507922,
+            "referenceVoxels": 537
+          },
+          "sacrum": {
+            "candidateVoxels": 5536,
+            "dice": 0.9994583859902509,
+            "referenceVoxels": 5542
+          },
+          "small_bowel": {
+            "candidateVoxels": 21615,
+            "dice": 0.9992832535663916,
+            "referenceVoxels": 21636
+          },
+          "spinal_cord": {
+            "candidateVoxels": 1415,
+            "dice": 0.9992927864214993,
+            "referenceVoxels": 1413
+          },
+          "spleen": {
+            "candidateVoxels": 8886,
+            "dice": 0.9995500562429697,
+            "referenceVoxels": 8894
+          },
+          "stomach": {
+            "candidateVoxels": 5043,
+            "dice": 0.9999008428358949,
+            "referenceVoxels": 5042
+          },
+          "urinary_bladder": {
+            "candidateVoxels": 17373,
+            "dice": 0.9998561192483669,
+            "referenceVoxels": 17378
+          },
+          "vertebrae": {
+            "candidateVoxels": 14425,
+            "dice": 0.9996532834061438,
+            "referenceVoxels": 14417
+          }
+        }
+      },
+      "weightsSHA256": "093da715a9918b6cff8c44ae97030d64717f4e4b3c32f64373a40d0e186b4b73"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "f5bc001f6791d7feece6951c422637a68276587162b5257c9f3db16153b80917",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      32,
+      26,
+      29
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "volumeCropStartDHW": [
+      0,
+      0,
+      0
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "fastest",
+      "task": "total_mr"
+    }
+  ]
+}

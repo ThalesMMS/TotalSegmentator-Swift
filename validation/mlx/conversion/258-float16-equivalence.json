@@ -1,0 +1,106 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 258,
+  "datasetName": "Dataset258_lung_vessels_248subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999956403459821,
+        "finite": true,
+        "maxAbsoluteError": 0.01943206787109375,
+        "meanAbsoluteError": 0.0015516726998612285
+      },
+      "volume": {
+        "agreement": 0.9999697409828129,
+        "disappearingStructures": [],
+        "eligibleStructures": 1,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9994323557237464,
+        "passed": true,
+        "preprocessedShape": [
+          162,
+          141,
+          203
+        ],
+        "seconds": {
+          "mlx": 39.01994558295701,
+          "pytorch": 9.826792292064056
+        },
+        "shape": [
+          54,
+          36,
+          51
+        ],
+        "structures": {
+          "lung_trachea_bronchia": {
+            "candidateVoxels": 1,
+            "dice": 1.0,
+            "referenceVoxels": 1
+          },
+          "lung_vessels": {
+            "candidateVoxels": 2643,
+            "dice": 0.9994323557237464,
+            "referenceVoxels": 2642
+          }
+        }
+      },
+      "weightsSHA256": "2e8e93e79f988e40a87eb360bcdc9e373c384488d0b8c49570ca08244c2bb571"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "8d0e2ea2486d04a50d83da5253d4418e2e2871de928680aed1b7b7b79466840e",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      54,
+      36,
+      51
+    ],
+    "volumeCropStartDHW": [
+      29,
+      32,
+      35
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "lung_vessels_LEGACY"
+    }
+  ]
+}

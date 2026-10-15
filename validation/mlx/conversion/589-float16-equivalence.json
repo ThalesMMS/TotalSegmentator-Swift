@@ -1,0 +1,95 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 589,
+  "datasetName": "Dataset589_ct_mri_liver_lesions_750subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 1.0,
+        "finite": true,
+        "maxAbsoluteError": 0.014892578125,
+        "meanAbsoluteError": 0.0018826412269845605
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 0,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": null,
+        "passed": true,
+        "preprocessedShape": [
+          141,
+          161,
+          202
+        ],
+        "seconds": {
+          "mlx": 90.6290603330126,
+          "pytorch": 11.533177166013047
+        },
+        "shape": [
+          47,
+          46,
+          58
+        ],
+        "structures": {}
+      },
+      "weightsSHA256": "cdcbc29d195ca5b49e188c853d711b7179f27611966c520521c817c40ab495fd"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "a0d93ce710fefe05dee0165d22fa6b45ad3472ed4817e0318c007ea88ca33edc",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      47,
+      46,
+      58
+    ],
+    "volumeCropStartDHW": [
+      32,
+      27,
+      32
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "liver_lesions_mr"
+    }
+  ]
+}

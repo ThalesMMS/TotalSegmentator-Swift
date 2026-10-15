@@ -1,0 +1,101 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 351,
+  "datasetName": "Dataset351_oculomotor_muscles_18subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.99999169921875,
+        "finite": true,
+        "maxAbsoluteError": 0.11488533020019531,
+        "meanAbsoluteError": 0.0022163575049489737
+      },
+      "volume": {
+        "agreement": 0.999932650862069,
+        "disappearingStructures": [],
+        "eligibleStructures": 1,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9988776655443322,
+        "passed": true,
+        "preprocessedShape": [
+          102,
+          203,
+          203
+        ],
+        "seconds": {
+          "mlx": 24.20257175003644,
+          "pytorch": 8.037361458060332
+        },
+        "shape": [
+          29,
+          32,
+          32
+        ],
+        "structures": {
+          "skull": {
+            "candidateVoxels": 891,
+            "dice": 0.9988776655443322,
+            "referenceVoxels": 891
+          }
+        }
+      },
+      "weightsSHA256": "5ca8cffdd7e7b44937d8c64d8d5862b411c4886e0211dfa6be5bda654116d83f"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "45c38cf77499bbe589c4412bad6ce2ecf5817d305e0dc03f26d55dbab66a74fc",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      16,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      29,
+      32,
+      32
+    ],
+    "volumeCropStartDHW": [
+      41,
+      34,
+      45
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "oculomotor_muscles"
+    }
+  ]
+}

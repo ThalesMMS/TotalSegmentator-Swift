@@ -1,0 +1,121 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 295,
+  "datasetName": "Dataset295_TotalSegmentator_part5_ribs_1559subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999990463256836,
+        "finite": true,
+        "maxAbsoluteError": 0.10472297668457031,
+        "meanAbsoluteError": 0.0026021588128060102
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 1,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 1.0,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 37.94123545801267,
+          "pytorch": 7.968468791921623
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {
+          "costal_cartilages": {
+            "candidateVoxels": 218,
+            "dice": 1.0,
+            "referenceVoxels": 218
+          },
+          "rib_left_11": {
+            "candidateVoxels": 4,
+            "dice": 1.0,
+            "referenceVoxels": 4
+          },
+          "rib_left_12": {
+            "candidateVoxels": 13,
+            "dice": 1.0,
+            "referenceVoxels": 13
+          },
+          "rib_right_11": {
+            "candidateVoxels": 51,
+            "dice": 1.0,
+            "referenceVoxels": 51
+          },
+          "rib_right_12": {
+            "candidateVoxels": 9,
+            "dice": 1.0,
+            "referenceVoxels": 9
+          }
+        }
+      },
+      "weightsSHA256": "ef52965c12c57395ead1d3d8e20def95784f1c0bf971c3e40920df6ac0f8d899"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "ba641389ac68ecaa5bd3e46f5e92274cbfda206c3cdc89e1b9fa57f05c20222c",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "total"
+    }
+  ]
+}

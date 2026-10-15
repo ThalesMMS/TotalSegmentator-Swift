@@ -1,0 +1,161 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 291,
+  "datasetName": "Dataset291_TotalSegmentator_part1_organs_1559subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999880790710449,
+        "finite": true,
+        "maxAbsoluteError": 0.03378868103027344,
+        "meanAbsoluteError": 0.001840031472966075
+      },
+      "volume": {
+        "agreement": 0.999970703125,
+        "disappearingStructures": [],
+        "eligibleStructures": 11,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9990610328638497,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 48.57577883405611,
+          "pytorch": 8.195012375013903
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {
+          "adrenal_gland_left": {
+            "candidateVoxels": 9,
+            "dice": 1.0,
+            "referenceVoxels": 9
+          },
+          "adrenal_gland_right": {
+            "candidateVoxels": 4,
+            "dice": 1.0,
+            "referenceVoxels": 4
+          },
+          "colon": {
+            "candidateVoxels": 49918,
+            "dice": 0.9999499203733937,
+            "referenceVoxels": 49923
+          },
+          "duodenum": {
+            "candidateVoxels": 2357,
+            "dice": 1.0,
+            "referenceVoxels": 2357
+          },
+          "gallbladder": {
+            "candidateVoxels": 1327,
+            "dice": 0.9996233521657251,
+            "referenceVoxels": 1328
+          },
+          "kidney_left": {
+            "candidateVoxels": 4038,
+            "dice": 1.0,
+            "referenceVoxels": 4038
+          },
+          "kidney_right": {
+            "candidateVoxels": 6361,
+            "dice": 0.9997642436149312,
+            "referenceVoxels": 6364
+          },
+          "liver": {
+            "candidateVoxels": 10548,
+            "dice": 0.999952595401754,
+            "referenceVoxels": 10547
+          },
+          "pancreas": {
+            "candidateVoxels": 590,
+            "dice": 1.0,
+            "referenceVoxels": 590
+          },
+          "small_bowel": {
+            "candidateVoxels": 20706,
+            "dice": 0.9998551214565123,
+            "referenceVoxels": 20708
+          },
+          "spleen": {
+            "candidateVoxels": 532,
+            "dice": 0.9990610328638497,
+            "referenceVoxels": 533
+          },
+          "stomach": {
+            "candidateVoxels": 1756,
+            "dice": 1.0,
+            "referenceVoxels": 1756
+          },
+          "urinary_bladder": {
+            "candidateVoxels": 11183,
+            "dice": 1.0,
+            "referenceVoxels": 11183
+          }
+        }
+      },
+      "weightsSHA256": "6f845ad5d48050e2ead5942548e8a1b90cbf251299c4124df3be3ee5ab828f47"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "5f29a5502ab772cd34318441fef4fe0f1317c5f7e55d35ce25892ebf93775ed7",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "total"
+    }
+  ]
+}

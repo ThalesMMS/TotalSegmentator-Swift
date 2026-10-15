@@ -1,0 +1,106 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 597,
+  "datasetName": "Dataset597_mri_body_139subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999975087691326,
+        "finite": true,
+        "maxAbsoluteError": 0.02004241943359375,
+        "meanAbsoluteError": 0.001787929330021143
+      },
+      "volume": {
+        "agreement": 0.9999231950844855,
+        "disappearingStructures": [],
+        "eligibleStructures": 1,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9999531223997581,
+        "passed": true,
+        "preprocessedShape": [
+          70,
+          202,
+          282
+        ],
+        "seconds": {
+          "mlx": 31.363410208025016,
+          "pytorch": 9.114618416992016
+        },
+        "shape": [
+          70,
+          80,
+          93
+        ],
+        "structures": {
+          "body_extremities": {
+            "candidateVoxels": 43,
+            "dice": 1.0,
+            "referenceVoxels": 43
+          },
+          "body_trunc": {
+            "candidateVoxels": 426634,
+            "dice": 0.9999531223997581,
+            "referenceVoxels": 426652
+          }
+        }
+      },
+      "weightsSHA256": "e2d2765eb7a15a3b56fc9aef721bcc0e5bec20baa67a64ecb6e225b24c3bbc11"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "fd581e7e5d9a4732a9a66f3aaaa59ebca15a56201955e78f32624d217bb5c06f",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      28,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      70,
+      80,
+      93
+    ],
+    "volumeCropStartDHW": [
+      21,
+      10,
+      14
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "body_mr"
+    }
+  ]
+}

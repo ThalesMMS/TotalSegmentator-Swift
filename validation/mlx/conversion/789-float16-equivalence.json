@@ -1,0 +1,106 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 789,
+  "datasetName": "Dataset789_kidney_cyst_501subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999982561383929,
+        "finite": true,
+        "maxAbsoluteError": 0.05311870574951172,
+        "meanAbsoluteError": 0.003798518795520067
+      },
+      "volume": {
+        "agreement": 0.9999982142857143,
+        "disappearingStructures": [],
+        "eligibleStructures": 2,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9999300258904206,
+        "passed": true,
+        "preprocessedShape": [
+          200,
+          140,
+          160
+        ],
+        "seconds": {
+          "mlx": 52.77888295892626,
+          "pytorch": 9.598807917092927
+        },
+        "shape": [
+          100,
+          70,
+          80
+        ],
+        "structures": {
+          "kidney_left": {
+            "candidateVoxels": 4975,
+            "dice": 1.0,
+            "referenceVoxels": 4975
+          },
+          "kidney_right": {
+            "candidateVoxels": 7145,
+            "dice": 0.9999300258904206,
+            "referenceVoxels": 7146
+          }
+        }
+      },
+      "weightsSHA256": "9b148351867b1b8329d891df464ca9d5442dd9f627931c844adfa9733b1bb459"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "01fb03d22efe22f8bb586abfb8bebff7b601828423a08ddad3b49a3cb1917047",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      100,
+      70,
+      80
+    ],
+    "volumeCropStartDHW": [
+      6,
+      15,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "kidney_cysts"
+    }
+  ]
+}

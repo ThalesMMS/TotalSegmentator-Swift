@@ -1,0 +1,95 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres_high",
+  "dataset": 778,
+  "datasetName": "Dataset778_headneck_muscles_part1_492subj",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999979654947917,
+        "finite": true,
+        "maxAbsoluteError": 0.06022834777832031,
+        "meanAbsoluteError": 0.0018646118696779013
+      },
+      "volume": {
+        "agreement": 1.0,
+        "disappearingStructures": [],
+        "eligibleStructures": 0,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": null,
+        "passed": true,
+        "preprocessedShape": [
+          120,
+          200,
+          200
+        ],
+        "seconds": {
+          "mlx": 24.839227124932222,
+          "pytorch": 9.116682457970455
+        },
+        "shape": [
+          40,
+          50,
+          50
+        ],
+        "structures": {}
+      },
+      "weightsSHA256": "6ded4ac9093749f3d9ac596455f39af2d050cb904265f6ceeffdaef8226bc92c"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "c4266ba5675ee5361da3c2eb084efea2ed178aba3f72fe1568de17a1483235bf",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch MPS, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      8,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      40,
+      50,
+      50
+    ],
+    "volumeCropStartDHW": [
+      36,
+      25,
+      36
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "headneck_muscles"
+    }
+  ]
+}

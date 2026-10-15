@@ -1,0 +1,106 @@
+{
+  "candidate": {
+    "activations": "float32",
+    "backend": "Python MLX (tools/mlx_plain_unet.py)",
+    "weights": "float16"
+  },
+  "clinicalValidation": false,
+  "configuration": "3d_fullres",
+  "dataset": 315,
+  "datasetName": "Dataset315_thoraxCT",
+  "dtype": "float16",
+  "folds": [
+    {
+      "fold": 0,
+      "patch": {
+        "argmaxAgreement": 0.9999980926513672,
+        "finite": true,
+        "maxAbsoluteError": 0.019443988800048828,
+        "meanAbsoluteError": 0.0017764285439625382
+      },
+      "volume": {
+        "agreement": 0.999859375,
+        "disappearingStructures": [],
+        "eligibleStructures": 2,
+        "gates": {
+          "agreement": 0.995,
+          "dice": 0.99
+        },
+        "minimumEligibleDice": 0.9994571985056994,
+        "passed": true,
+        "preprocessedShape": [
+          160,
+          160,
+          160
+        ],
+        "seconds": {
+          "mlx": 140.9951879590517,
+          "pytorch": 389.22872108302545
+        },
+        "shape": [
+          80,
+          80,
+          80
+        ],
+        "structures": {
+          "lung": {
+            "candidateVoxels": 60947,
+            "dice": 0.999532284666322,
+            "referenceVoxels": 60922
+          },
+          "pleural effusion": {
+            "candidateVoxels": 15662,
+            "dice": 0.9994571985056994,
+            "referenceVoxels": 15657
+          }
+        }
+      },
+      "weightsSHA256": "4899f264ab52ca075227ae9ac5ce0b079c74eebeb7cd06fd0ffdf03737c49528"
+    }
+  ],
+  "format": "ts-mlx-bundle-equivalence-v1",
+  "manifestSHA256": "3f62674cf62c86c99a351ad53945ee7fdbd52bf3b9109db9ee22c65f72e1139c",
+  "passed": true,
+  "reference": {
+    "backend": "PyTorch CPU, nnunetv2 predictor",
+    "threads": 4,
+    "torchVersion": "2.13.0",
+    "tta": false
+  },
+  "scope": "Converted weights against the official checkpoints, on public CT. Not a clinical validation.",
+  "sourceCT": {
+    "file": "example_ct.nii.gz",
+    "patchStartDHW": [
+      0,
+      0,
+      0
+    ],
+    "sha256": "dbd3ae6d614d1d7ef3a46925c30c70038ed52da6b37fdd6afdc7b9b71387e3e1",
+    "shapeDHW": [
+      112,
+      101,
+      122
+    ],
+    "spacingDHW": [
+      3.0,
+      3.0,
+      3.0
+    ],
+    "volumeCropShapeDHW": [
+      80,
+      80,
+      80
+    ],
+    "volumeCropStartDHW": [
+      16,
+      10,
+      21
+    ]
+  },
+  "tasks": [
+    {
+      "profile": "standard",
+      "task": "pleural_pericard_effusion"
+    }
+  ]
+}
