@@ -9,7 +9,7 @@ final class CompactGaussianReferenceTests: XCTestCase {
         }
         let url = URL(fileURLWithPath: path).appendingPathComponent("full-volume-reference/gaussian.f16")
         let bytes = try Data(contentsOf: url)
-        let expected = bytes.withUnsafeBytes { Array($0.bindMemory(to: Float16.self)).map(Float.init) }
+        let expected = bytes.withUnsafeBytes { Array($0.bindMemory(to: UInt16.self)).map(HalfPrecision.value) }
         let actual = CompactSlidingWindow.gaussian(try VolumeDimensions([128, 112, 112]))
         XCTAssertEqual(actual.count, expected.count)
         var different = 0

@@ -148,9 +148,9 @@ public actor DiskScoreAccumulator {
 
     private func read(offset: Int, count: Int) throws -> [Float] {
         if precision == .referenceFloat16 {
-            var half = [Float16](repeating: 0, count: count)
+            var half = [UInt16](repeating: 0, count: count)
             try half.withUnsafeMutableBytes { try readBytes($0, offset: offset) }
-            return half.map(Float.init)
+            return half.map(HalfPrecision.value)
         }
         var result = [Float](repeating: 0, count: count)
         try result.withUnsafeMutableBytes { try readBytes($0, offset: offset) }
@@ -169,7 +169,7 @@ public actor DiskScoreAccumulator {
 
     private func write(_ values: [Float], offset: Int) throws {
         if precision == .referenceFloat16 {
-            let half = values.map(Float16.init)
+            let half = values.map { HalfPrecision.bits(Double($0)) }
             try half.withUnsafeBytes { try writeBytes($0, offset: offset) }
         } else {
             try values.withUnsafeBytes { try writeBytes($0, offset: offset) }

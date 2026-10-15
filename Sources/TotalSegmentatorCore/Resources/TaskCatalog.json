@@ -1,0 +1,3878 @@
+{
+ "format": "isis-totalsegmentator-task-catalog-v1",
+ "upstream": {
+  "repository": "https://github.com/wasserth/TotalSegmentator",
+  "commit": "d75c48db3b677181976fc548f9ef0c6344ac9867",
+  "describe": "v3.0.0-8-gd75c48d",
+  "version": "2.18.0",
+  "sources": {
+   "setup.py": "05212244280e077e33de46862756b4711b3a11682524bc240b4c71d26dcffa6f",
+   "totalsegmentator/map_tasks_config.py": "e85b7e1d96484ebbaadadbe44a7436e7537157f701c85070188a39d798227478",
+   "totalsegmentator/map_to_binary.py": "ee19259dacd4d52d424849b8bac44a5a5d41c895426bf7c048c69203a1a3777d",
+   "totalsegmentator/registry.py": "db13227dab61e556fbb4f10c73b502f4862a1b45e0099322480754dd20c406a1",
+   "totalsegmentator/python_api.py": "75369b5a1aec14bfb1e0cd6cf315b46bbed594543cac491bc0e6f31c71ead318",
+   "totalsegmentator/nnunet.py": "f358c201da36620faa1266cfd9c09df7294c628d671a569dd12d7e3323e92680",
+   "totalsegmentator/libs.py": "89981fc6bfc8f18e720ba093a13ca0968216916f7ef4bb1553860c010f668248"
+  }
+ },
+ "datasets": {
+  "8": {
+   "folder": "Dataset008_HepaticVessel",
+   "release": "v2.4.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.4.0-weights/Dataset008_HepaticVessel.zip"
+  },
+  "113": {
+   "folder": "Dataset113_ToothFairy3",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset113_ToothFairy3.zip"
+  },
+  "115": {
+   "folder": "Dataset115_mandible",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset115_mandible.zip"
+  },
+  "117": {
+   "folder": "Dataset117_lung_airways_arteries_veins_282subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset117_lung_airways_arteries_veins_282subj.zip"
+  },
+  "150": {
+   "folder": "Dataset150_icb_v0",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset150_icb_v0.zip"
+  },
+  "258": {
+   "folder": "Dataset258_lung_vessels_248subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset258_lung_vessels_248subj.zip"
+  },
+  "260": {
+   "folder": "Dataset260_hip_implant_71subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset260_hip_implant_71subj.zip"
+  },
+  "291": {
+   "folder": "Dataset291_TotalSegmentator_part1_organs_1559subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset291_TotalSegmentator_part1_organs_1559subj.zip"
+  },
+  "292": {
+   "folder": "Dataset292_TotalSegmentator_part2_vertebrae_1532subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset292_TotalSegmentator_part2_vertebrae_1532subj.zip"
+  },
+  "293": {
+   "folder": "Dataset293_TotalSegmentator_part3_cardiac_1559subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset293_TotalSegmentator_part3_cardiac_1559subj.zip"
+  },
+  "294": {
+   "folder": "Dataset294_TotalSegmentator_part4_muscles_1559subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset294_TotalSegmentator_part4_muscles_1559subj.zip"
+  },
+  "295": {
+   "folder": "Dataset295_TotalSegmentator_part5_ribs_1559subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset295_TotalSegmentator_part5_ribs_1559subj.zip"
+  },
+  "297": {
+   "folder": "Dataset297_TotalSegmentator_total_3mm_1559subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip"
+  },
+  "298": {
+   "folder": "Dataset298_TotalSegmentator_total_6mm_1559subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset298_TotalSegmentator_total_6mm_1559subj.zip"
+  },
+  "299": {
+   "folder": "Dataset299_body_1559subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset299_body_1559subj.zip"
+  },
+  "300": {
+   "folder": "Dataset300_body_6mm_1559subj",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset300_body_6mm_1559subj.zip"
+  },
+  "301": {
+   "folder": "Dataset301_heart_highres_1559subj",
+   "release": null,
+   "url": null
+  },
+  "303": {
+   "folder": "Dataset303_face_1559subj",
+   "release": null,
+   "url": null
+  },
+  "304": {
+   "folder": "Dataset304_appendicular_bones_ext_1559subj",
+   "release": null,
+   "url": null
+  },
+  "305": {
+   "folder": "Dataset305_vertebrae_discs_1559subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset305_vertebrae_discs_1559subj.zip"
+  },
+  "315": {
+   "folder": "Dataset315_thoraxCT",
+   "release": "v2.0.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset315_thoraxCT.zip"
+  },
+  "343": {
+   "folder": "Dataset343_mediastinum_1786subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset343_mediastinum_1786subj.zip"
+  },
+  "351": {
+   "folder": "Dataset351_oculomotor_muscles_18subj",
+   "release": "v2.4.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.4.0-weights/Dataset351_oculomotor_muscles_18subj.zip"
+  },
+  "409": {
+   "folder": "Dataset409_neuro_550subj",
+   "release": null,
+   "url": null
+  },
+  "481": {
+   "folder": "Dataset481_tissue_1559subj",
+   "release": null,
+   "url": null
+  },
+  "485": {
+   "folder": "Dataset485_tissue_4types_1559subj",
+   "release": null,
+   "url": null
+  },
+  "507": {
+   "folder": "Dataset507_coronary_arteries_cm_nativ_400subj",
+   "release": null,
+   "url": null
+  },
+  "509": {
+   "folder": "Dataset509_coronary_arteries_cm_nativ_400subj_SKELETON",
+   "release": null,
+   "url": null
+  },
+  "514": {
+   "folder": "Dataset514_annulus_pulmonary_70subj",
+   "release": null,
+   "url": null
+  },
+  "527": {
+   "folder": "Dataset527_breasts_1559subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset527_breasts_1559subj.zip"
+  },
+  "552": {
+   "folder": "Dataset552_ventricle_parts_38subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset552_ventricle_parts_38subj.zip"
+  },
+  "570": {
+   "folder": "Dataset570_ct_liver_segments",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset570_ct_liver_segments.zip"
+  },
+  "576": {
+   "folder": "Dataset576_mri_liver_segments_120subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset576_mri_liver_segments_120subj.zip"
+  },
+  "589": {
+   "folder": "Dataset589_ct_mri_liver_lesions_750subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset589_ct_mri_liver_lesions_750subj.zip"
+  },
+  "591": {
+   "folder": "Dataset591_ct_liver_lesions_842subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset591_ct_liver_lesions_842subj.zip"
+  },
+  "597": {
+   "folder": "Dataset597_mri_body_139subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset597_mri_body_139subj.zip"
+  },
+  "598": {
+   "folder": "Dataset598_mri_body_6mm_139subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset598_mri_body_6mm_139subj.zip"
+  },
+  "710": {
+   "folder": "Dataset710_renal_arteries_127subj",
+   "release": null,
+   "url": null
+  },
+  "713": {
+   "folder": "Dataset713_annulus_proper_48subj",
+   "release": null,
+   "url": null
+  },
+  "716": {
+   "folder": "Dataset716_aorta_true_false_lumen_171subj",
+   "release": null,
+   "url": null
+  },
+  "756": {
+   "folder": "Dataset756_mri_vertebrae_1076subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset756_mri_vertebrae_1076subj.zip"
+  },
+  "775": {
+   "folder": "Dataset775_head_glands_cavities_492subj",
+   "release": "v2.3.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset775_head_glands_cavities_492subj.zip"
+  },
+  "776": {
+   "folder": "Dataset776_headneck_bones_vessels_492subj",
+   "release": "v2.3.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset776_headneck_bones_vessels_492subj.zip"
+  },
+  "777": {
+   "folder": "Dataset777_head_muscles_492subj",
+   "release": "v2.3.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset777_head_muscles_492subj.zip"
+  },
+  "778": {
+   "folder": "Dataset778_headneck_muscles_part1_492subj",
+   "release": "v2.3.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset778_headneck_muscles_part1_492subj.zip"
+  },
+  "779": {
+   "folder": "Dataset779_headneck_muscles_part2_492subj",
+   "release": "v2.3.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.3.0-weights/Dataset779_headneck_muscles_part2_492subj.zip"
+  },
+  "789": {
+   "folder": "Dataset789_kidney_cyst_501subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset789_kidney_cyst_501subj.zip"
+  },
+  "803": {
+   "folder": "Dataset803_TotalSegmentator_vertebrae_inner_1559subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset803_TotalSegmentator_vertebrae_inner_1559subj.zip"
+  },
+  "850": {
+   "folder": "Dataset850_TotalSegMRI_part1_organs_1088subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset850_TotalSegMRI_part1_organs_1088subj.zip"
+  },
+  "851": {
+   "folder": "Dataset851_TotalSegMRI_part2_muscles_1088subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset851_TotalSegMRI_part2_muscles_1088subj.zip"
+  },
+  "852": {
+   "folder": "Dataset852_TotalSegMRI_total_3mm_1088subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset852_TotalSegMRI_total_3mm_1088subj.zip"
+  },
+  "853": {
+   "folder": "Dataset853_TotalSegMRI_total_6mm_1088subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset853_TotalSegMRI_total_6mm_1088subj.zip"
+  },
+  "855": {
+   "folder": "Dataset855_TotalSegMRI_appendicular_bones_1088subj",
+   "release": null,
+   "url": null
+  },
+  "856": {
+   "folder": "Dataset856_TotalSegMRI_face_1088subj",
+   "release": null,
+   "url": null
+  },
+  "857": {
+   "folder": "Dataset857_TotalSegMRI_thigh_shoulder_1088subj",
+   "release": null,
+   "url": null
+  },
+  "913": {
+   "folder": "Dataset913_lung_nodules",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset913_lung_nodules.zip"
+  },
+  "920": {
+   "folder": "Dataset920_aortic_sinuses_cm_nativ_400subj",
+   "release": null,
+   "url": null
+  },
+  "925": {
+   "folder": "Dataset925_MRI_tissue_subset_903subj",
+   "release": null,
+   "url": null
+  },
+  "952": {
+   "folder": "Dataset952_abdominal_muscles_167subj",
+   "release": "v2.5.0-weights",
+   "url": "https://github.com/wasserth/TotalSegmentator/releases/download/v2.5.0-weights/Dataset952_abdominal_muscles_167subj.zip"
+  }
+ },
+ "tasks": [
+  {
+   "task": "total",
+   "displayName": "Total (multi-organ)",
+   "group": "Whole Body",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "spleen",
+    "2": "kidney_right",
+    "3": "kidney_left",
+    "4": "gallbladder",
+    "5": "liver",
+    "6": "stomach",
+    "7": "pancreas",
+    "8": "adrenal_gland_right",
+    "9": "adrenal_gland_left",
+    "10": "lung_upper_lobe_left",
+    "11": "lung_lower_lobe_left",
+    "12": "lung_upper_lobe_right",
+    "13": "lung_middle_lobe_right",
+    "14": "lung_lower_lobe_right",
+    "15": "esophagus",
+    "16": "trachea",
+    "17": "thyroid_gland",
+    "18": "small_bowel",
+    "19": "duodenum",
+    "20": "colon",
+    "21": "urinary_bladder",
+    "22": "prostate",
+    "23": "kidney_cyst_left",
+    "24": "kidney_cyst_right",
+    "25": "sacrum",
+    "26": "vertebrae_S1",
+    "27": "vertebrae_L5",
+    "28": "vertebrae_L4",
+    "29": "vertebrae_L3",
+    "30": "vertebrae_L2",
+    "31": "vertebrae_L1",
+    "32": "vertebrae_T12",
+    "33": "vertebrae_T11",
+    "34": "vertebrae_T10",
+    "35": "vertebrae_T9",
+    "36": "vertebrae_T8",
+    "37": "vertebrae_T7",
+    "38": "vertebrae_T6",
+    "39": "vertebrae_T5",
+    "40": "vertebrae_T4",
+    "41": "vertebrae_T3",
+    "42": "vertebrae_T2",
+    "43": "vertebrae_T1",
+    "44": "vertebrae_C7",
+    "45": "vertebrae_C6",
+    "46": "vertebrae_C5",
+    "47": "vertebrae_C4",
+    "48": "vertebrae_C3",
+    "49": "vertebrae_C2",
+    "50": "vertebrae_C1",
+    "51": "heart",
+    "52": "aorta",
+    "53": "pulmonary_vein",
+    "54": "brachiocephalic_trunk",
+    "55": "subclavian_artery_right",
+    "56": "subclavian_artery_left",
+    "57": "common_carotid_artery_right",
+    "58": "common_carotid_artery_left",
+    "59": "brachiocephalic_vein_left",
+    "60": "brachiocephalic_vein_right",
+    "61": "atrial_appendage_left",
+    "62": "superior_vena_cava",
+    "63": "inferior_vena_cava",
+    "64": "portal_vein_and_splenic_vein",
+    "65": "iliac_artery_left",
+    "66": "iliac_artery_right",
+    "67": "iliac_vena_left",
+    "68": "iliac_vena_right",
+    "69": "humerus_left",
+    "70": "humerus_right",
+    "71": "scapula_left",
+    "72": "scapula_right",
+    "73": "clavicula_left",
+    "74": "clavicula_right",
+    "75": "femur_left",
+    "76": "femur_right",
+    "77": "hip_left",
+    "78": "hip_right",
+    "79": "spinal_cord",
+    "80": "gluteus_maximus_left",
+    "81": "gluteus_maximus_right",
+    "82": "gluteus_medius_left",
+    "83": "gluteus_medius_right",
+    "84": "gluteus_minimus_left",
+    "85": "gluteus_minimus_right",
+    "86": "autochthon_left",
+    "87": "autochthon_right",
+    "88": "iliopsoas_left",
+    "89": "iliopsoas_right",
+    "90": "brain",
+    "91": "skull",
+    "92": "rib_left_1",
+    "93": "rib_left_2",
+    "94": "rib_left_3",
+    "95": "rib_left_4",
+    "96": "rib_left_5",
+    "97": "rib_left_6",
+    "98": "rib_left_7",
+    "99": "rib_left_8",
+    "100": "rib_left_9",
+    "101": "rib_left_10",
+    "102": "rib_left_11",
+    "103": "rib_left_12",
+    "104": "rib_right_1",
+    "105": "rib_right_2",
+    "106": "rib_right_3",
+    "107": "rib_right_4",
+    "108": "rib_right_5",
+    "109": "rib_right_6",
+    "110": "rib_right_7",
+    "111": "rib_right_8",
+    "112": "rib_right_9",
+    "113": "rib_right_10",
+    "114": "rib_right_11",
+    "115": "rib_right_12",
+    "116": "sternum",
+    "117": "costal_cartilages"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      291,
+      292,
+      293,
+      294,
+      295
+     ],
+     "trainer": "nnUNetTrainerNoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.8,
+     "upstreamStep": 0.8,
+     "parts": [
+      {
+       "dataset": 291,
+       "name": "class_map_part_organs",
+       "labels": {
+        "1": "spleen",
+        "2": "kidney_right",
+        "3": "kidney_left",
+        "4": "gallbladder",
+        "5": "liver",
+        "6": "stomach",
+        "7": "pancreas",
+        "8": "adrenal_gland_right",
+        "9": "adrenal_gland_left",
+        "10": "lung_upper_lobe_left",
+        "11": "lung_lower_lobe_left",
+        "12": "lung_upper_lobe_right",
+        "13": "lung_middle_lobe_right",
+        "14": "lung_lower_lobe_right",
+        "15": "esophagus",
+        "16": "trachea",
+        "17": "thyroid_gland",
+        "18": "small_bowel",
+        "19": "duodenum",
+        "20": "colon",
+        "21": "urinary_bladder",
+        "22": "prostate",
+        "23": "kidney_cyst_left",
+        "24": "kidney_cyst_right"
+       }
+      },
+      {
+       "dataset": 292,
+       "name": "class_map_part_vertebrae",
+       "labels": {
+        "1": "sacrum",
+        "2": "vertebrae_S1",
+        "3": "vertebrae_L5",
+        "4": "vertebrae_L4",
+        "5": "vertebrae_L3",
+        "6": "vertebrae_L2",
+        "7": "vertebrae_L1",
+        "8": "vertebrae_T12",
+        "9": "vertebrae_T11",
+        "10": "vertebrae_T10",
+        "11": "vertebrae_T9",
+        "12": "vertebrae_T8",
+        "13": "vertebrae_T7",
+        "14": "vertebrae_T6",
+        "15": "vertebrae_T5",
+        "16": "vertebrae_T4",
+        "17": "vertebrae_T3",
+        "18": "vertebrae_T2",
+        "19": "vertebrae_T1",
+        "20": "vertebrae_C7",
+        "21": "vertebrae_C6",
+        "22": "vertebrae_C5",
+        "23": "vertebrae_C4",
+        "24": "vertebrae_C3",
+        "25": "vertebrae_C2",
+        "26": "vertebrae_C1"
+       }
+      },
+      {
+       "dataset": 293,
+       "name": "class_map_part_cardiac",
+       "labels": {
+        "1": "heart",
+        "2": "aorta",
+        "3": "pulmonary_vein",
+        "4": "brachiocephalic_trunk",
+        "5": "subclavian_artery_right",
+        "6": "subclavian_artery_left",
+        "7": "common_carotid_artery_right",
+        "8": "common_carotid_artery_left",
+        "9": "brachiocephalic_vein_left",
+        "10": "brachiocephalic_vein_right",
+        "11": "atrial_appendage_left",
+        "12": "superior_vena_cava",
+        "13": "inferior_vena_cava",
+        "14": "portal_vein_and_splenic_vein",
+        "15": "iliac_artery_left",
+        "16": "iliac_artery_right",
+        "17": "iliac_vena_left",
+        "18": "iliac_vena_right"
+       }
+      },
+      {
+       "dataset": 294,
+       "name": "class_map_part_muscles",
+       "labels": {
+        "1": "humerus_left",
+        "2": "humerus_right",
+        "3": "scapula_left",
+        "4": "scapula_right",
+        "5": "clavicula_left",
+        "6": "clavicula_right",
+        "7": "femur_left",
+        "8": "femur_right",
+        "9": "hip_left",
+        "10": "hip_right",
+        "11": "spinal_cord",
+        "12": "gluteus_maximus_left",
+        "13": "gluteus_maximus_right",
+        "14": "gluteus_medius_left",
+        "15": "gluteus_medius_right",
+        "16": "gluteus_minimus_left",
+        "17": "gluteus_minimus_right",
+        "18": "autochthon_left",
+        "19": "autochthon_right",
+        "20": "iliopsoas_left",
+        "21": "iliopsoas_right",
+        "22": "brain",
+        "23": "skull"
+       }
+      },
+      {
+       "dataset": 295,
+       "name": "class_map_part_ribs",
+       "labels": {
+        "1": "rib_left_1",
+        "2": "rib_left_2",
+        "3": "rib_left_3",
+        "4": "rib_left_4",
+        "5": "rib_left_5",
+        "6": "rib_left_6",
+        "7": "rib_left_7",
+        "8": "rib_left_8",
+        "9": "rib_left_9",
+        "10": "rib_left_10",
+        "11": "rib_left_11",
+        "12": "rib_left_12",
+        "13": "rib_right_1",
+        "14": "rib_right_2",
+        "15": "rib_right_3",
+        "16": "rib_right_4",
+        "17": "rib_right_5",
+        "18": "rib_right_6",
+        "19": "rib_right_7",
+        "20": "rib_right_8",
+        "21": "rib_right_9",
+        "22": "rib_right_10",
+        "23": "rib_right_11",
+        "24": "rib_right_12",
+        "25": "sternum",
+        "26": "costal_cartilages"
+       }
+      }
+     ]
+    },
+    "fast": {
+     "datasets": [
+      297
+     ],
+     "trainer": "nnUNetTrainer_4000epochs_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.8
+    },
+    "fastest": {
+     "datasets": [
+      298
+     ],
+     "trainer": "nnUNetTrainer_4000epochs_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.8,
+     "unsupportedReason": "The FP16 6 mm model is not equivalent to upstream: minimum Dice 0.62 on a whole-body CT at upstream's 0.8 window step and 0.92 at the same 0.5 step, where the FP32 model matches exactly. It would need an FP32 bundle."
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "total_v3",
+   "displayName": "Total v3 (multi-organ)",
+   "group": "Whole Body",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "excluded",
+    "reason": "Weights 831-837 were published on 2026-09-07 and are not in the upstream README yet; the decision is deferred."
+   },
+   "labels": {
+    "1": "spleen",
+    "2": "kidney_right",
+    "3": "kidney_left",
+    "4": "gallbladder",
+    "5": "liver",
+    "6": "stomach",
+    "7": "pancreas",
+    "8": "adrenal_gland_right",
+    "9": "adrenal_gland_left",
+    "10": "lung_upper_lobe_left",
+    "11": "lung_lower_lobe_left",
+    "12": "lung_upper_lobe_right",
+    "13": "lung_middle_lobe_right",
+    "14": "lung_lower_lobe_right",
+    "15": "esophagus",
+    "16": "trachea",
+    "17": "thyroid_gland",
+    "18": "small_bowel",
+    "19": "duodenum",
+    "20": "colon",
+    "21": "urinary_bladder",
+    "22": "prostate",
+    "23": "kidney_cyst_left",
+    "24": "kidney_cyst_right",
+    "25": "sacrum",
+    "26": "vertebrae_L6",
+    "27": "vertebrae_L5",
+    "28": "vertebrae_L4",
+    "29": "vertebrae_L3",
+    "30": "vertebrae_L2",
+    "31": "vertebrae_L1",
+    "32": "vertebrae_T12",
+    "33": "vertebrae_T11",
+    "34": "vertebrae_T10",
+    "35": "vertebrae_T9",
+    "36": "vertebrae_T8",
+    "37": "vertebrae_T7",
+    "38": "vertebrae_T6",
+    "39": "vertebrae_T5",
+    "40": "vertebrae_T4",
+    "41": "vertebrae_T3",
+    "42": "vertebrae_T2",
+    "43": "vertebrae_T1",
+    "44": "vertebrae_C7",
+    "45": "vertebrae_C6",
+    "46": "vertebrae_C5",
+    "47": "vertebrae_C4",
+    "48": "vertebrae_C3",
+    "49": "vertebrae_C2",
+    "50": "vertebrae_C1",
+    "51": "heart",
+    "52": "aorta",
+    "53": "pulmonary_vein",
+    "54": "brachiocephalic_trunk",
+    "55": "subclavian_artery_right",
+    "56": "subclavian_artery_left",
+    "57": "common_carotid_artery_right",
+    "58": "common_carotid_artery_left",
+    "59": "brachiocephalic_vein_left",
+    "60": "brachiocephalic_vein_right",
+    "61": "atrial_appendage_left",
+    "62": "superior_vena_cava",
+    "63": "inferior_vena_cava",
+    "64": "portal_vein_and_splenic_vein",
+    "65": "iliac_artery_left",
+    "66": "iliac_artery_right",
+    "67": "iliac_vena_left",
+    "68": "iliac_vena_right",
+    "69": "humerus_left",
+    "70": "humerus_right",
+    "71": "scapula_left",
+    "72": "scapula_right",
+    "73": "clavicula_left",
+    "74": "clavicula_right",
+    "75": "femur_left",
+    "76": "femur_right",
+    "77": "hip_left",
+    "78": "hip_right",
+    "79": "spinal_cord",
+    "80": "gluteus_maximus_left",
+    "81": "gluteus_maximus_right",
+    "82": "gluteus_medius_left",
+    "83": "gluteus_medius_right",
+    "84": "gluteus_minimus_left",
+    "85": "gluteus_minimus_right",
+    "86": "autochthon_left",
+    "87": "autochthon_right",
+    "88": "iliopsoas_left",
+    "89": "iliopsoas_right",
+    "90": "brain",
+    "91": "skull",
+    "92": "rib_left_1",
+    "93": "rib_left_2",
+    "94": "rib_left_3",
+    "95": "rib_left_4",
+    "96": "rib_left_5",
+    "97": "rib_left_6",
+    "98": "rib_left_7",
+    "99": "rib_left_8",
+    "100": "rib_left_9",
+    "101": "rib_left_10",
+    "102": "rib_left_11",
+    "103": "rib_left_12",
+    "104": "rib_right_1",
+    "105": "rib_right_2",
+    "106": "rib_right_3",
+    "107": "rib_right_4",
+    "108": "rib_right_5",
+    "109": "rib_right_6",
+    "110": "rib_right_7",
+    "111": "rib_right_8",
+    "112": "rib_right_9",
+    "113": "rib_right_10",
+    "114": "rib_right_11",
+    "115": "rib_right_12",
+    "116": "sternum",
+    "117": "costal_cartilages"
+   }
+  },
+  {
+   "task": "body",
+   "displayName": "Body",
+   "group": "Whole Body",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "body_trunc",
+    "2": "body_extremities"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      299
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    },
+    "fast": {
+     "datasets": [
+      300
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {
+    "keepLargestBlob": [
+     "body_trunc"
+    ],
+    "removeSmallBlobs": [
+     {
+      "labels": [
+       "body_extremities"
+      ],
+      "minimumCubicMillimeters": 50000
+     }
+    ]
+   }
+  },
+  {
+   "task": "body_mr",
+   "displayName": "Body MR",
+   "group": "Whole Body",
+   "modality": "MR",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "body_trunc",
+    "2": "body_extremities"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      597
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    },
+    "fast": {
+     "datasets": [
+      598
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "vertebrae_mr",
+   "displayName": "Vertebrae MR",
+   "group": "Musculoskeletal",
+   "modality": "MR",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "sacrum",
+    "2": "vertebrae_L5",
+    "3": "vertebrae_L4",
+    "4": "vertebrae_L3",
+    "5": "vertebrae_L2",
+    "6": "vertebrae_L1",
+    "7": "vertebrae_T12",
+    "8": "vertebrae_T11",
+    "9": "vertebrae_T10",
+    "10": "vertebrae_T9",
+    "11": "vertebrae_T8",
+    "12": "vertebrae_T7",
+    "13": "vertebrae_T6",
+    "14": "vertebrae_T5",
+    "15": "vertebrae_T4",
+    "16": "vertebrae_T3",
+    "17": "vertebrae_T2",
+    "18": "vertebrae_T1",
+    "19": "vertebrae_C7",
+    "20": "vertebrae_C6",
+    "21": "vertebrae_C5",
+    "22": "vertebrae_C4",
+    "23": "vertebrae_C3",
+    "24": "vertebrae_C2",
+    "25": "vertebrae_C1"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      756
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "lung_vessels",
+   "displayName": "Lung Vessels",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "lung_airways",
+    "2": "lung_airways_wall",
+    "3": "lung_arteries",
+    "4": "lung_veins"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      117
+     ],
+     "trainer": "nnUNetTrainerSkeletonRecall",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.703125,
+      0.703125,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "lung_upper_lobe_left",
+     "lung_lower_lobe_left",
+     "lung_upper_lobe_right",
+     "lung_middle_lobe_right",
+     "lung_lower_lobe_right"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "differsFromUpstream": false,
+    "configuredMarginMillimeters": [
+     3,
+     3,
+     3
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "lung_vessels_LEGACY",
+   "displayName": "Lung Vessels (legacy)",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "lung_vessels",
+    "2": "lung_trachea_bronchia"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      258
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": null,
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "lung_upper_lobe_left",
+     "lung_lower_lobe_left",
+     "lung_upper_lobe_right",
+     "lung_middle_lobe_right",
+     "lung_lower_lobe_right"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     3,
+     3,
+     3
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "cerebral_bleed",
+   "displayName": "Cerebral Bleed",
+   "group": "Neuro and Head/Neck",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "intracerebral_hemorrhage"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      150
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": null,
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "brain"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     3,
+     3,
+     3
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "hip_implant",
+   "displayName": "Hip Implant",
+   "group": "Musculoskeletal",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "hip_implant"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      260
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": null,
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "femur_left",
+     "femur_right",
+     "hip_left",
+     "hip_right"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     3,
+     3,
+     3
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "coronary_arteries",
+   "displayName": "Coronary Arteries",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "coronary_arteries"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      509
+     ],
+     "trainer": "nnUNetTrainerSkeletonRecall",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "heart"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     20,
+     20,
+     20
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "coronary_arteries_LEGACY",
+   "displayName": "Coronary Arteries (legacy)",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "coronary_arteries"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      507
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "heart"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     20,
+     20,
+     20
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "pleural_pericard_effusion",
+   "displayName": "Pleural/Pericardial Effusion",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "lung_pleural",
+    "2": "pleural_effusion",
+    "3": "pericardial_effusion"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      315
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": "all",
+     "resample": null,
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "lung_upper_lobe_left",
+     "lung_lower_lobe_left",
+     "lung_upper_lobe_right",
+     "lung_middle_lobe_right",
+     "lung_lower_lobe_right"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     50,
+     50,
+     50
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "test",
+   "displayName": "Test",
+   "group": "Other Focused Tasks",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "excluded",
+    "reason": "Internal upstream test task."
+   },
+   "labels": {
+    "1": "carpal"
+   }
+  },
+  {
+   "task": "appendicular_bones",
+   "displayName": "Appendicular Bones",
+   "group": "Musculoskeletal",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "patella",
+    "2": "tibia",
+    "3": "fibula",
+    "4": "tarsal",
+    "5": "metatarsal",
+    "6": "phalanges_feet",
+    "7": "ulna",
+    "8": "radius",
+    "9": "carpal",
+    "10": "metacarpal",
+    "11": "phalanges_hand"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      304
+     ],
+     "trainer": "nnUNetTrainerNoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {
+    "removeAuxiliaryLabels": {
+     "12": "humerus",
+     "13": "femur",
+     "14": "liver",
+     "15": "spleen"
+    }
+   }
+  },
+  {
+   "task": "appendicular_bones_mr",
+   "displayName": "Appendicular Bones MR",
+   "group": "Musculoskeletal",
+   "modality": "MR",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "patella",
+    "2": "tibia",
+    "3": "fibula",
+    "4": "tarsal",
+    "5": "metatarsal",
+    "6": "phalanges_feet",
+    "7": "ulna",
+    "8": "radius"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      855
+     ],
+     "trainer": "nnUNetTrainer_2000epochs_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "tissue_types",
+   "displayName": "Tissue Types",
+   "group": "Tissue and Body Composition",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "subcutaneous_fat",
+    "2": "torso_fat",
+    "3": "skeletal_muscle"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      481
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "heartchambers_highres",
+   "displayName": "Heart Chambers Highres",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "heart_myocardium",
+    "2": "heart_atrium_left",
+    "3": "heart_ventricle_left",
+    "4": "heart_atrium_right",
+    "5": "heart_ventricle_right",
+    "6": "aorta",
+    "7": "pulmonary_artery"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      301
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": null,
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "heart"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "differsFromUpstream": false,
+    "configuredMarginMillimeters": [
+     5,
+     5,
+     5
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {
+    "removeOutside": {
+     "labels": [
+      "heart",
+      "aorta",
+      "inferior_vena_cava"
+     ],
+     "dilationMillimeters": 10
+    }
+   }
+  },
+  {
+   "task": "face",
+   "displayName": "Face",
+   "group": "Neuro and Head/Neck",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "face"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      303
+     ],
+     "trainer": "nnUNetTrainerNoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "vertebrae_body",
+   "displayName": "Vertebrae Body",
+   "group": "Musculoskeletal",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "vertebrae_body",
+    "2": "intervertebral_discs"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      305
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "vertebrae_pp",
+   "displayName": "Vertebrae PP",
+   "group": "Musculoskeletal",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "vertebrae_C1",
+    "2": "vertebrae_C2",
+    "3": "vertebrae_C3",
+    "4": "vertebrae_C4",
+    "5": "vertebrae_C5",
+    "6": "vertebrae_C6",
+    "7": "vertebrae_C7",
+    "8": "vertebrae_T1",
+    "9": "vertebrae_T2",
+    "10": "vertebrae_T3",
+    "11": "vertebrae_T4",
+    "12": "vertebrae_T5",
+    "13": "vertebrae_T6",
+    "14": "vertebrae_T7",
+    "15": "vertebrae_T8",
+    "16": "vertebrae_T9",
+    "17": "vertebrae_T10",
+    "18": "vertebrae_T11",
+    "19": "vertebrae_T12",
+    "20": "vertebrae_L1",
+    "21": "vertebrae_L2",
+    "22": "vertebrae_L3",
+    "23": "vertebrae_L4",
+    "24": "vertebrae_L5"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      803
+     ],
+     "trainer": "nnUNetTrainerNoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {
+    "vertebraePostprocessing": true
+   }
+  },
+  {
+   "task": "vertebrae_pp_refined",
+   "displayName": "Vertebrae PP Refined",
+   "group": "Musculoskeletal",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "vertebrae_C1",
+    "2": "vertebrae_C2",
+    "3": "vertebrae_C3",
+    "4": "vertebrae_C4",
+    "5": "vertebrae_C5",
+    "6": "vertebrae_C6",
+    "7": "vertebrae_C7",
+    "8": "vertebrae_T1",
+    "9": "vertebrae_T2",
+    "10": "vertebrae_T3",
+    "11": "vertebrae_T4",
+    "12": "vertebrae_T5",
+    "13": "vertebrae_T6",
+    "14": "vertebrae_T7",
+    "15": "vertebrae_T8",
+    "16": "vertebrae_T9",
+    "17": "vertebrae_T10",
+    "18": "vertebrae_T11",
+    "19": "vertebrae_T12",
+    "20": "vertebrae_L1",
+    "21": "vertebrae_L2",
+    "22": "vertebrae_L3",
+    "23": "vertebrae_L4",
+    "24": "vertebrae_L5"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      803
+     ],
+     "trainer": "nnUNetTrainerNoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {
+    "vertebraePostprocessing": true,
+    "vertebraeBodyRefinement": {
+     "task": "vertebrae_body",
+     "dataset": 305
+    }
+   }
+  },
+  {
+   "task": "total_mr",
+   "displayName": "Total MR",
+   "group": "Whole Body",
+   "modality": "MR",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "spleen",
+    "2": "kidney_right",
+    "3": "kidney_left",
+    "4": "gallbladder",
+    "5": "liver",
+    "6": "stomach",
+    "7": "pancreas",
+    "8": "adrenal_gland_right",
+    "9": "adrenal_gland_left",
+    "10": "lung_left",
+    "11": "lung_right",
+    "12": "esophagus",
+    "13": "small_bowel",
+    "14": "duodenum",
+    "15": "colon",
+    "16": "urinary_bladder",
+    "17": "prostate",
+    "18": "sacrum",
+    "19": "vertebrae",
+    "20": "intervertebral_discs",
+    "21": "spinal_cord",
+    "22": "heart",
+    "23": "aorta",
+    "24": "inferior_vena_cava",
+    "25": "portal_vein_and_splenic_vein",
+    "26": "iliac_artery_left",
+    "27": "iliac_artery_right",
+    "28": "iliac_vena_left",
+    "29": "iliac_vena_right",
+    "30": "humerus_left",
+    "31": "humerus_right",
+    "32": "scapula_left",
+    "33": "scapula_right",
+    "34": "clavicula_left",
+    "35": "clavicula_right",
+    "36": "femur_left",
+    "37": "femur_right",
+    "38": "hip_left",
+    "39": "hip_right",
+    "40": "gluteus_maximus_left",
+    "41": "gluteus_maximus_right",
+    "42": "gluteus_medius_left",
+    "43": "gluteus_medius_right",
+    "44": "gluteus_minimus_left",
+    "45": "gluteus_minimus_right",
+    "46": "autochthon_left",
+    "47": "autochthon_right",
+    "48": "iliopsoas_left",
+    "49": "iliopsoas_right",
+    "50": "brain"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      850,
+      851
+     ],
+     "trainer": "nnUNetTrainer_2000epochs_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.8,
+     "upstreamStep": 0.8,
+     "parts": [
+      {
+       "dataset": 850,
+       "name": "class_map_part_organs",
+       "labels": {
+        "1": "spleen",
+        "2": "kidney_right",
+        "3": "kidney_left",
+        "4": "gallbladder",
+        "5": "liver",
+        "6": "stomach",
+        "7": "pancreas",
+        "8": "adrenal_gland_right",
+        "9": "adrenal_gland_left",
+        "10": "lung_left",
+        "11": "lung_right",
+        "12": "esophagus",
+        "13": "small_bowel",
+        "14": "duodenum",
+        "15": "colon",
+        "16": "urinary_bladder",
+        "17": "prostate",
+        "18": "sacrum",
+        "19": "vertebrae",
+        "20": "intervertebral_discs",
+        "21": "spinal_cord",
+        "22": "heart",
+        "23": "aorta",
+        "24": "inferior_vena_cava",
+        "25": "portal_vein_and_splenic_vein",
+        "26": "iliac_artery_left",
+        "27": "iliac_artery_right",
+        "28": "iliac_vena_left",
+        "29": "iliac_vena_right"
+       }
+      },
+      {
+       "dataset": 851,
+       "name": "class_map_part_muscles",
+       "labels": {
+        "1": "humerus_left",
+        "2": "humerus_right",
+        "3": "scapula_left",
+        "4": "scapula_right",
+        "5": "clavicula_left",
+        "6": "clavicula_right",
+        "7": "femur_left",
+        "8": "femur_right",
+        "9": "hip_left",
+        "10": "hip_right",
+        "11": "gluteus_maximus_left",
+        "12": "gluteus_maximus_right",
+        "13": "gluteus_medius_left",
+        "14": "gluteus_medius_right",
+        "15": "gluteus_minimus_left",
+        "16": "gluteus_minimus_right",
+        "17": "autochthon_left",
+        "18": "autochthon_right",
+        "19": "iliopsoas_left",
+        "20": "iliopsoas_right",
+        "21": "brain"
+       }
+      }
+     ]
+    },
+    "fast": {
+     "datasets": [
+      852
+     ],
+     "trainer": "nnUNetTrainer_2000epochs_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      3.0,
+      3.0,
+      3.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.8,
+     "unsupportedReason": "The FP16 3 mm model is not equivalent to upstream on a lumbar-spine MR: minimum Dice 0.95 (gluteus_medius_left), where the FP32 model matches exactly. It would need an FP32 bundle."
+    },
+    "fastest": {
+     "datasets": [
+      853
+     ],
+     "trainer": "nnUNetTrainer_2000epochs_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      6.0,
+      6.0,
+      6.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.8,
+     "unsupportedReason": "The FP16 6 mm model is not equivalent to upstream: minimum Dice 0.81 on an abdominal MR at upstream's 0.8 window step."
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "tissue_types_mr",
+   "displayName": "Tissue Types MR",
+   "group": "Tissue and Body Composition",
+   "modality": "MR",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "subcutaneous_fat",
+    "2": "torso_fat",
+    "3": "skeletal_muscle"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      925
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "tissue_4_types",
+   "displayName": "Tissue 4 Types",
+   "group": "Tissue and Body Composition",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "subcutaneous_fat",
+    "2": "torso_fat",
+    "3": "skeletal_muscle",
+    "4": "intermuscular_fat"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      485
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "face_mr",
+   "displayName": "Face MR",
+   "group": "Neuro and Head/Neck",
+   "modality": "MR",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "face"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      856
+     ],
+     "trainer": "nnUNetTrainer_2000epochs_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {
+    "removeAuxiliaryLabels": {
+     "2": "brain",
+     "3": "liver"
+    }
+   }
+  },
+  {
+   "task": "head_glands_cavities",
+   "displayName": "Head Glands and Cavities",
+   "group": "Neuro and Head/Neck",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "eye_left",
+    "2": "eye_right",
+    "3": "eye_lens_left",
+    "4": "eye_lens_right",
+    "5": "optic_nerve_left",
+    "6": "optic_nerve_right",
+    "7": "parotid_gland_left",
+    "8": "parotid_gland_right",
+    "9": "submandibular_gland_right",
+    "10": "submandibular_gland_left",
+    "11": "nasopharynx",
+    "12": "oropharynx",
+    "13": "hypopharynx",
+    "14": "nasal_cavity_right",
+    "15": "nasal_cavity_left",
+    "16": "auditory_canal_right",
+    "17": "auditory_canal_left",
+    "18": "soft_palate",
+    "19": "hard_palate"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      775
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.75,
+      0.75,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "skull"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     10,
+     10,
+     10
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "head_muscles",
+   "displayName": "Head Muscles",
+   "group": "Neuro and Head/Neck",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "masseter_right",
+    "2": "masseter_left",
+    "3": "temporalis_right",
+    "4": "temporalis_left",
+    "5": "lateral_pterygoid_right",
+    "6": "lateral_pterygoid_left",
+    "7": "medial_pterygoid_right",
+    "8": "medial_pterygoid_left",
+    "9": "tongue",
+    "10": "digastric_right",
+    "11": "digastric_left"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      777
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.75,
+      0.75,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "skull"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     10,
+     10,
+     10
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "headneck_bones_vessels",
+   "displayName": "Head/Neck Bones and Vessels",
+   "group": "Neuro and Head/Neck",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "larynx_air",
+    "2": "thyroid_cartilage",
+    "3": "hyoid",
+    "4": "cricoid_cartilage",
+    "5": "zygomatic_arch_right",
+    "6": "zygomatic_arch_left",
+    "7": "styloid_process_right",
+    "8": "styloid_process_left",
+    "9": "internal_carotid_artery_right",
+    "10": "internal_carotid_artery_left",
+    "11": "internal_jugular_vein_right",
+    "12": "internal_jugular_vein_left"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      776
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.75,
+      0.75,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "clavicula_left",
+     "clavicula_right",
+     "vertebrae_C1",
+     "vertebrae_C5",
+     "vertebrae_T1",
+     "vertebrae_T4"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     40,
+     40,
+     40
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "headneck_muscles",
+   "displayName": "Head/Neck Muscles",
+   "group": "Neuro and Head/Neck",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "sternocleidomastoid_right",
+    "2": "sternocleidomastoid_left",
+    "3": "superior_pharyngeal_constrictor",
+    "4": "middle_pharyngeal_constrictor",
+    "5": "inferior_pharyngeal_constrictor",
+    "6": "trapezius_right",
+    "7": "trapezius_left",
+    "8": "platysma_right",
+    "9": "platysma_left",
+    "10": "levator_scapulae_right",
+    "11": "levator_scapulae_left",
+    "12": "anterior_scalene_right",
+    "13": "anterior_scalene_left",
+    "14": "middle_scalene_right",
+    "15": "middle_scalene_left",
+    "16": "posterior_scalene_right",
+    "17": "posterior_scalene_left",
+    "18": "sterno_thyroid_right",
+    "19": "sterno_thyroid_left",
+    "20": "thyrohyoid_right",
+    "21": "thyrohyoid_left",
+    "22": "prevertebral_right",
+    "23": "prevertebral_left"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      778,
+      779
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.75,
+      0.75,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5,
+     "parts": [
+      {
+       "dataset": 778,
+       "name": "class_map_part_muscles_1",
+       "labels": {
+        "1": "sternocleidomastoid_right",
+        "2": "sternocleidomastoid_left",
+        "3": "superior_pharyngeal_constrictor",
+        "4": "middle_pharyngeal_constrictor",
+        "5": "inferior_pharyngeal_constrictor",
+        "6": "trapezius_right",
+        "7": "trapezius_left",
+        "8": "platysma_right",
+        "9": "platysma_left",
+        "10": "levator_scapulae_right",
+        "11": "levator_scapulae_left"
+       }
+      },
+      {
+       "dataset": 779,
+       "name": "class_map_part_muscles_2",
+       "labels": {
+        "1": "anterior_scalene_right",
+        "2": "anterior_scalene_left",
+        "3": "middle_scalene_right",
+        "4": "middle_scalene_left",
+        "5": "posterior_scalene_right",
+        "6": "posterior_scalene_left",
+        "7": "sterno_thyroid_right",
+        "8": "sterno_thyroid_left",
+        "9": "thyrohyoid_right",
+        "10": "thyrohyoid_left",
+        "11": "prevertebral_right",
+        "12": "prevertebral_left"
+       }
+      }
+     ]
+    }
+   },
+   "crop": {
+    "labels": [
+     "clavicula_left",
+     "clavicula_right",
+     "vertebrae_C1",
+     "vertebrae_C5",
+     "vertebrae_T1",
+     "vertebrae_T4"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     40,
+     40,
+     40
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "brain_structures",
+   "displayName": "Brain Structures",
+   "group": "Neuro and Head/Neck",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "brainstem",
+    "2": "subarachnoid_space",
+    "3": "venous_sinuses",
+    "4": "septum_pellucidum",
+    "5": "cerebellum",
+    "6": "caudate_nucleus",
+    "7": "lentiform_nucleus",
+    "8": "insular_cortex",
+    "9": "internal_capsule",
+    "10": "ventricle",
+    "11": "central_sulcus",
+    "12": "frontal_lobe",
+    "13": "parietal_lobe",
+    "14": "occipital_lobe",
+    "15": "temporal_lobe",
+    "16": "thalamus"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      409
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.5,
+      0.5,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "brain"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     10,
+     10,
+     10
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "liver_vessels",
+   "displayName": "Liver Vessels",
+   "group": "Abdomen",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "liver_vessels",
+    "2": "liver_tumor"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      8
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": null,
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "liver"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     20,
+     20,
+     20
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "liver_lesions",
+   "displayName": "Liver Lesions",
+   "group": "Abdomen",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "liver_lesions"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      591
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.75,
+      0.75,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "liver"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "differsFromUpstream": false,
+    "configuredMarginMillimeters": [
+     10,
+     10,
+     10
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "liver_lesions_mr",
+   "displayName": "Liver Lesions MR",
+   "group": "Abdomen",
+   "modality": "MR",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "liver_lesions"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      589
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.8603515625,
+      0.857421875,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "liver"
+    ],
+    "model": {
+     "task": "total_mr",
+     "profile": "fast",
+     "dataset": 852
+    },
+    "upstreamModel": {
+     "task": "total_mr",
+     "profile": "fast",
+     "dataset": 852
+    },
+    "differsFromUpstream": false,
+    "configuredMarginMillimeters": [
+     3,
+     3,
+     3
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "oculomotor_muscles",
+   "displayName": "Oculomotor Muscles",
+   "group": "Neuro and Head/Neck",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "skull",
+    "2": "eyeball_right",
+    "3": "lateral_rectus_muscle_right",
+    "4": "superior_oblique_muscle_right",
+    "5": "levator_palpebrae_superioris_right",
+    "6": "superior_rectus_muscle_right",
+    "7": "medial_rectus_muscle_left",
+    "8": "inferior_oblique_muscle_right",
+    "9": "inferior_rectus_muscle_right",
+    "10": "optic_nerve_left",
+    "11": "eyeball_left",
+    "12": "lateral_rectus_muscle_left",
+    "13": "superior_oblique_muscle_left",
+    "14": "levator_palpebrae_superioris_left",
+    "15": "superior_rectus_muscle_left",
+    "16": "medial_rectus_muscle_right",
+    "17": "inferior_oblique_muscle_left",
+    "18": "inferior_rectus_muscle_left",
+    "19": "optic_nerve_right"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      351
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.47251562774181366,
+      0.47251562774181366,
+      0.8500002026557922
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "skull"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     20,
+     20,
+     20
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "thigh_shoulder_muscles",
+   "displayName": "Thigh/Shoulder Muscles",
+   "group": "Musculoskeletal",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "quadriceps_femoris_left",
+    "2": "quadriceps_femoris_right",
+    "3": "thigh_medial_compartment_left",
+    "4": "thigh_medial_compartment_right",
+    "5": "thigh_posterior_compartment_left",
+    "6": "thigh_posterior_compartment_right",
+    "7": "sartorius_left",
+    "8": "sartorius_right",
+    "9": "deltoid",
+    "10": "supraspinatus",
+    "11": "infraspinatus",
+    "12": "subscapularis",
+    "13": "coracobrachial",
+    "14": "trapezius",
+    "15": "pectoralis_minor",
+    "16": "serratus_anterior",
+    "17": "teres_major",
+    "18": "triceps_brachii"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      857
+     ],
+     "trainer": "nnUNetTrainer_2000epochs_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "thigh_shoulder_muscles_mr",
+   "displayName": "Thigh/Shoulder Muscles MR",
+   "group": "Musculoskeletal",
+   "modality": "MR",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "quadriceps_femoris_left",
+    "2": "quadriceps_femoris_right",
+    "3": "thigh_medial_compartment_left",
+    "4": "thigh_medial_compartment_right",
+    "5": "thigh_posterior_compartment_left",
+    "6": "thigh_posterior_compartment_right",
+    "7": "sartorius_left",
+    "8": "sartorius_right",
+    "9": "deltoid",
+    "10": "supraspinatus",
+    "11": "infraspinatus",
+    "12": "subscapularis",
+    "13": "coracobrachial",
+    "14": "trapezius",
+    "15": "pectoralis_minor",
+    "16": "serratus_anterior",
+    "17": "teres_major",
+    "18": "triceps_brachii"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      857
+     ],
+     "trainer": "nnUNetTrainer_2000epochs_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "lung_nodules",
+   "displayName": "Lung Nodules",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "unsupported",
+    "reason": "Dataset913 is a ResidualEncoderUNet (nnUNetResEncUNetLPlans); the MLX network implements only PlainConvUNet."
+   },
+   "labels": {
+    "1": "lung",
+    "2": "lung_nodules"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      913
+     ],
+     "trainer": "nnUNetTrainer_MOSAIC_1k_QuarterLR_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "lung_upper_lobe_left",
+     "lung_lower_lobe_left",
+     "lung_upper_lobe_right",
+     "lung_middle_lobe_right",
+     "lung_lower_lobe_right"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     10,
+     10,
+     10
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "kidney_cysts",
+   "displayName": "Kidney Cysts",
+   "group": "Abdomen",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "kidney_cyst_left",
+    "2": "kidney_cyst_right"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      789
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "kidney_left",
+     "kidney_right",
+     "liver",
+     "spleen",
+     "colon"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     10,
+     10,
+     10
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {
+    "removeAuxiliaryLabels": {
+     "3": "kidney_left",
+     "4": "kidney_right"
+    }
+   }
+  },
+  {
+   "task": "breasts",
+   "displayName": "Breasts",
+   "group": "Other Focused Tasks",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "breast"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      527
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "ventricle_parts",
+   "displayName": "Ventricle Parts",
+   "group": "Neuro and Head/Neck",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "ventricle_frontal_horn_left",
+    "2": "ventricle_occipital_horn_left",
+    "3": "ventricle_body_left",
+    "4": "ventricle_temporal_horn_left",
+    "5": "ventricle_trigone_left",
+    "6": "ventricle_frontal_horn_right",
+    "7": "ventricle_occipital_horn_right",
+    "8": "ventricle_body_right",
+    "9": "ventricle_temporal_horn_right",
+    "10": "ventricle_trigone_right",
+    "11": "third_ventricle",
+    "12": "fourth_ventricle"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      552
+     ],
+     "trainer": "nnUNetTrainerNoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.4384765625,
+      0.4345703125,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "brain"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     0,
+     0,
+     0
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "aortic_sinuses",
+   "displayName": "Aortic Sinuses",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "left_ventricular_outflow_tract",
+    "2": "right_coronary_cusp",
+    "3": "left_coronary_cusp",
+    "4": "non_coronary_cusp"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      920
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.7,
+      0.7,
+      0.7
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "heart"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     0,
+     0,
+     0
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "liver_segments",
+   "displayName": "Liver Segments",
+   "group": "Abdomen",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "liver_segment_1",
+    "2": "liver_segment_2",
+    "3": "liver_segment_3",
+    "4": "liver_segment_4",
+    "5": "liver_segment_5",
+    "6": "liver_segment_6",
+    "7": "liver_segment_7",
+    "8": "liver_segment_8"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      570
+     ],
+     "trainer": "nnUNetTrainerNoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.8046879768371582,
+      0.8046879768371582,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "liver"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     10,
+     10,
+     10
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "liver_segments_mr",
+   "displayName": "Liver Segments MR",
+   "group": "Abdomen",
+   "modality": "MR",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "liver_segment_1",
+    "2": "liver_segment_2",
+    "3": "liver_segment_3",
+    "4": "liver_segment_4",
+    "5": "liver_segment_5",
+    "6": "liver_segment_6",
+    "7": "liver_segment_7",
+    "8": "liver_segment_8"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      576
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.1250001788139343,
+      1.1875,
+      3.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "liver"
+    ],
+    "model": {
+     "task": "total_mr",
+     "profile": "fast",
+     "dataset": 852
+    },
+    "upstreamModel": {
+     "task": "total_mr",
+     "profile": "fast",
+     "dataset": 852
+    },
+    "differsFromUpstream": false,
+    "configuredMarginMillimeters": [
+     10,
+     10,
+     10
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "total_highres_test",
+   "displayName": "Total Highres (test)",
+   "group": "Whole Body",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "excluded",
+    "reason": "The weights are not published upstream."
+   },
+   "labels": {
+    "1": "spleen",
+    "2": "kidney_right",
+    "3": "kidney_left",
+    "4": "gallbladder",
+    "5": "liver",
+    "6": "stomach",
+    "7": "pancreas",
+    "8": "adrenal_gland_right",
+    "9": "adrenal_gland_left",
+    "10": "lung_upper_lobe_left",
+    "11": "lung_lower_lobe_left",
+    "12": "lung_upper_lobe_right",
+    "13": "lung_middle_lobe_right",
+    "14": "lung_lower_lobe_right",
+    "15": "esophagus",
+    "16": "trachea",
+    "17": "thyroid_gland",
+    "18": "small_bowel",
+    "19": "duodenum",
+    "20": "colon",
+    "21": "urinary_bladder",
+    "22": "prostate",
+    "23": "kidney_cyst_left",
+    "24": "kidney_cyst_right"
+   }
+  },
+  {
+   "task": "craniofacial_structures",
+   "displayName": "Craniofacial Structures",
+   "group": "Other Focused Tasks",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "mandible",
+    "2": "teeth_lower",
+    "3": "skull",
+    "4": "head",
+    "5": "sinus_maxillary",
+    "6": "sinus_frontal",
+    "7": "teeth_upper"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      115
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "skull"
+    ],
+    "model": {
+     "task": "total",
+     "profile": "fast",
+     "dataset": 297
+    },
+    "upstreamModel": {
+     "task": "total",
+     "profile": "fastest",
+     "dataset": 298
+    },
+    "differsFromUpstream": true,
+    "configuredMarginMillimeters": [
+     20,
+     20,
+     20
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "abdominal_muscles",
+   "displayName": "Abdominal Muscles",
+   "group": "Other Focused Tasks",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "pectoralis_major_right",
+    "2": "pectoralis_major_left",
+    "3": "rectus_abdominis_right",
+    "4": "rectus_abdominis_left",
+    "5": "serratus_anterior_right",
+    "6": "serratus_anterior_left",
+    "7": "latissimus_dorsi_right",
+    "8": "latissimus_dorsi_left",
+    "9": "trapezius_right",
+    "10": "trapezius_left",
+    "11": "external_oblique_right",
+    "12": "external_oblique_left",
+    "13": "internal_oblique_right",
+    "14": "internal_oblique_left",
+    "15": "erector_spinae_right",
+    "16": "erector_spinae_left",
+    "17": "transversospinalis_right",
+    "18": "transversospinalis_left",
+    "19": "psoas_major_right",
+    "20": "psoas_major_left",
+    "21": "quadratus_lumborum_right",
+    "22": "quadratus_lumborum_left"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      952
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.75,
+      0.75,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "body_trunc"
+    ],
+    "model": {
+     "task": "body",
+     "profile": "fast",
+     "dataset": 300
+    },
+    "upstreamModel": {
+     "task": "body",
+     "profile": "fast",
+     "dataset": 300
+    },
+    "differsFromUpstream": false,
+    "configuredMarginMillimeters": [
+     5,
+     5,
+     5
+    ],
+    "marginMillimeters": [
+     20,
+     20,
+     20
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "teeth",
+   "displayName": "Teeth",
+   "group": "Other Focused Tasks",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "lower_jawbone",
+    "2": "upper_jawbone",
+    "3": "left_inferior_alveolar_canal",
+    "4": "right_inferior_alveolar_canal",
+    "5": "left_maxillary_sinus",
+    "6": "right_maxillary_sinus",
+    "7": "pharynx",
+    "8": "bridge",
+    "9": "crown",
+    "10": "implant",
+    "11": "upper_right_central_incisor_fdi11",
+    "12": "upper_right_lateral_incisor_fdi12",
+    "13": "upper_right_canine_fdi13",
+    "14": "upper_right_first_premolar_fdi14",
+    "15": "upper_right_second_premolar_fdi15",
+    "16": "upper_right_first_molar_fdi16",
+    "17": "upper_right_second_molar_fdi17",
+    "18": "upper_right_third_molar_fdi18",
+    "19": "upper_left_central_incisor_fdi21",
+    "20": "upper_left_lateral_incisor_fdi22",
+    "21": "upper_left_canine_fdi23",
+    "22": "upper_left_first_premolar_fdi24",
+    "23": "upper_left_second_premolar_fdi25",
+    "24": "upper_left_first_molar_fdi26",
+    "25": "upper_left_second_molar_fdi27",
+    "26": "upper_left_third_molar_fdi28",
+    "27": "lower_left_central_incisor_fdi31",
+    "28": "lower_left_lateral_incisor_fdi32",
+    "29": "lower_left_canine_fdi33",
+    "30": "lower_left_first_premolar_fdi34",
+    "31": "lower_left_second_premolar_fdi35",
+    "32": "lower_left_first_molar_fdi36",
+    "33": "lower_left_second_molar_fdi37",
+    "34": "lower_left_third_molar_fdi38",
+    "35": "lower_right_central_incisor_fdi41",
+    "36": "lower_right_lateral_incisor_fdi42",
+    "37": "lower_right_canine_fdi43",
+    "38": "lower_right_first_premolar_fdi44",
+    "39": "lower_right_second_premolar_fdi45",
+    "40": "lower_right_first_molar_fdi46",
+    "41": "lower_right_second_molar_fdi47",
+    "42": "lower_right_third_molar_fdi48",
+    "43": "left_mandibular_incisive_canal_fdi103",
+    "44": "right_mandibular_incisive_canal_fdi104",
+    "45": "lingual_canal",
+    "46": "upper_right_central_incisor_pulp_fdi111",
+    "47": "upper_right_lateral_incisor_pulp_fdi112",
+    "48": "upper_right_canine_pulp_fdi113",
+    "49": "upper_right_first_premolar_pulp_fdi114",
+    "50": "upper_right_second_premolar_pulp_fdi115",
+    "51": "upper_right_first_molar_pulp_fdi116",
+    "52": "upper_right_second_molar_pulp_fdi117",
+    "53": "upper_right_third_molar_pulp_fdi118",
+    "54": "upper_left_central_incisor_pulp_fdi121",
+    "55": "upper_left_lateral_incisor_pulp_fdi122",
+    "56": "upper_left_canine_pulp_fdi123",
+    "57": "upper_left_first_premolar_pulp_fdi124",
+    "58": "upper_left_second_premolar_pulp_fdi125",
+    "59": "upper_left_first_molar_pulp_fdi126",
+    "60": "upper_left_second_molar_pulp_fdi127",
+    "61": "upper_left_third_molar_pulp_fdi128",
+    "62": "lower_left_central_incisor_pulp_fdi131",
+    "63": "lower_left_lateral_incisor_pulp_fdi132",
+    "64": "lower_left_canine_pulp_fdi133",
+    "65": "lower_left_first_premolar_pulp_fdi134",
+    "66": "lower_left_second_premolar_pulp_fdi135",
+    "67": "lower_left_first_molar_pulp_fdi136",
+    "68": "lower_left_second_molar_pulp_fdi137",
+    "69": "lower_left_third_molar_pulp_fdi138",
+    "70": "lower_right_central_incisor_pulp_fdi141",
+    "71": "lower_right_lateral_incisor_pulp_fdi142",
+    "72": "lower_right_canine_pulp_fdi143",
+    "73": "lower_right_first_premolar_pulp_fdi144",
+    "74": "lower_right_second_premolar_pulp_fdi145",
+    "75": "lower_right_first_molar_pulp_fdi146",
+    "76": "lower_right_second_molar_pulp_fdi147",
+    "77": "lower_right_third_molar_pulp_fdi148"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      113
+     ],
+     "trainer": "nnUNetTrainer_onlyMirror01",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_lowres_high",
+     "folds": [
+      0
+     ],
+     "resample": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": {
+    "labels": [
+     "teeth_lower",
+     "teeth_upper"
+    ],
+    "model": {
+     "task": "craniofacial_structures"
+    },
+    "upstreamModel": {
+     "task": "craniofacial_structures"
+    },
+    "differsFromUpstream": false,
+    "configuredMarginMillimeters": [
+     10,
+     10,
+     10
+    ],
+    "marginMillimeters": [
+     10,
+     10,
+     10
+    ]
+   },
+   "postprocessing": {}
+  },
+  {
+   "task": "trunk_cavities",
+   "displayName": "Trunk Cavities",
+   "group": "Whole Body",
+   "modality": "CT",
+   "license": "open",
+   "availability": {
+    "status": "supported"
+   },
+   "labels": {
+    "1": "abdominal_cavity",
+    "2": "thoracic_cavity",
+    "3": "pericardium",
+    "4": "mediastinum"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      343
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "brain_aneurysm",
+   "displayName": "Brain Aneurysm (TOF MR)",
+   "group": "Neuro and Head/Neck",
+   "modality": "MR",
+   "license": "open",
+   "availability": {
+    "status": "excluded",
+    "reason": "The weights are CC BY-NC 4.0, not Apache-2.0."
+   },
+   "labels": {
+    "1": "brain_aneurysm"
+   }
+  },
+  {
+   "task": "renal_arteries",
+   "displayName": "Renal Arteries",
+   "group": "Abdomen",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "celiac_trunk",
+    "2": "superior_mesenteric_artery",
+    "3": "renal_arteries"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      710
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0
+     ],
+     "resample": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {
+    "removeAuxiliaryLabels": {
+     "4": "aorta"
+    }
+   }
+  },
+  {
+   "task": "aorta_annulus",
+   "displayName": "Aorta Annulus",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "annulus_proper",
+    "2": "sinotubular_junction"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      713
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "resample": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "aortic_dissection",
+   "displayName": "Aortic Dissection",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "aorta_true_lumen",
+    "2": "aorta_false_lumen"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      716
+     ],
+     "trainer": "nnUNetTrainer_DASegOrd0_NoMirroring",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres_high",
+     "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "resample": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  },
+  {
+   "task": "pulmonary_artery_landmarks",
+   "displayName": "Pulmonary Artery Landmarks",
+   "group": "Thorax and Cardiac",
+   "modality": "CT",
+   "license": "licensed",
+   "availability": {
+    "status": "excluded",
+    "reason": "Licensed upstream model: Isis has no license flow."
+   },
+   "labels": {
+    "1": "annulus",
+    "2": "sinotubular_junction",
+    "3": "pul_annulus",
+    "4": "pul_sinotubular_junction",
+    "5": "pul_bifurcation",
+    "6": "pul_left_start",
+    "7": "pul_right_start"
+   },
+   "profiles": {
+    "standard": {
+     "datasets": [
+      514
+     ],
+     "trainer": "nnUNetTrainer",
+     "plans": "nnUNetPlans",
+     "configuration": "3d_fullres",
+     "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "resample": [
+      0.7802734375,
+      0.7802734375,
+      1.0
+     ],
+     "step": 0.5,
+     "upstreamStep": 0.5
+    }
+   },
+   "crop": null,
+   "postprocessing": {}
+  }
+ ]
+}

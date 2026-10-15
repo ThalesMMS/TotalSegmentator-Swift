@@ -3,6 +3,23 @@ import Foundation
 public typealias CompactScoreConsumer = @Sendable (Range<Int>, [Float]) async throws -> Void
 public typealias CompactPatchPrediction = @Sendable ([Float], [Int], CompactScoreConsumer) async throws -> Void
 
+/// Zero padding to at least one patch, centered as upstream, and the patch origins in DHW order.
+public struct CompactWindowGeometry: Sendable {
+    public let patch: VolumeDimensions
+    public let padded: VolumeDimensions
+    public let beforeXYZ: [Int]
+    public let startsDHW: [[Int]]
+    public var patchCount: Int { startsDHW.reduce(1) { $0 * $1.count } }
+
+    public init(input: VolumeDimensions, patchDHW: [Int], stepFraction: Double) throws {
+        let window = try SlidingWindow(patchSize: patchDHW, stepFraction: stepFraction, mirrorAxes: [], gaussian: true)
+        patch = try VolumeDimensions(Array(patchDHW.reversed()))
+        padded = try VolumeDimensions(zip(input.xyz, patch.xyz).map(max))
+        beforeXYZ = zip(padded.xyz, input.xyz).map { ($0 - $1) / 2 }
+        startsDHW = try window.steps(for: padded.dhw)
+    }
+}
+
 public enum CompactSlidingWindow {
     public static func predict(_ input: FloatVolume, patchDHW: [Int], stepFraction: Double,
                                channelLabels: [Int], scratchDirectory: URL,
@@ -10,12 +27,10 @@ public enum CompactSlidingWindow {
                                cancellation: CancellationToken? = nil,
                                predict: CompactPatchPrediction,
                                progress: @Sendable (Int, Int) -> Void = { _, _ in }) async throws -> [UInt16] {
-        let window = try SlidingWindow(patchSize: patchDHW, stepFraction: stepFraction, mirrorAxes: [], gaussian: true)
-        let patch = try VolumeDimensions(Array(patchDHW.reversed()))
-        let shape = try VolumeDimensions(zip(input.dimensions.xyz, patch.xyz).map(max))
-        let before = zip(shape.xyz, input.dimensions.xyz).map { ($0 - $1) / 2 }
-        let starts = try window.steps(for: shape.dhw)
-        let total = starts.reduce(1) { $0 * $1.count }
+        let geometry = try CompactWindowGeometry(input: input.dimensions, patchDHW: patchDHW, stepFraction: stepFraction)
+        let patch = geometry.patch, shape = geometry.padded, before = geometry.beforeXYZ
+        let starts = geometry.startsDHW
+        let total = geometry.patchCount
         let accumulator = try DiskScoreAccumulator(directory: scratchDirectory, dimensions: shape,
                                                    patchDimensions: patch, channelCount: channelLabels.count,
                                                    importance: gaussian(patch), precision: accumulation, cancellation: cancellation)
@@ -51,7 +66,7 @@ public enum CompactSlidingWindow {
         var values = [Float](repeating: 0, count: dimensions.count)
         var minimum = Float.infinity
         for z in 0..<dimensions.depth { for y in 0..<dimensions.height { for x in 0..<dimensions.width {
-            let value = Float(Float16(10 * axes[0][x] * axes[1][y] * axes[2][z]))
+            let value = HalfPrecision.value(HalfPrecision.bits(10 * axes[0][x] * axes[1][y] * axes[2][z]))
             values[dimensions.index(x: x, y: y, z: z)] = value
             if value > 0 { minimum = min(minimum, value) }
         } } }

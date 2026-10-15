@@ -32,25 +32,45 @@ public enum NIfTI {
         if slope == 0 || !slope.isFinite { slope = 1; intercept = 0 }
         if !intercept.isFinite { intercept = 0 }
         var tensor = try Tensor(shape: shape)
-        var fStrides = [Int](repeating: 1, count: rank)
-        if rank > 1 { for i in 1..<rank { fStrides[i] = fStrides[i-1] * shape[i-1] } }
-        for cIndex in 0..<count {
-            let coords = tensor.index(cIndex)
-            let fIndex = zip(coords,fStrides).reduce(0) { $0 + $1.0 * $1.1 }
-            let raw = try uint(offset + fIndex*width,width)
-            let value: Double
-            switch code {
-            case 2: value = Double(raw)
-            case 4: value = Double(Int16(bitPattern: UInt16(raw)))
-            case 8: value = Double(Int32(bitPattern: UInt32(raw)))
-            case 16: value = Double(Float(bitPattern: UInt32(raw)))
-            case 64: value = Double(bitPattern: raw)
-            case 256: value = Double(Int8(bitPattern: UInt8(raw)))
-            case 512,768,1280: value = Double(raw)
-            case 1024: value = Double(Int64(bitPattern: raw))
-            default: throw TSError.unsupported("NIfTI scalar type")
+        // The file is F-ordered (first axis fastest) and the tensor C-ordered: walk the file in order and step the
+        // tensor index by its strides, carrying like an odometer. A per-voxel coordinate array made a whole-body CT
+        // take a minute.
+        func load<T: FixedWidthInteger>(_ raw: UnsafeRawBufferPointer, _ at: Int, _: T.Type) -> T {
+            let value = raw.loadUnaligned(fromByteOffset: at, as: T.self)
+            return little ? T(littleEndian: value) : T(bigEndian: value)
+        }
+        let decode: (UnsafeRawBufferPointer, Int) -> Double
+        switch code {
+        case 2: decode = { Double($0[$1]) }
+        case 4: decode = { Double(Int16(bitPattern: load($0, $1, UInt16.self))) }
+        case 8: decode = { Double(Int32(bitPattern: load($0, $1, UInt32.self))) }
+        case 16: decode = { Double(Float(bitPattern: load($0, $1, UInt32.self))) }
+        case 64: decode = { Double(bitPattern: load($0, $1, UInt64.self)) }
+        case 256: decode = { Double(Int8(bitPattern: $0[$1])) }
+        case 512: decode = { Double(load($0, $1, UInt16.self)) }
+        case 768: decode = { Double(load($0, $1, UInt32.self)) }
+        case 1024: decode = { Double(Int64(bitPattern: load($0, $1, UInt64.self))) }
+        case 1280: decode = { Double(load($0, $1, UInt64.self)) }
+        default: throw TSError.unsupported("NIfTI scalar type")
+        }
+        let strides = tensor.strides
+        data.withUnsafeBytes { raw in
+            tensor.values.withUnsafeMutableBufferPointer { values in
+                var coordinates = [Int](repeating: 0, count: rank)
+                var cIndex = 0
+                for fIndex in 0..<count {
+                    values[cIndex] = decode(raw, offset + fIndex * width) * slope + intercept
+                    var axis = 0
+                    while axis < rank {
+                        coordinates[axis] += 1
+                        cIndex += strides[axis]
+                        if coordinates[axis] < shape[axis] { break }
+                        cIndex -= strides[axis] * shape[axis]
+                        coordinates[axis] = 0
+                        axis += 1
+                    }
+                }
             }
-            tensor.values[cIndex] = value * slope + intercept
         }
         var affine = Affine.identity
         let sform = try uint(254); let qform = try uint(252)
@@ -114,20 +134,7 @@ public enum NIfTI {
             extensionData.replaceSubrange(8..<(8+xml.count),with:xml)
         }
         let offset = 352 + extensionData.count
-        var header = Data(repeating: 0, count: 352)
-        BinaryIO.put(348,in:&header,at:0,bytes:4)
-        BinaryIO.put(UInt64(volume.data.rank),in:&header,at:40,bytes:2)
-        for axis in 0..<7 { BinaryIO.put(UInt64(axis < volume.data.rank ? volume.data.shape[axis] : 1),in:&header,at:42+axis*2,bytes:2) }
-        BinaryIO.put(UInt64(code),in:&header,at:70,bytes:2)
-        BinaryIO.put(UInt64(width*8),in:&header,at:72,bytes:2)
-        BinaryIO.putFloat(1,in:&header,at:76)
-        for axis in 0..<7 { BinaryIO.putFloat(axis < 3 ? volume.affine.spacing[axis] : 1,in:&header,at:80+axis*4) }
-        BinaryIO.putFloat(Double(offset),in:&header,at:108)
-        BinaryIO.putFloat(1,in:&header,at:112)
-        header[123] = 2 // millimeters
-        BinaryIO.put(1,in:&header,at:254,bytes:2)
-        for row in 0..<3 { for col in 0..<4 { BinaryIO.putFloat(volume.affine[row,col],in:&header,at:280+row*16+col*4) } }
-        header.replaceSubrange(344..<348,with:[110,43,49,0])
+        var header = header(shape: volume.data.shape, affine: volume.affine, code: code, width: width, offset: offset)
         if !extensionData.isEmpty { header[348] = 1 }
         var voxels = Data(repeating: 0, count: volume.data.count*width)
         var fStrides = [Int](repeating: 1,count:volume.data.rank)
@@ -151,6 +158,84 @@ public enum NIfTI {
         header.append(extensionData); header.append(voxels)
         return header
     }
+    /// The 352-byte NIfTI-1 header: dimensions, datatype, spacing, millimetre units and the affine as the sform.
+    /// `quaternion` also writes it as the qform, for readers that ignore the sform.
+    static func header(shape: [Int], affine: Affine, code: Int, width: Int, offset: Int, quaternion: Bool = false) -> Data {
+        var header = Data(repeating: 0, count: 352)
+        BinaryIO.put(348,in:&header,at:0,bytes:4)
+        BinaryIO.put(UInt64(shape.count),in:&header,at:40,bytes:2)
+        for axis in 0..<7 { BinaryIO.put(UInt64(axis < shape.count ? shape[axis] : 1),in:&header,at:42+axis*2,bytes:2) }
+        BinaryIO.put(UInt64(code),in:&header,at:70,bytes:2)
+        BinaryIO.put(UInt64(width*8),in:&header,at:72,bytes:2)
+        BinaryIO.putFloat(1,in:&header,at:76)
+        for axis in 0..<7 { BinaryIO.putFloat(axis < 3 ? affine.spacing[axis] : 1,in:&header,at:80+axis*4) }
+        BinaryIO.putFloat(Double(offset),in:&header,at:108)
+        BinaryIO.putFloat(1,in:&header,at:112)
+        header[123] = 2 // millimeters
+        BinaryIO.put(1,in:&header,at:254,bytes:2)
+        for row in 0..<3 { for col in 0..<4 { BinaryIO.putFloat(affine[row,col],in:&header,at:280+row*16+col*4) } }
+        if quaternion, let (b, c, d, qfac) = quaternionParameters(affine) {
+            BinaryIO.put(1,in:&header,at:252,bytes:2)
+            BinaryIO.putFloat(qfac,in:&header,at:76)
+            for (index, value) in [b, c, d, affine[0,3], affine[1,3], affine[2,3]].enumerated() {
+                BinaryIO.putFloat(value,in:&header,at:256+index*4)
+            }
+        }
+        header.replaceSubrange(344..<348,with:[110,43,49,0])
+        return header
+    }
+
+    /// quatern_b/c/d and qfac of the affine's rotation (nifti1_io `nifti_mat44_to_quatern`); nil when the columns are
+    /// degenerate.
+    static func quaternionParameters(_ affine: Affine) -> (Double, Double, Double, Double)? {
+        let spacing = affine.spacing
+        guard spacing.allSatisfy({ $0 > 0 }) else { return nil }
+        var r = (0..<3).map { row in (0..<3).map { col in affine[row,col] / spacing[col] } }
+        let determinant = r[0][0]*(r[1][1]*r[2][2]-r[1][2]*r[2][1]) - r[0][1]*(r[1][0]*r[2][2]-r[1][2]*r[2][0])
+            + r[0][2]*(r[1][0]*r[2][1]-r[1][1]*r[2][0])
+        let qfac: Double = determinant < 0 ? -1 : 1
+        if qfac < 0 { for row in 0..<3 { r[row][2] = -r[row][2] } }
+        var a = r[0][0] + r[1][1] + r[2][2] + 1, b: Double, c: Double, d: Double
+        if a > 0.5 {
+            a = 0.5 * sqrt(a)
+            b = 0.25 * (r[2][1] - r[1][2]) / a; c = 0.25 * (r[0][2] - r[2][0]) / a; d = 0.25 * (r[1][0] - r[0][1]) / a
+        } else {
+            let xd = 1 + r[0][0] - (r[1][1] + r[2][2]), yd = 1 + r[1][1] - (r[0][0] + r[2][2])
+            let zd = 1 + r[2][2] - (r[0][0] + r[1][1])
+            if xd > 1 {
+                b = 0.5 * sqrt(xd); c = 0.25 * (r[0][1] + r[1][0]) / b; d = 0.25 * (r[0][2] + r[2][0]) / b
+                a = 0.25 * (r[2][1] - r[1][2]) / b
+            } else if yd > 1 {
+                c = 0.5 * sqrt(yd); b = 0.25 * (r[0][1] + r[1][0]) / c; d = 0.25 * (r[1][2] + r[2][1]) / c
+                a = 0.25 * (r[0][2] - r[2][0]) / c
+            } else {
+                d = 0.5 * sqrt(zd); b = 0.25 * (r[0][2] + r[2][0]) / d; c = 0.25 * (r[1][2] + r[2][1]) / d
+                a = 0.25 * (r[1][0] - r[0][1]) / d
+            }
+            if a < 0 { b = -b; c = -c; d = -d }
+        }
+        return (b, c, d, qfac)
+    }
+
+    /// Writes a scalar volume as single-file NIfTI-1 float32, one slice at a time with the first axis fastest, so a
+    /// whole series never becomes a tensor in memory. The affine goes into both the sform and the qform.
+    public static func write(_ volume: ScalarVolumeView, to url: URL) throws {
+        let dimensions = volume.dimensions
+        guard dimensions.xyz.allSatisfy({ $0 <= 32767 }) else { throw TSError.invalid("Dimensions exceed NIfTI-1 int16 range") }
+        guard FileManager.default.createFile(atPath: url.path, contents: nil),
+              let handle = try? FileHandle(forWritingTo: url) else { throw TSError.io("Cannot create \(url.lastPathComponent)") }
+        defer { try? handle.close() }
+        try handle.write(contentsOf: header(shape: dimensions.xyz, affine: volume.affine, code: 16, width: 4, offset: 352,
+                                            quaternion: true))
+        var slice = [Float](repeating: 0, count: dimensions.width * dimensions.height)
+        for z in 0..<dimensions.depth {
+            for y in 0..<dimensions.height {
+                for x in 0..<dimensions.width { slice[y * dimensions.width + x] = Float(volume[x, y, z]) }
+            }
+            try slice.withUnsafeBytes { try handle.write(contentsOf: Data($0)) }
+        }
+    }
+
     public static func write(_ volume: Volume, to url: URL, datatype: String = "float32") throws {
         let data = try encode(volume,datatype:datatype)
         try BinaryIO.write(url.pathExtension.lowercased() == "gz" ? BinaryIO.gzip(data) : data,to:url)

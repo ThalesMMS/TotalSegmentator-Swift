@@ -6,6 +6,6 @@ public enum ScoreAccumulationPrecision: String, Codable, Sendable {
 
     var scalarBytes: Int { self == .referenceFloat16 ? 2 : 4 }
     func rounded(_ value: Float) -> Float {
-        self == .referenceFloat16 ? Float(Float16(value)) : value
+        self == .referenceFloat16 ? HalfPrecision.value(HalfPrecision.bits(Double(value))) : value
     }
 }
