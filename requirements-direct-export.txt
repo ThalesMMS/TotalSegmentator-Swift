@@ -1,5 +1,0 @@
-# Offline data-only checkpoint conversion. No nnunetv2/DNA/trainer import.
-# Tested with Python 3.13.5 / torch 2.10.0+cpu; use only trusted source artifacts.
-numpy>=1.24,<3
-torch>=2.1,<3
-safetensors>=0.4,<1

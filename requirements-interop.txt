@@ -1,3 +1,0 @@
-# Additional dependency to interoperate with genuine Python NIfTI image objects.
--r requirements-tests.txt
-nibabel>=5.2,<6
