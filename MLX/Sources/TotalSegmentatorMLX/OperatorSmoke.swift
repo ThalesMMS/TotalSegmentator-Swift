@@ -66,7 +66,7 @@ extension MLXSegmentationSession {
             let multiWeights = (1...32).map { Float($0) / 32 }
             let multiInput = MLXArray(multiInputValues, [1, 2, 2, 2, 2]).asType(type, stream: stream)
             let multiKernel = MLXArray(multiWeights, [2, 2, 2, 2, 2]).asType(type, stream: stream)
-            let multiOutput = strideTwoTranspose(multiInput, weight: multiKernel, stream: stream)
+            let multiOutput = strideTranspose(multiInput, weight: multiKernel, stride: [2, 2, 2], stream: stream)
             var phaseExpected: [Float] = []
             for z in 0..<4 { for y in 0..<4 { for x in 0..<4 { for output in 0..<2 {
                 let inputBase = (((z / 2) * 2 + y / 2) * 2 + x / 2) * 2
@@ -78,10 +78,16 @@ extension MLXSegmentationSession {
             let average = values.reduce(0, +) / Float(values.count)
             let variance = values.map { ($0 - average) * ($0 - average) }.reduce(0, +) / Float(values.count)
             let normalizedExpected = values.map { ($0 - average) / sqrt(variance + 1e-5) * 2 + 0.5 }
-            let norm = instanceNormalize(input, scale: MLXArray([Float(2)]), bias: MLXArray([Float(0.5)]),
-                                         epsilon: 1e-5, stream: stream)
+            func fused(slope: Float) -> MLXArray {
+                InstanceNormKernels.normalizedActivation(
+                    input, bias: MLXArray([Float(0)]).asType(type, stream: stream), scale: MLXArray([Float(2)]),
+                    shift: MLXArray([Float(0.5)]), epsilon: 1e-5, negativeSlope: slope, outputType: .float32,
+                    stream: stream)
+            }
+            // A slope of one leaves the normalization itself.
+            let norm = fused(slope: 1)
             verify("instanceNorm3d_fp32_reduction", norm, normalizedExpected)
-            let activated = maximum(norm, multiply(norm, Float(0.01), stream: stream), stream: stream)
+            let activated = fused(slope: 0.01)
             let activatedExpected = normalizedExpected.map { max($0, $0 * 0.01) }
             verify("leakyReLU", activated, activatedExpected)
             let concat = concatenated([norm, activated], axis: 4, stream: stream)

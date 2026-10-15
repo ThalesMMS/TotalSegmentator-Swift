@@ -6,20 +6,12 @@ final class PlainConvUNet {
     let manifest: MLXModelManifest
     private let weights: [String: MLXArray]
     private let stream: StreamOrDevice
-    private let convolutionType: DType
-    private let normalizeAndActivate: @Sendable (MLXArray, MLXArray, MLXArray) -> MLXArray
+    let convolutionType: DType
 
     init(manifest: MLXModelManifest, weightsURL: URL, precision: MLXPrecision, stream: StreamOrDevice) throws {
         self.manifest = manifest
         self.stream = stream
         convolutionType = precision == .float32 ? .float32 : .float16
-        let outputType: DType = precision == .float32 ? .float32 : .float16
-        normalizeAndActivate = { (input: MLXArray, scale: MLXArray, bias: MLXArray) in
-            let normalized = instanceNormalize(input, scale: scale, bias: bias,
-                                               epsilon: manifest.instanceNormEpsilon, stream: stream)
-            return maximum(normalized, multiply(normalized, manifest.negativeSlope, stream: stream), stream: stream)
-                .asType(outputType, stream: stream)
-        }
         // Safetensors decoding is a CPU IO primitive. Apple unified memory is used by GPU convolutions.
         let loaded = try loadArrays(url: weightsURL, stream: .cpu)
         let expected = Self.expectedShapes(manifest)
@@ -87,8 +79,10 @@ final class PlainConvUNet {
         return try withError {
             let convolution = conv3d(input, weight(prefix + ".conv.weight"), stride: IntOrTriple(stride),
                                      padding: IntOrTriple(kernel.map { ($0 - 1) / 2 }), stream: stream)
-            let biased = add(convolution, weight(prefix + ".conv.bias"), stream: stream)
-            let activated = normalizeAndActivate(biased, weight(prefix + ".norm.weight"), weight(prefix + ".norm.bias"))
+            let activated = InstanceNormKernels.normalizedActivation(
+                convolution, bias: weight(prefix + ".conv.bias"), scale: weight(prefix + ".norm.weight"),
+                shift: weight(prefix + ".norm.bias"), epsilon: manifest.instanceNormEpsilon,
+                negativeSlope: manifest.negativeSlope, outputType: convolutionType, stream: stream)
             // Materialization drops each block's lazy graph before the next block is constructed.
             eval(activated)
             try Task.checkCancellation()
@@ -99,6 +93,17 @@ final class PlainConvUNet {
 
     func forward(_ input: MLXArray, cancellationCheck: @Sendable () throws -> Void = {},
                  capture: ((String, MLXArray) -> Void)? = nil) throws -> MLXArray {
+        let features = try features(input, cancellationCheck: cancellationCheck, capture: capture)
+        let output = logits(features, channels: 0..<manifest.outputChannels)
+        eval(output)
+        try Task.checkCancellation()
+        try cancellationCheck()
+        capture?("logits", output)
+        return output
+    }
+
+    func features(_ input: MLXArray, cancellationCheck: @Sendable () throws -> Void,
+                  capture: ((String, MLXArray) -> Void)? = nil) throws -> MLXArray {
         var value = input.asType(convolutionType, stream: stream)
         var skips: [MLXArray] = []
         for stage in manifest.featuresPerStage.indices {
@@ -116,7 +121,8 @@ final class PlainConvUNet {
         for stage in 0..<count {
             try Task.checkCancellation()
             try cancellationCheck()
-            let upsampled = add(strideTwoTranspose(value, weight: weight("decoder.transpconvs.\(stage).weight"), stream: stream),
+            let upsampled = add(strideTranspose(value, weight: weight("decoder.transpconvs.\(stage).weight"),
+                                                stride: manifest.strides[count - stage], stream: stream),
                                 weight("decoder.transpconvs.\(stage).bias"), stream: stream)
             let skip = skips.removeLast()
             guard Array(upsampled.shape.prefix(4)) == Array(skip.shape.prefix(4)) else {
@@ -129,36 +135,27 @@ final class PlainConvUNet {
             }
             if stage == 0 { capture?("decoder0", value) }
         }
-        let prefix = "decoder.seg_layers.\(count - 1)"
-        let output = add(conv3d(value, weight(prefix + ".weight"), stream: stream), weight(prefix + ".bias"), stream: stream)
-        eval(output)
-        try Task.checkCancellation()
-        try cancellationCheck()
-        capture?("logits", output)
-        return output
+        return value
+    }
+
+    func logits(_ features: MLXArray, channels: Range<Int>) -> MLXArray {
+        let prefix = "decoder.seg_layers.\(manifest.featuresPerStage.count - 2)"
+        let kernel = weight(prefix + ".weight")[channels, .ellipsis, stream: stream]
+        let bias = weight(prefix + ".bias")[channels, stream: stream]
+        return add(conv3d(features, kernel, stream: stream), bias, stream: stream)
     }
 }
 
-// Kernel=2 and stride=2 have no overlapping output contributions. One GEMM
-// computes the eight spatial phases, followed by interleaving their axes.
-func strideTwoTranspose(_ input: MLXArray, weight: MLXArray, stream: StreamOrDevice) -> MLXArray {
+// nnU-Net's transposed convolutions have kernel = stride, so output blocks do not
+// overlap. One GEMM computes every spatial phase, followed by interleaving their axes.
+func strideTranspose(_ input: MLXArray, weight: MLXArray, stride: [Int], stream: StreamOrDevice) -> MLXArray {
     let n = input.dim(0), d = input.dim(1), h = input.dim(2), w = input.dim(3)
+    let (sd, sh, sw) = (stride[0], stride[1], stride[2])
     let inputChannels = input.dim(4), outputChannels = weight.dim(0)
     let matrix = weight.transposed(4, 1, 2, 3, 0, stream: stream)
-        .reshaped([inputChannels, 8 * outputChannels], stream: stream)
+        .reshaped([inputChannels, sd * sh * sw * outputChannels], stream: stream)
     let phases = matmul(input.reshaped([-1, inputChannels], stream: stream), matrix, stream: stream)
-        .reshaped([n, d, h, w, 2, 2, 2, outputChannels], stream: stream)
+        .reshaped([n, d, h, w, sd, sh, sw, outputChannels], stream: stream)
     return phases.transposed(0, 1, 4, 2, 5, 3, 6, 7, stream: stream)
-        .reshaped([n, d * 2, h * 2, w * 2, outputChannels], stream: stream)
-}
-
-func instanceNormalize(_ input: MLXArray, scale: MLXArray, bias: MLXArray,
-                       epsilon: Float, stream: StreamOrDevice) -> MLXArray {
-    let full = input.asType(.float32, stream: stream)
-    let average = mean(full, axes: [1, 2, 3], keepDims: true, stream: stream)
-    let centered = subtract(full, average, stream: stream)
-    let variance = mean(square(centered, stream: stream), axes: [1, 2, 3], keepDims: true, stream: stream)
-    let alpha = multiply(rsqrt(add(variance, epsilon, stream: stream), stream: stream), scale, stream: stream)
-    let beta = subtract(bias, multiply(average, alpha, stream: stream), stream: stream)
-    return add(multiply(full, alpha, stream: stream), beta, stream: stream)
+        .reshaped([n, d * sd, h * sh, w * sw, outputChannels], stream: stream)
 }
