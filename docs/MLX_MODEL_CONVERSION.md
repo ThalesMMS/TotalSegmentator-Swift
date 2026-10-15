@@ -1,53 +1,167 @@
-# Official total/fast weights for MLX Swift
+# Official TotalSegmentator weights for MLX Swift
 
-This workflow prepares the anatomical Dataset297 checkpoint before compilation.
-The iOS app loads a local safetensors file through MLX Swift and does not run Python.
-No model is downloaded during inference.
+This workflow converts official TotalSegmentator checkpoints before compilation.
+The app loads local safetensors files through MLX Swift and does not run Python.
+No model is downloaded during inference. The bundled model is the anatomical
+Dataset297 (`total` fast). Since Isis issue #2753 the converter takes any open
+dataset of the task catalog.
 
 ## Pinned inputs
 
 | Input | Reference |
 | --- | --- |
-| TotalSegmentator task configuration | [`a0d35d5996a9c096caed4184cededdbf2ede5268`](https://github.com/wasserth/TotalSegmentator/blob/a0d35d5996a9c096caed4184cededdbf2ede5268/totalsegmentator/map_tasks_config.py) |
-| Official checkpoint | [Dataset297, release v2.0.0-weights](https://github.com/wasserth/TotalSegmentator/releases/download/v2.0.0-weights/Dataset297_TotalSegmentator_total_3mm_1559subj.zip) |
+| Task configuration | `Sources/TotalSegmentatorCore/Resources/TaskCatalog.json`, generated from upstream `d75c48d` (issue #2752) |
+| Archive and file hashes | `tools/mlx_source_pins.json` |
+| License | upstream `LICENSE`, SHA-256 `c71d239d…0ab4`, read from the pinned checkout beside Isis (`--license`) |
 | Layout reference | [`shirtlessman/totalsegmentator-mlx` at aa64d4c](https://github.com/shirtlessman/totalsegmentator-mlx/blob/aa64d4c0b78ad4cd93bdf83bd9fb04ba23cba1af/mlx_port/convert_weights.py) |
 | Offline environment | `requirements-mlx-export.txt`, exact package versions, Python 3.14.7 on macOS 26 arm64 |
-| Task | `total`, `fast`, Dataset297, fold 0, CT at 3 mm |
 
-The ZIP SHA-256 is `0baa2c8de2975600eb31801dd5c1825cd2b356f794498659cf3348714c073394`.
-The checkpoint SHA-256 is `1e38e40356adc2706a662e365405a97f862d62a7da65f6bf81d025aee1b979ac`.
-The converter also pins the original `plans.json`, `dataset.json` and license bytes.
-It rejects other checkpoints, even if their folder or trainer has the same name.
+The catalog gives, per dataset:
+
+- the release URL and folder name;
+- the trainer, plans and nnU-Net configuration (`3d_fullres`, `3d_fullres_high`, `3d_lowres_high`);
+- the folds: a list, or `all`, which converts every `fold_N` the archive has;
+- the step and outer resampling of the tasks that run the dataset.
+
+The converter refuses a dataset in the following cases:
+
+- the catalog marks it licensed;
+- it belongs only to excluded tasks;
+- it has no published weights;
+- the tasks that run it disagree on these settings.
+
+`tools/mlx_source_pins.json` pins, per dataset, the SHA-256 of the upstream ZIP and
+of the `plans.json`, `dataset.json` and `fold_N/checkpoint_final.pth` extracted from it:
+
+- **First conversion:** a dataset without a pin is converted only with `--pin`. The
+  measured hashes are written after the conversion succeeds; review them in the diff.
+- **Later conversions:** any difference aborts before a checkpoint is loaded.
 
 ## Prepare the bundles
 
-Run from the repository root on the Mac:
+Run from `TotalSegmentator-Swift/` on the Mac, with the upstream checkout at `../../TotalSegmentator`:
 
 ```bash
 python3.14 -m venv .mlx-export-venv
 .mlx-export-venv/bin/pip install -r requirements-mlx-export.txt
-.mlx-export-venv/bin/python tools/prepare_mlx_model.py \
-  --download --output .mlx-models/total-fast-fp32 --dtype float32
-.mlx-export-venv/bin/python tools/prepare_mlx_model.py \
-  --download --output .mlx-models/total-fast-fp16 --dtype float16
+cd tools
+../.mlx-export-venv/bin/python prepare_mlx_model.py --dataset 297 \
+  --download --cache ../.mlx-models/source --output ../.mlx-models/v2/297-float16 --dtype float16
+# A dataset converted for the first time also takes --pin.
+../.mlx-export-venv/bin/python prepare_mlx_model.py --dataset 775 --pin \
+  --download --cache ../.mlx-models/source --output ../.mlx-models/v2/775-float16 --dtype float16
 ```
 
-Both commands refuse to overwrite an existing output directory. A repeat run should
-use a fresh directory. `--source` can replace `--download` when the three verified
-model files and `LICENSE-TotalSegmentator.txt` are already in the cache layout.
-Downloads go to `.mlx-models/source/`. These directories remain outside Git.
+Conversion rules:
 
-The bundle contains `mlx-manifest.json`, `weights.safetensors`, the original
-`plans.json` and `dataset.json`, `LICENSE-TotalSegmentator.txt`, and `NOTICE.txt`.
-The manifest records tensor names, source and destination shapes, permutations,
-dtypes, individual tensor hashes, the complete label map, package versions and
-preprocessing parameters. MLX Swift reads its explicit architecture fields.
+- **No overwrite:** the command refuses an existing output directory.
+- **Atomic output:** the bundle is staged and moved into place only when complete.
+  A failure, including an unsupported architecture, leaves nothing behind.
+- **Extraction:** downloads and extraction stay in the cache, outside Git. Only the
+  pinned files are extracted from the archive, never executable files.
 
-The converter uses `torch.load(weights_only=True)`. The pinned official checkpoint
-contains NumPy scalars in its training log, so the loader admits only NumPy scalar,
-dtype, Float32DType and Float64DType constructors after the exact checkpoint hash
-matches. There is no `weights_only=False` fallback and no dynamic trainer import.
-The separate reference tool instantiates the reviewed stock DNA `PlainConvUNet`.
+**Architecture.** It comes from `plans.json` → `configurations[<configuration>]`,
+following `inherits_from`, in both plan formats:
+
+- the old one: `UNet_class_name`, `conv_kernel_sizes`, `pool_op_kernel_sizes`,
+  `n_conv_per_stage_encoder`, …;
+- the new one: `architecture.arch_kwargs`.
+
+The MLX backend runs a `PlainConvUNet` with one input channel, affine instance
+normalization, leaky ReLU after the normalization and convolutions with bias.
+Anything else, such as `ResidualEncoderUNet` or batch normalization, stops the
+conversion with a `NotImplementedError` naming what is missing.
+
+### Bundle v2 (`ts-mlx-bundle-v2`)
+
+A bundle holds these files:
+
+- `mlx-manifest.json`;
+- one `weights-foldN.safetensors` per fold;
+- the original `plans.json` and `dataset.json`;
+- `LICENSE-TotalSegmentator.txt`;
+- `NOTICE.txt`, which names the dataset, the tasks that use it, the folds, the
+  source URL and release, and the attribution.
+
+The manifest records:
+
+- **Identity:** the dataset and its folder, the tasks and profiles that run it,
+  the catalog format and upstream commit, the trainer, the plans and the configuration.
+- **Model:** the explicit architecture, the patch size, dtype and layouts, and the labels.
+- **Inference:** the preprocessing plan, the outer resampling from the catalog
+  (`null` when the plan alone resamples) and the sliding window. The window takes
+  its step from the catalog and runs without mirroring, because TotalSegmentator
+  predicts without TTA whatever the trainer allows; the checkpoint's own axes are
+  kept per fold as `checkpointMirrorAxes`.
+- **Per fold:** the weights file, its SHA-256 and the source checkpoint SHA-256,
+  with tensor provenance.
+- **Provenance:** the archive and source hashes, the loader settings and the
+  environment versions.
+- **Files:** the SHA-256 of every other file of the bundle.
+
+The app reads v2 only since Isis issue #2754, and the bundle it ships is the Dataset297
+FP16 conversion above.
+
+### Reconversions (2026-09-24)
+
+Two conversions of each dataset below produced identical weights and manifests.
+Dataset552 was added for Isis issue #2755, as the open dataset with anisotropic kernels.
+For Dataset297 the weights are byte-identical to the bundled ones.
+
+| Dataset | Task | Configuration | Folds | FP16 weights | FP32 weights |
+| --- | --- | --- | --- | --- | --- |
+| 297 | `total` fast | `3d_fullres`, 3 mm | 0 | `f883c389…` (bundled) | `036b0def…` |
+| 298 | `total` fastest | `3d_fullres`, 6 mm | 0 | `15b35b3e…` | `88ec6f58…` |
+| 775 | `head_glands_cavities` | `3d_fullres_high`, 0.75 × 0.75 × 1 mm, six stages, last stride 1 × 2 × 2 | 0 | `b9b3eb41…` | `5846b2a9…` |
+| 315 | `pleural_pericard_effusion` | `3d_fullres`, 1.5 mm, folds `all` | 0 (the only fold in the archive) | `4899f264…` | `485aace7…` |
+| 552 | `ventricle_parts` | `3d_fullres`, 0.44 × 0.44 × 1 mm, first kernel `[1,3,3]`, second stride `[1,2,2]`, patch 64 × 192 × 160 | 0 | `8ebfdb65…` | `8dc2ac0f…` |
+
+No open dataset of the catalog has more than one fold. `pleural_pericard_effusion`
+runs `all` folds upstream, but its archive holds only `fold_0`. The other `all` task,
+`brain_aneurysm`, is excluded. The per-fold path is covered by the unit tests.
+
+### Equivalence report
+
+```bash
+../.mlx-export-venv/bin/python mlx_bundle_equivalence.py --bundle ../.mlx-models/v2/775-float16 \
+  --cache ../.mlx-models/source --report ../validation/mlx/conversion/775-float16-equivalence.json
+```
+
+For each fold, the report runs two comparisons:
+
+- **Patch:** the logits of the bundle's weights in the Python MLX network
+  (`tools/mlx_plain_unet.py`) against the official checkpoint in PyTorch, on a
+  patch of the public upstream CT.
+- **Volume:** the official nnU-Net CPU predictor runs on a crop of that CT twice,
+  once with each network. The two runs share preprocessing, Gaussian, FP16
+  accumulation and export, without TTA.
+
+The label maps must pass the full-volume gates below: agreement, eligible Dice,
+and no structure disappearing. The report keeps hashes and metrics only. The
+reports of the bundles above are in `validation/mlx/conversion/`.
+
+Results on 2026-09-24 (552 on 2026-09-25), fold 0 of each bundle:
+
+| Bundle | CT | Patch max \|Δ\| | Patch argmax | Volume agreement | Min. Dice (n ≥ 100 vox.) | Structures | Missing |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| 297 FP32 | public | 1.6e-4 | 1 | 1 | 1 (57) | 61 | none |
+| 297 FP16 | public | 6.6e-2 | 0.99996 | 0.99993 | 0.99769 (57) | 61 | none |
+| 298 FP32 | public | 3.4e-4 | 1 | 0.999999 | 0.99998 (47) | 61 | none |
+| 298 FP16 | public | 9.8e-2 | 0.99958 | 0.99983 | 0.99721 (47) | 61 | none |
+| 315 FP32 | public | 1.5e-4 | 1 | 1 | 1 (2) | 2 | none |
+| 315 FP16 | public | 1.9e-2 | 0.999998 | 0.99986 | 0.99946 (2) | 2 | none |
+| 775 FP32 | head | 1.3e-4 | 1 | 1 | 1 (17) | 17 | none |
+| 775 FP16 | head | 4.1e-2 | 0.99999 | 0.99999 | 0.99951 (17) | 17 | none |
+| 552 FP32 | head | 3.5e-4 | 1 | 1 | 1 (1) | 2 | none |
+| 552 FP16 | head | 6.1e-2 | 1 | 1 | 1 (1) | 2 | none |
+
+- **Other CT:** `--ct` and `--ct-sha256` take another NIfTI CT. The public CT is
+  abdominal, so a head task predicts nothing on it. Dataset775 and Dataset552 were therefore
+  checked on an anonymized head CT from the local sample corpus, converted to
+  NIfTI outside Git; the report keeps only its hash.
+- **Memory:** `tools/mlx_plain_unet.py` convolves in depth slabs. MLX unfolds a 3D
+  convolution into one matrix product, and a 128³ patch otherwise needs a buffer
+  larger than Metal allows.
 
 ## Network and memory contract
 
@@ -70,6 +184,11 @@ heads. All 82 inference tensors remain. This produces these measured files:
 | --- | ---: | --- |
 | FP32 | 66,210,680 | `036b0def6204266e07d87dfb81a31633f98295313b5700436e3a1c909637f25e` |
 | FP16 | 33,109,636 | `f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4` |
+
+Both hashes were reproduced on 2026-09-19 after the lock moved `torch` from 2.10.0
+to 2.13.0 and `torchvision` from 0.25.0 to 0.28.0 for Dependabot alert #24 (issue
+#2515). The weight files are byte-identical; the manifest differs only in
+`versions.torch`, which records the environment that produced it.
 
 These are weight-file sizes, not total runtime memory. Feature maps, logits,
 sliding-window accumulation and viewer caches require separate measurement.
@@ -256,20 +375,51 @@ lists the commands and results of 16 synthetic CPU tests, with no failures or sk
 ## Installing a prepared model on the device
 
 `MLXModelStore.shared.install(from:to:)` imports a local bundle into the app's
-managed model directory. It copies only the six expected files in 1 MiB blocks,
-checks pinned model/configuration/license hashes, validates the 82 safetensors
-headers and offsets, and publishes a directory named from the content hash by an
-atomic move. It holds security-scoped access to the source folder while copying.
+managed model directory (Isis issue #2754).
 
-Installation does not allocate GPU tensors. Failure or cancellation removes
-staging and preserves the existing model. The actor serializes competing imports;
-repeated imports reuse the verified directory. Regenerable model assets are
-excluded from backup. `installedModels(in:)` returns verified versions, precisions
-and byte counts; `remove(_:from:)` can delete only a managed model directory.
-New model formats require an explicit update to the supported bundle contract.
-Six Store XCTest cases passed against the official FP32 bundle in a macOS Release
-test runner, with no skips. The device's offline cold start and load footprint
-remain separate acceptance checks.
+**Trust.** The store accepts a bundle, whether included, downloaded or imported, only
+when its manifest matches an entry of `ModelBundles.json` in the core package. The
+entry lists, per dataset and precision, the SHA-256 and size of every file. Then:
+
+- every listed file must have that hash and size;
+- the manifest must name exactly those files;
+- the manifest must agree with the bundle's own `plans.json` (patch, spacing and
+  network, in either plan format) and `dataset.json` (labels);
+- the manifest must agree with the task catalog: task, profile, dataset, trainer,
+  plans, configuration, step, outer resampling and label values;
+- each fold's safetensors header must hold exactly the tensors of the declared
+  architecture, with contiguous offsets.
+
+Sizes come from the entry, not from a constant. `tools/register_mlx_bundle.py`
+writes entries after a conversion and its equivalence report are reviewed.
+
+**Installation.**
+
+- The store copies the listed files in 1 MiB blocks, validates the staged copy,
+  and publishes `<dataset>-<identity>` by an atomic move. The identity is the
+  SHA-256 of the sorted file names and hashes.
+- It holds security-scoped access to the source folder while copying.
+- No GPU tensors are allocated. A failure or cancellation removes the staging
+  directory and keeps the existing model. The actor serializes competing imports,
+  and a repeated import reuses the verified directory.
+- Model assets are excluded from backup.
+- `installedModels(in:)` returns verified models with their dataset, tasks,
+  precision and byte count. `remove(_:from:)` deletes only a managed directory,
+  never the included model.
+
+**Tests.** `MLXModelStoreTests` covers:
+
+- a read-only included folder;
+- corrupted weights;
+- an untrusted manifest and a missing file;
+- another dataset trusted or not;
+- a declared architecture its tensors do not have;
+- a manifest that disagrees with its plans;
+- concurrent, corrupt, cancelled and symlinked imports.
+
+The tests use the included bundle, and the converted Dataset775 when it is present
+under `.mlx-models/v2/`. The device's offline cold start and load footprint remain
+separate acceptance checks.
 
 ## Attribution
 

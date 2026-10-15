@@ -53,7 +53,7 @@ em Python com `struct`, sem pydicom; interoperabilidade com implementações de 
 
 PyTorch para redes, SciPy e scikit-image para interpolação/morfologia, NumPy para arrays,
 `struct`/`gzip` para NIfTI e DICOM binários independentes, e `hashlib` para SHA-256.
-Versões efetivamente instaladas estão em `validation/results.json` e `validation/environment.txt`.
+Versões efetivamente instaladas estão em `validation/results.json` e `validation/environment.json`.
 Bibliotecas Python só são dependências de conversão/teste/interop, não do processo Swift de inferência.
 
 ## Continuação 0.4 — conversão direta e arquitetura
@@ -81,7 +81,8 @@ esta árvore upstream como dependência de inferência.
 | Repositório solicitado `totalsegmentator/python_api.py`, base b9e0de6 | `0c36d0e1ee7e660ab79111fa73adb6b1d964cdd4` |
 | Repositório solicitado `totalsegmentator/custom_trainers.py`, base b9e0de6 | `d50fed33986b7a9265bba9c75e4366d9a8bef4c2` |
 
-A topologia foi reimplementada em Swift. `python_tests/reference/plain_unet.py` é uma
+A topologia foi reimplementada em Swift. `python_tests/reference/plain_unet.py` (removido com o motor
+CPU na issue #2751 do Isis-DICOM-Viewer) era uma
 **adaptação reduzida para oracle de testes** da arquitetura consultada, não uma cópia integral
 nem a biblioteca DNA instalada. Ela utiliza operadores reais PyTorch e conserva o layout de
 nomes/aliases de camadas necessário para testar importação. Nenhum desses módulos Python é
@@ -96,3 +97,56 @@ As receitas `HistoricalTasks.swift` são limitadas a total/total_mr e três perf
 `totalsegmentator/nnunet.py` (`043159d8b4bd5e4fbba3e6315a48f75482782141`). Não representam o
 registro da distribuição instalada 2.18.0. A adequação de um peso local exige teste com o
 pipeline de origem, mesmo quando seus metadados e nomes coincidem.
+
+## Pré-processamento genérico (#2756)
+
+`CompactPreprocessing`, `CompactNormalization` e `CompactResampling` adaptam, sobre os tipos compactos, o
+`DefaultPreprocessor.run_case_npy`, o `crop_to_nonzero`, o `ZScoreNormalization`/`CTNormalization`, o
+`resample_data_or_seg` e o `convert_predicted_logits_to_segmentation_with_correct_shape` do nnunetv2 2.6.2,
+lidos no ambiente fixado em `requirements-mlx-export.txt`. A ordem das somas Float32 do NumPy 2.4.2
+(`pairwise_sum` e o agrupamento do buffer de redução) foi medida nesse ambiente. A interpolação segue o
+`scipy.ndimage.zoom`/`map_coordinates` do SciPy 1.18.1 e o `resize` do scikit-image 0.26.0. O oráculo é
+`tools/mlx_preprocessing_reference.py --plan-cases`.
+
+## Orquestrador de preset (#2757)
+
+`CompactCrop` e `MLXPresetPipeline` adaptam o recorte do TotalSegmentator no commit fixado do catálogo:
+
+- `python_api.py`: o modelo de recorte, com `--robust_crop`, e a máscara da união dos rótulos;
+- `nnunet.py`: `crop_to_mask` com cast Int32, máscara vazia, `undo_canonical` e `undo_crop`;
+- `cropping.py`: `get_bbox_from_mask` e `crop_to_bbox_nifti`.
+
+O oráculo é `tools/mlx_preset_reference.py`. Ele chama o `nnUNet_predict_image` desse checkout sem passar
+pelo `python_api`, que envia estatísticas de uso.
+
+## Partes e estágios (#2759)
+
+`CompactPartCombination` adapta a combinação das partes do `nnunet.py` no commit fixado: a tabela por parte
+(`class_map_5_parts`, `class_map_parts_mr`, `class_map_parts_headneck_muscles`, lidas no catálogo) e a
+sobrescrita por `np.copyto(..., where=mapped != 0)`. O segundo estágio do `teeth` segue a recursão do
+`python_api.totalsegmentator` pelo `crop_model`.
+
+## Pós-processamento (#2760)
+
+`CompactPostprocessing`, `CompactComponents` e `CompactEllipsoid` adaptam o commit fixado:
+
+- `postprocessing.py`: `remove_auxiliary_labels`, `keep_largest_blob_multilabel`,
+  `remove_small_blobs_multilabel`, `postprocess_vertebrae_pp`, `dilate_vertebrae_labels`,
+  `get_ellipsoid_structuring_element` e `refine_vertebrae_pp_with_body_mask`;
+- `nnunet.py`: a ordem das regras e a grade em que o `nnUNet_predict_image` as aplica.
+
+A numeração dos componentes segue o `scipy.ndimage.label` do ambiente fixado, com conectividade 6. A grade do
+elemento elipsoidal segue o `np.ogrid` do NumPy fixado, em Float32. O oráculo é
+`tools/mlx_postprocessing_reference.py`, que chama essas funções do checkout sobre volumes sintéticos.
+
+## Terminologia por tarefa (#2765)
+
+`tools/generate_task_catalog.py` gera `LabelTerminology.json` a partir de três tabelas vendorizadas sem alteração
+em `tools/terminology/`:
+
+- `totalsegmentator_snomed_mapping.csv` do TotalSegmentator (commit `d9eb8d2`);
+- o CSV de mesmo nome do SlicerTotalSegmentator (commit `270cac2`, Apache-2.0), que dá os códigos;
+- o `SegmentationCategoryTypeModifier-TotalSegmentator.term.json` do mesmo commit, que dá as cores pela regra do
+  `getSegmentLabelColor` do Slicer.
+
+A precedência das cores e o desempate por matiz estão em `../Docs/NativeTotalSegmentator.md`.
