@@ -1,3 +1,15 @@
+//
+//  MLXInterruptedCommandBuffer.swift
+//  TotalSegmentatorMLX
+//
+//  iOS aborts a GPU command buffer that holds the GPU too long while the app is in front, more
+//  often when the device is hot (IsiX issue #2790). A block whose features were cut short that way
+//  is computed again after a pause; its scores are only added to the window once the features
+//  exist, so a repeat adds nothing twice.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 /// iOS aborts a GPU command buffer that holds the GPU too long while the app is in front, more often when the device

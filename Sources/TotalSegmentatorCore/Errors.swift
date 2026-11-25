@@ -1,3 +1,13 @@
+//
+//  Errors.swift
+//  TotalSegmentatorCore
+//
+//  Defines TotalSegmentator input-validation, I/O, and cancellation errors and shared validation
+//  helpers.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 public enum TSError: Error, CustomStringConvertible {

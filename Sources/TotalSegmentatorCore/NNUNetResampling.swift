@@ -1,3 +1,12 @@
+//
+//  NNUNetResampling.swift
+//  TotalSegmentatorCore
+//
+//  Resamples tensors using the interpolation and axis conventions required by nnU-Net.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 // Native adaptation of the nnU-Net resampling contract (see NOTICE and docs/SOURCES.md).
 import Foundation
 

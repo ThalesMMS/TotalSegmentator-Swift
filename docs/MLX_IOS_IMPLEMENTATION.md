@@ -1,8 +1,12 @@
 # TotalSegmentator nativo no iPad
 
 Implementação experimental do roadmap [#1](https://github.com/ThalesMMS/TotalSegmentator-Swift/issues/1).
-O modelo implementado é **`total`, perfil `fast`, Dataset297, fold 0, 3 mm, sem TTA**:
-117 estruturas e fundo. O modelo padrão de 1,5 mm em cinco partes ainda não está implementado no backend MLX.
+O marco é **`total`, perfil `fast`, Dataset297, fold 0, 3 mm, sem TTA**: 117 estruturas e fundo. O `total`
+standard de 1,5 mm em cinco partes e a seleção de estruturas (`roiSubset`) também rodam pelo orquestrador de preset.
+
+O aparelho físico de referência é o **iPhone 13 Pro Max** desde 25/11/2026; as evidências atuais estão em
+[IPHONE_VALIDATION.md](IPHONE_VALIDATION.md). As seções abaixo sobre o iPad Pro M4 são o histórico das medições
+anteriores.
 
 ## Código e execução
 
@@ -290,6 +294,21 @@ região do próprio upstream, a caixa muda um pouco:
 - `total fast` continua com os mesmos SHA-256 de rótulos nos quatro volumes de referência.
 - A medição no iPhone físico precisa dos bundles de partes instalados no app, o que depende da biblioteca de
   modelos por tarefa (#2763). Fica com a #2761.
+
+## Seleção de estruturas (`roiSubset`, #18)
+
+`MLXPresetPipeline.run(…, roiSubset:)` reproduz o `--roi_subset` do upstream para `total` e `total_mr`:
+
+1. O modelo `fast` da tarefa (Dataset297 ou 852, o 3 mm do `--robust_crop`) roda no volume inteiro, ou um
+   resultado salvo dele é reutilizado. A caixa é a união das estruturas pedidas, crescida 20 mm.
+2. Só as partes cujo mapa de rótulos contém uma estrutura pedida rodam, na ordem e com a precedência do catálogo.
+3. O resultado mantém só as estruturas pedidas (`LabelVolume.keeping(names:)`).
+
+Estruturas fora da tarefa e tarefas que já recortam são recusadas. A estimativa de admissão e a contagem de
+modelos seguem a mesma seleção. `ts-mlx-volume-validate --roi-subset` e `tools/mlx_preset_reference.py
+--roi-subset` fazem a comparação: no `example_ct`, com `kidney_left,kidney_right,liver,sacrum,spleen`, rodaram o 297,
+o 291 e o 292 (3 dos 7 modelos), a caixa foi a do upstream, o FP32 ficou idêntico em todos os voxels e o FP16 em
+99,99964% (Dice mín. 0,99983). Registro: `../validation/mlx/preset/roi-subset-total-standard.json`.
 
 ## Pós-processamento por tarefa (#2760)
 

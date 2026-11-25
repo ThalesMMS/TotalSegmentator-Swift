@@ -1,0 +1,379 @@
+{
+  "appExecutableSHA256": "0d49ae8bf3865576b968e9d4f4d58409beaacb134fc7eff96afc321500eeecb5",
+  "clinicalValidation": false,
+  "format": "ts-isis-device-protocol-summary-v1",
+  "groups": [
+    {
+      "completedSummary": {
+        "count": 1,
+        "distinctLabelDigests": [
+          "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8"
+        ],
+        "maxIncrementMiB": 1726.9690475463867,
+        "maxPeakFootprintMiB": 2488.408966064453,
+        "maxSampleGapMilliseconds": 51.08129166910658,
+        "maxSeconds": 113.98912000656128,
+        "medianSeconds": 113.98912000656128,
+        "minSeconds": 113.98912000656128
+      },
+      "label": "melanix-cold3",
+      "launches": [
+        {
+          "finished": true,
+          "kind": "cold",
+          "launch": 1,
+          "runs": 1
+        }
+      ],
+      "runs": [
+        {
+          "availableAtStartMiB": 3334.5600814819336,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 761.4399185180664,
+          "incrementMiB": 1726.9690475463867,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 51.08129166910658,
+          "minimumAvailableMiB": 1607.5910339355469,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2488.408966064453,
+          "samples": 2281,
+          "secondsToPublishedLabels": 113.98912000656128,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 109 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            0,
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "completedSummary": {
+        "count": 12,
+        "distinctLabelDigests": [
+          "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8"
+        ],
+        "maxIncrementMiB": 1850.6258239746094,
+        "maxPeakFootprintMiB": 3393.519577026367,
+        "maxSampleGapMilliseconds": 54.2442916703294,
+        "maxSeconds": 153.0199099779129,
+        "medianSeconds": 145.4926649928093,
+        "minSeconds": 109.46736299991608
+      },
+      "discardMedianFootprintMiB": [
+        961.6602020263672,
+        1060.8947372436523,
+        1033.0822372436523,
+        1032.785385131836,
+        785.1602020263672,
+        1137.4260559082031,
+        1052.7384872436523,
+        1051.535385131836,
+        1147.1135559082031,
+        1109.8166809082031,
+        1049.332260131836
+      ],
+      "label": "melanix-protocol",
+      "launches": [
+        {
+          "finished": true,
+          "kind": "cold",
+          "launch": 1,
+          "runs": 1
+        },
+        {
+          "finished": true,
+          "kind": "cold",
+          "launch": 2,
+          "runs": 1
+        },
+        {
+          "finished": true,
+          "kind": "warm",
+          "launch": 3,
+          "runs": 11
+        }
+      ],
+      "residualAfterLastVersusFirstDiscardMiB": 87.67205810546875,
+      "runs": [
+        {
+          "availableAtStartMiB": 3079.263069152832,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1016.736930847168,
+          "incrementMiB": 1655.1720809936523,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 51.09695833380101,
+          "minimumAvailableMiB": 1424.0909881591797,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2671.9090118408203,
+          "samples": 2191,
+          "secondsToPublishedLabels": 109.46736299991608,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 104 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 2553.106246948242,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1542.8937530517578,
+          "incrementMiB": 1850.6258239746094,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 51.00054166541668,
+          "minimumAvailableMiB": 702.4804229736328,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 3393.519577026367,
+          "samples": 2544,
+          "secondsToPublishedLabels": 127.13597404956818,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 119 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 2015.683982849121,
+          "completed": false,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 2080.316017150879,
+          "incrementMiB": 0.0,
+          "labelsSHA256": null,
+          "largestSampleGapMilliseconds": 50.90337499859743,
+          "minimumAvailableMiB": 2015.683982849121,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2080.316017150879,
+          "samples": 39,
+          "secondsToPublishedLabels": 1.8883891105651855,
+          "status": "Failed: Not enough memory for the selected profile (2272 MiB needed, 2192 MiB free)",
+          "structures": 0,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 3144.183547973633,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 951.8164520263672,
+          "incrementMiB": 1701.0471954345703,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 54.2442916703294,
+          "minimumAvailableMiB": 1443.1363525390625,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2652.8636474609375,
+          "samples": 2806,
+          "secondsToPublishedLabels": 140.2119619846344,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 134 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 3035.1052627563477,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1060.8947372436523,
+          "incrementMiB": 1616.6095123291016,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 51.665708335349336,
+          "minimumAvailableMiB": 1418.495750427246,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2677.504249572754,
+          "samples": 2792,
+          "secondsToPublishedLabels": 139.51916098594666,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 133 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 3062.9177627563477,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1033.0822372436523,
+          "incrementMiB": 1587.2970123291016,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 51.05241666751681,
+          "minimumAvailableMiB": 1475.605125427246,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2620.379249572754,
+          "samples": 2799,
+          "secondsToPublishedLabels": 139.8562239408493,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 133 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 3063.214614868164,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1032.785385131836,
+          "incrementMiB": 1481.2656478881836,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 51.04641667276155,
+          "minimumAvailableMiB": 1581.9489669799805,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2514.0510330200195,
+          "samples": 2942,
+          "secondsToPublishedLabels": 147.02560806274414,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 140 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 3310.839797973633,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 785.1602020263672,
+          "incrementMiB": 1712.1564102172852,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 51.134333334630355,
+          "minimumAvailableMiB": 1598.6833877563477,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2497.3166122436523,
+          "samples": 2881,
+          "secondsToPublishedLabels": 143.95972192287445,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 137 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 2958.573944091797,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1137.4260559082031,
+          "incrementMiB": 1394.8281021118164,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 51.01479166478384,
+          "minimumAvailableMiB": 1563.7458419799805,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2532.2541580200195,
+          "samples": 2967,
+          "secondsToPublishedLabels": 148.3151490688324,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 141 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 3043.2615127563477,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1052.7384872436523,
+          "incrementMiB": 1375.6874313354492,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 52.18829166551586,
+          "minimumAvailableMiB": 1667.5740814208984,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2428.4259185791016,
+          "samples": 2984,
+          "secondsToPublishedLabels": 149.13811600208282,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 142 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 3044.464614868164,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1051.535385131836,
+          "incrementMiB": 1466.3125,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 51.039708334428724,
+          "minimumAvailableMiB": 1578.152114868164,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2517.847885131836,
+          "samples": 3062,
+          "secondsToPublishedLabels": 153.0199099779129,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 146 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 2948.886444091797,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1147.1135559082031,
+          "incrementMiB": 1280.3904876708984,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 50.99399999744492,
+          "minimumAvailableMiB": 1668.4959564208984,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2427.5040435791016,
+          "samples": 3055,
+          "secondsToPublishedLabels": 152.6969200372696,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 146 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        },
+        {
+          "availableAtStartMiB": 2986.183319091797,
+          "completed": true,
+          "configuration": "Release -O with device-test hooks",
+          "device": "iPhone14,3",
+          "footprintAtStartMiB": 1109.8166809082031,
+          "incrementMiB": 1565.0782165527344,
+          "labelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+          "largestSampleGapMilliseconds": 53.500333335250616,
+          "minimumAvailableMiB": 1421.1051025390625,
+          "osVersion": "Version 27.2.1 (Build 24B156)",
+          "peakFootprintMiB": 2674.8948974609375,
+          "samples": 3041,
+          "secondsToPublishedLabels": 151.9985420703888,
+          "status": "Completed \u00b7 total fast \u00b7 117 labels \u00b7 MLX Swift \u00b7 145 s",
+          "structures": 114,
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

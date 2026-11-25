@@ -1,3 +1,12 @@
+//
+//  CompactSlidingWindowTests.swift
+//  CompactPipelineTests
+//
+//  Tests patch overlap, channel-chunk validation, Gaussian weights, and temporary-file cleanup.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 

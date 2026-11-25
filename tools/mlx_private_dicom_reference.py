@@ -69,6 +69,9 @@ def extract_and_select(archive, directory):
                 series_counts[series_id] = series_counts.get(series_id, 0) + 1
             if not reader.HasMetaDataKey("0008|0060") or reader.GetMetaData("0008|0060").strip() != "CT":
                 continue
+            # Localizers and secondary captures carry no patient geometry; they are not part of a volume.
+            if not (reader.HasMetaDataKey("0020|0037") and reader.HasMetaDataKey("0020|0032")):
+                continue
             if reader.HasMetaDataKey("0028|0008") and int(reader.GetMetaData("0028|0008")) != 1:
                 raise ValueError("Multiframe CT is not supported by this reference generator")
             series = reader.GetMetaData("0020|000e").strip()

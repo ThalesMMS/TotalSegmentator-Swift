@@ -1,3 +1,16 @@
+//
+//  CompactPostprocessing.swift
+//  TotalSegmentatorCore
+//
+//  A task's postprocessing rules (`nnunet.py`, `postprocessing.py`, IsiX issue #2760). Upstream
+//  applies them on the model's grid, canonical and resampled, in this order: auxiliary labels, the
+//  largest blob and the small blobs the catalog names, the vertebrae rules, and the optional
+//  removal of small blobs of every label. The refinement of `vertebrae_pp_refined` follows on the
+//  original grid.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 // Native adaptation of TotalSegmentator's postprocessing (see NOTICE and docs/SOURCES.md).
 import Foundation
 

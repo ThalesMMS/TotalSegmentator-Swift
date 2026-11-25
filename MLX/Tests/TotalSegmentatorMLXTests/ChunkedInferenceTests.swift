@@ -1,3 +1,13 @@
+//
+//  ChunkedInferenceTests.swift
+//  TotalSegmentatorMLXTests
+//
+//  Tests Chunked Inference behavior. Covers channel groups match full output and cancellation
+//  releases the session.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorMLX
 import XCTest

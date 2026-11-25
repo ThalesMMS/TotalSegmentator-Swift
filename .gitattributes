@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Upstream TotalSegmentator SNOMED table, kept byte-identical for provenance (Isis issue #2503).
+tools/terminology/totalsegmentator_snomed_mapping.csv -text
+# SlicerTotalSegmentator terminology tables, kept byte-identical for provenance (Isis issue #2765).
+tools/terminology/slicer/totalsegmentator_snomed_mapping.csv -text
+tools/terminology/slicer/SegmentationCategoryTypeModifier-TotalSegmentator.term.json -text
+tools/terminology/slicer/LICENSE -text

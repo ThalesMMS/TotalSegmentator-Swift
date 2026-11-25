@@ -1,3 +1,14 @@
+//
+//  CompactWorkingLabels.swift
+//  TotalSegmentatorCore
+//
+//  A model's labels on its working grid (IsiX issue #2760): the canonical grid resampled to the
+//  profile's spacing, where upstream combines parts and postprocesses, before restoring them to the
+//  original grid.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 /// A model's labels on its working grid (Isis issue #2760): the canonical grid resampled to the profile's

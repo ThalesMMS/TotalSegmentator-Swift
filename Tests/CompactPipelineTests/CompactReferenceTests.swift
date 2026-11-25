@@ -1,3 +1,13 @@
+//
+//  CompactReferenceTests.swift
+//  CompactPipelineTests
+//
+//  Plan types of IsiX issue #2756 against nnU-Net's DefaultPreprocessor and logits export, written
+//  by `tools/mlx_preprocessing_reference.py --plan-cases`.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import XCTest
 @testable import TotalSegmentatorCore

@@ -94,13 +94,21 @@ def predict(nnunet, image, task, profile, *, crop=None, margin=None, common, **e
 
 
 def run_task(nnunet, class_map, catalog, image, task, profile_name, *, robust, common, report, isis_regions,
-             crop_by_isis_region=False):
+             crop_by_isis_region=False, roi_subset=None):
     """The task as `python_api.totalsegmentator` runs it; a crop by another task recurses without --robust_crop,
     as upstream does. `crop_by_isis_region` crops by the Isis labels of the crop task instead of running it, so
     the task's own stage is compared on the same box."""
     record = next(item for item in catalog["tasks"] if item["task"] == task)
     profile = record["profiles"][profile_name]
     region = record.get("crop")
+    if roi_subset:
+        # python_api with --roi_subset: the total model of the crop (3 mm with --robust_crop, 6 mm otherwise)
+        # bounds the structures with 20 mm, and nnUNet_predict_image runs only the parts that predict them.
+        fast = record["profiles"]["fast"]["datasets"][0]
+        fastest = record["profiles"]["fastest"]["datasets"][0]
+        region = {"labels": sorted(roi_subset), "marginMillimeters": [20, 20, 20],
+                  "model": {"task": task, "profile": "fast", "dataset": fast},
+                  "upstreamModel": {"task": task, "profile": "fastest", "dataset": fastest}}
     refinement = (record.get("postprocessing") or {}).get("vertebraeBodyRefinement")
     if refinement is not None:
         # As python_api does for vertebrae_pp_refined: the vertebral-body mask first, then the model predicted as
@@ -141,7 +149,9 @@ def run_task(nnunet, class_map, catalog, image, task, profile_name, *, robust, c
             stage["regionAgreement"] = float((isis == organs_data.astype(np.uint8)).mean())
     report.setdefault("stages", []).append(stage)
     affine = (image if organs is None else organs).affine
-    return predict(nnunet, image, task, profile, crop=nib.Nifti1Image(mask, affine), margin=margin, common=common)
+    extra = {"roi_subset": sorted(roi_subset)} if roi_subset else {}
+    return predict(nnunet, image, task, profile, crop=nib.Nifti1Image(mask, affine), margin=margin, common=common,
+                   **extra)
 
 
 def main():
@@ -161,6 +171,7 @@ def main():
                         help="Crop by the --isis-region labels instead of running the crop task")
     parser.add_argument("--native", action="append", default=[], metavar="NAME=LABELS",
                         help="Isis labels (u8, X fastest) to compare with the reference; repeatable")
+    parser.add_argument("--roi-subset", help="Comma-separated structures of total or total_mr (--roi_subset)")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--device", choices=["cpu", "mps"], default="cpu")
     parser.add_argument("--isis-step", action="store_true",
@@ -179,14 +190,15 @@ def main():
                   debug=False, resampling_order=1)
     report = {"format": "ts-mlx-preset-reference-v2", "task": args.task, "profile": args.profile,
               "robustCrop": not args.no_robust_crop, "cropByIsisRegion": args.crop_by_isis_region,
-              "isisStep": args.isis_step,
+              "isisStep": args.isis_step, "roiSubset": args.roi_subset,
               "input": {"file": args.input.name, "sha256": sha256(args.input), "shapeXYZ": list(image.shape)},
               "upstreamCommit": catalog["upstream"]["commit"],
               "reference": f"upstream nnUNet_predict_image on {args.device.upper()}, no TTA"}
     isis_regions = dict(item.split("=", 1) for item in args.isis_region)
     segmentation = run_task(nnunet, class_map, catalog, image, args.task, args.profile,
                             robust=not args.no_robust_crop, common=common, report=report, isis_regions=isis_regions,
-                            crop_by_isis_region=args.crop_by_isis_region)
+                            crop_by_isis_region=args.crop_by_isis_region,
+                            roi_subset=args.roi_subset.split(",") if args.roi_subset else None)
     args.output.mkdir(parents=True, exist_ok=True)
     labels = np.asarray(segmentation.dataobj, dtype=np.uint8)
     labels.ravel(order="F").tofile(args.output / "labels.u8")

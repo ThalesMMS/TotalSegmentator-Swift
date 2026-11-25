@@ -1,3 +1,12 @@
+//
+//  ModelBundleContractTests.swift
+//  CompactPipelineTests
+//
+//  IsiX issue #2754: the v2 bundle contract and the catalog of trusted bundles.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 

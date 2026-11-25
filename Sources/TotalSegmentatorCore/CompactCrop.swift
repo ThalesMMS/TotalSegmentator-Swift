@@ -1,3 +1,13 @@
+//
+//  CompactCrop.swift
+//  TotalSegmentatorCore
+//
+//  The box a task runs on (`cropping.py`, IsiX issue #2757): voxel indices of the original grid,
+//  before the canonical reorientation, with exclusive upper bounds.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 // Native adaptation of TotalSegmentator's crop to a mask (see NOTICE and docs/SOURCES.md).
 import Foundation
 

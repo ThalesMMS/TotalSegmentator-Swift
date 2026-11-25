@@ -1,3 +1,12 @@
+//
+//  MLXProcessMemory.swift
+//  TotalSegmentatorMLXPipeline
+//
+//  Process memory as the kernel accounts it for jetsam; Metal allocations are included.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Darwin
 #if os(iOS)
 import os

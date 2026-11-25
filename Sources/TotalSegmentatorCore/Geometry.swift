@@ -1,3 +1,13 @@
+//
+//  Geometry.swift
+//  TotalSegmentatorCore
+//
+//  Models affine volume geometry and computes coordinate transforms, orientation, spacing, and
+//  cropped grids.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 public struct Affine: Sendable {

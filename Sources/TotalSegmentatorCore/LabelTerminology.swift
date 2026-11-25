@@ -1,3 +1,13 @@
+//
+//  LabelTerminology.swift
+//  TotalSegmentatorCore
+//
+//  Resolves TotalSegmentator labels to SNOMED CT terminology, display names, and task-specific
+//  colors.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 /// SNOMED CT codes, display names and colours of the TotalSegmentator labels, per task (Isis issues #2503 and

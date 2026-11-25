@@ -1,3 +1,13 @@
+//
+//  MLXPresetStep.swift
+//  TotalSegmentatorMLXPipeline
+//
+//  The model of a preset that is running (IsiX issue #2757): the crop model locating the task's
+//  region, then the task's own model, then the model that refines its result (IsiX issue #2760).
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 /// The model of a preset that is running (Isis issue #2757): the crop model locating the task's region,

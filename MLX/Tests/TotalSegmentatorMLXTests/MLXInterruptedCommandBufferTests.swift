@@ -1,3 +1,12 @@
+//
+//  MLXInterruptedCommandBufferTests.swift
+//  TotalSegmentatorMLXTests
+//
+//  Issue #2790: a block cut short by iOS is computed again; any other error ends the run at once.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 @testable import TotalSegmentatorMLX
 import XCTest
 

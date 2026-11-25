@@ -1,3 +1,12 @@
+//
+//  Runner.swift
+//  TSMLXValidate
+//
+//  Runs MLX operator and model validation against reference tensors and writes comparison reports.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import os
 import TotalSegmentatorMLX

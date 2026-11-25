@@ -1,3 +1,14 @@
+//
+//  CompactPreprocessing.swift
+//  TotalSegmentatorCore
+//
+//  TotalSegmentator's outer resampling followed by nnU-Net's preprocessing of any single-channel 3D
+//  plan (IsiX issue #2756): transpose, crop to the nonzero region, CT or ZScore normalization, and
+//  resampling to the plan's spacing.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 /// TotalSegmentator's outer resampling followed by nnU-Net's preprocessing of any single-channel 3D plan

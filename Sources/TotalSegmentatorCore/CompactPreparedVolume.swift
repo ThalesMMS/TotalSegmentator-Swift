@@ -1,3 +1,12 @@
+//
+//  CompactPreparedVolume.swift
+//  TotalSegmentatorCore
+//
+//  Carries preprocessed volume samples and the geometry needed to restore model outputs.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 public struct CompactPreparedVolume: Sendable {

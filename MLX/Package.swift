@@ -1,4 +1,14 @@
 // swift-tools-version: 6.0
+
+//
+//  Package.swift
+//  TotalSegmentatorMLX
+//
+//  Declares the TotalSegmentatorMLX package products, dependencies, and build targets.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import PackageDescription
 
 let package = Package(
@@ -11,7 +21,7 @@ let package = Package(
         .executable(name: "ts-mlx-volume-validate", targets: ["TSMLXVolumeValidate"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ml-explore/mlx-swift.git", revision: "ab924c82ead3b970caaa1c0ac11171de23f0305a"),
+        .package(url: "https://github.com/ml-explore/mlx-swift.git", exact: "0.32.3"),
         .package(path: "..")
     ],
     targets: [

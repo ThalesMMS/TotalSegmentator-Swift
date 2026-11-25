@@ -1,3 +1,13 @@
+//
+//  ModelManifest.swift
+//  TotalSegmentatorMLX
+//
+//  Reads and validates segmentation model manifests, architecture shapes, and weight-file
+//  integrity.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import CryptoKit
 import Foundation
 

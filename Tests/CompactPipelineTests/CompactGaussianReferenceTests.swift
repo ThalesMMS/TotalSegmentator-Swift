@@ -1,3 +1,12 @@
+//
+//  CompactGaussianReferenceTests.swift
+//  CompactPipelineTests
+//
+//  Tests that the compact Gaussian weighting map matches the reference Float16 values.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import XCTest
 @testable import TotalSegmentatorCore

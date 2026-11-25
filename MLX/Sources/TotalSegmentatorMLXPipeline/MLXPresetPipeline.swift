@@ -1,3 +1,17 @@
+//
+//  MLXPresetPipeline.swift
+//  TotalSegmentatorMLXPipeline
+//
+//  Runs a task of the catalog (IsiX issue #2757): when the task crops, the crop model first
+//  segments the whole volume; the union of the region's labels, grown by the catalog's margin,
+//  bounds the box the task's model runs on, and its labels are pasted back into the original grid
+//  (`--robust_crop` upstream). The task's postprocessing runs on the model's working grid, after
+//  its parts are combined there (IsiX issue #2760). One run at a time; each model loads, runs with
+//  its own memory admission, and unloads before the next.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorCore
 
@@ -21,8 +35,11 @@ public actor MLXPresetPipeline {
     /// `bundle` returns the bundle of a dataset: the task's own and its crop model's. A `reusedRegion` of the
     /// crop model's dataset, on the source's grid, replaces running the crop model. `smallBlobCubicMillimeters`
     /// removes smaller components of every label (`--remove_small_blobs`).
+    /// `roiSubset` names structures of `total` or `total_mr` (`--roi_subset` upstream): the task's crop model
+    /// bounds them, only the parts that predict one of them run, and the result keeps only them.
     public func run(source: ScalarVolumeView, task: String, profile: TaskCatalog.ProfileName, catalog: TaskCatalog,
                     bundle: @Sendable (Int) throws -> URL, reusedRegion: MLXReusedRegion? = nil,
+                    roiSubset: Set<String>? = nil,
                     smallBlobCubicMillimeters: Double? = nil,
                     cancellation: CancellationToken,
                     options: MLXInferenceOptions = .init(),
@@ -31,7 +48,8 @@ public actor MLXPresetPipeline {
                     stage: @escaping @Sendable (MLXVolumeStage) -> Void = { _ in },
                     progress: @escaping @Sendable (Int, Int) -> Void = { _, _ in }) async throws -> MLXPresetResult {
         try await run(source: source, task: task, profile: profile, catalog: catalog, bundle: bundle,
-                      reusedRegion: reusedRegion, smallBlobCubicMillimeters: smallBlobCubicMillimeters,
+                      reusedRegion: reusedRegion, roiSubset: roiSubset,
+                      smallBlobCubicMillimeters: smallBlobCubicMillimeters,
                       cancellation: cancellation, step: step, stage: stage, progress: progress) {
             source, bundleURL, stage, progress in
             try await MLXVolumePipeline.shared.runOnWorkingGrid(source: source, bundleURL: bundleURL,
@@ -44,6 +62,7 @@ public actor MLXPresetPipeline {
     /// The same run with `model` in place of the MLX volume pipeline.
     func run(source: ScalarVolumeView, task: String, profile: TaskCatalog.ProfileName, catalog: TaskCatalog,
              bundle: @Sendable (Int) throws -> URL, reusedRegion: MLXReusedRegion? = nil,
+             roiSubset: Set<String>? = nil,
              smallBlobCubicMillimeters: Double? = nil, cancellation: CancellationToken,
              step: @escaping @Sendable (MLXPresetStep) -> Void, stage: @escaping @Sendable (MLXVolumeStage) -> Void,
              progress: @escaping @Sendable (Int, Int) -> Void, model: ModelRun) async throws -> MLXPresetResult {
@@ -51,9 +70,11 @@ public actor MLXPresetPipeline {
         running = true
         defer { running = false }
         let reused = reusedRegion.flatMap { $0.labels.dimensions == source.dimensions ? $0 : nil }
-        let plan = Plan(catalog: catalog, reused: reused, count: try Self.modelCount(task, profile, catalog, reused))
+        let plan = Plan(catalog: catalog, reused: reused,
+                        count: try Self.modelCount(task, profile, catalog, reused, roiSubset: roiSubset))
         var next = 0
         return try await execute(source: source, task: task, profile: profile, plan: plan, next: &next,
+                                 roiSubset: roiSubset,
                                  smallBlobCubicMillimeters: smallBlobCubicMillimeters, bundle: bundle,
                                  cancellation: cancellation, step: step, stage: stage, progress: progress, model: model)
     }
@@ -66,12 +87,14 @@ public actor MLXPresetPipeline {
                                                            profile: TaskCatalog.ProfileName, catalog: TaskCatalog,
                                                            bundle: (Int) throws -> URL,
                                                            reusedRegionDataset: Int? = nil,
+                                                           roiSubset: Set<String>? = nil,
                                                            smallBlobCubicMillimeters: Double? = nil,
                                                            options: MLXInferenceOptions = .init()) throws -> Int {
         try withoutActuallyEscaping(bundle) { bundle in
             let estimate = Estimate(dimensionsXYZ: dimensionsXYZ, spacingXYZ: spacingXYZ, catalog: catalog,
                                     bundle: bundle, reusedRegionDataset: reusedRegionDataset, options: options)
-            return try estimate.peakBytes(task, profile, held: 0, smallBlobCubicMillimeters: smallBlobCubicMillimeters)
+            return try estimate.peakBytes(task, profile, held: 0, roiSubset: roiSubset,
+                                          smallBlobCubicMillimeters: smallBlobCubicMillimeters)
         } + MLXVolumePipeline.reserveBytes
     }
 
@@ -97,21 +120,22 @@ public actor MLXPresetPipeline {
         }
 
         /// The peak of `task` while the run already holds `held` bytes.
-        func peakBytes(_ task: String, _ profile: TaskCatalog.ProfileName?, held: Int,
+        func peakBytes(_ task: String, _ profile: TaskCatalog.ProfileName?, held: Int, roiSubset: Set<String>? = nil,
                        smallBlobCubicMillimeters: Double? = nil) throws -> Int {
             let (record, settings) = try MLXPresetPipeline.settings(task, profile, catalog)
             var held = held, peak = 0
-            if let region = record.crop {
-                if let dataset = region.model.dataset {
+            if let region = try MLXPresetPipeline.region(task, record: record, catalog: catalog, roiSubset: roiSubset) {
+                if let dataset = region.dataset {
                     if dataset != reusedRegionDataset { peak = try held + model(dataset).peakBytes }
                 } else {
-                    peak = try peakBytes(region.model.task, region.model.profile, held: held)
+                    peak = try peakBytes(region.task, region.profile, held: held)
                 }
                 // The region's labels, until the box is cut.
                 held += labelBytes
             }
             var working = 0
-            for (index, dataset) in (settings.parts?.map(\.dataset) ?? [settings.datasets[0]]).enumerated() {
+            let parts = MLXPresetPipeline.parts(settings, roiSubset: roiSubset)
+            for (index, dataset) in (parts?.map(\.dataset) ?? [settings.datasets[0]]).enumerated() {
                 let own = try model(dataset)
                 // After the first part, the combined labels on the parts' working grid.
                 peak = max(peak, held + own.peakBytes + (index == 0 ? 0 : 2 * own.workingVoxelCount))
@@ -138,6 +162,41 @@ public actor MLXPresetPipeline {
         let count: Int
     }
 
+    /// The region a task runs on: the crop its catalog record declares or, for a `roiSubset`, the union of those
+    /// structures in the task's `fast` model (the 3 mm model of `--robust_crop`) with upstream's 20 mm.
+    struct Region {
+        let task: String
+        let profile: TaskCatalog.ProfileName?
+        let dataset: Int?
+        let labels: [String]
+        let marginMillimeters: [Double]
+    }
+
+    static func region(_ task: String, record: TaskCatalog.Record, catalog: TaskCatalog,
+                       roiSubset: Set<String>?) throws -> Region? {
+        guard let roiSubset else {
+            return record.crop.map { Region(task: $0.model.task, profile: $0.model.profile, dataset: $0.model.dataset,
+                                            labels: $0.labels, marginMillimeters: $0.marginMillimeters) }
+        }
+        guard ["total", "total_mr"].contains(task), record.crop == nil else {
+            throw TSError.unsupported("A structure subset applies to total and total_mr only")
+        }
+        guard !roiSubset.isEmpty, roiSubset.isSubset(of: Set(record.labels.values)) else {
+            throw TSError.invalid("The structure subset names structures \(task) does not segment")
+        }
+        guard let dataset = record.profiles[.fast]?.datasets.first else {
+            throw TSError.unsupported("The task catalog has no fast model of \(task) to crop with")
+        }
+        return Region(task: task, profile: .fast, dataset: dataset, labels: roiSubset.sorted(),
+                      marginMillimeters: [20, 20, 20])
+    }
+
+    /// The parts that predict a structure of `roiSubset`, upstream's selection; all of them without a subset.
+    static func parts(_ settings: TaskCatalog.Profile, roiSubset: Set<String>?) -> [TaskCatalog.Part]? {
+        guard let roiSubset else { return settings.parts }
+        return settings.parts?.filter { !Set($0.labels.values).isDisjoint(with: roiSubset) }
+    }
+
     private static func settings(_ task: String, _ profile: TaskCatalog.ProfileName?, _ catalog: TaskCatalog) throws
         -> (TaskCatalog.Record, TaskCatalog.Profile) {
         guard let record = catalog.record(task), record.availability.status == .supported,
@@ -155,12 +214,13 @@ public actor MLXPresetPipeline {
     /// The models a task loads: its crop model or first stage, unless a saved result replaces it, its parts and
     /// the model that refines them.
     private static func modelCount(_ task: String, _ profile: TaskCatalog.ProfileName?, _ catalog: TaskCatalog,
-                                   _ reused: MLXReusedRegion?) throws -> Int {
+                                   _ reused: MLXReusedRegion?, roiSubset: Set<String>? = nil) throws -> Int {
         let (record, settings) = try settings(task, profile, catalog)
-        let own = (settings.parts?.count ?? 1) + (record.postprocessing?.vertebraeBodyRefinement == nil ? 0 : 1)
-        guard let region = record.crop else { return own }
-        guard let dataset = region.model.dataset else {
-            return own + (try modelCount(region.model.task, region.model.profile, catalog, reused))
+        let own = (parts(settings, roiSubset: roiSubset)?.count ?? 1)
+            + (record.postprocessing?.vertebraeBodyRefinement == nil ? 0 : 1)
+        guard let region = try region(task, record: record, catalog: catalog, roiSubset: roiSubset) else { return own }
+        guard let dataset = region.dataset else {
+            return own + (try modelCount(region.task, region.profile, catalog, reused))
         }
         return own + (reused?.dataset == dataset ? 0 : 1)
     }
@@ -169,7 +229,7 @@ public actor MLXPresetPipeline {
     /// then its model or parts on the region's box, postprocessed on their working grid and pasted back into
     /// `source`'s grid. A first stage runs without `--remove_small_blobs`, as upstream's does.
     private func execute(source: ScalarVolumeView, task: String, profile: TaskCatalog.ProfileName?, plan: Plan,
-                         next: inout Int, smallBlobCubicMillimeters: Double? = nil,
+                         next: inout Int, roiSubset: Set<String>? = nil, smallBlobCubicMillimeters: Double? = nil,
                          bundle: @Sendable (Int) throws -> URL, cancellation: CancellationToken,
                          step: @escaping @Sendable (MLXPresetStep) -> Void,
                          stage: @escaping @Sendable (MLXVolumeStage) -> Void,
@@ -178,18 +238,18 @@ public actor MLXPresetPipeline {
         var input = source
         var crop: CompactCrop?
         var reusedSource: String?
-        if let region = record.crop {
+        if let region = try Self.region(task, record: record, catalog: plan.catalog, roiSubset: roiSubset) {
             let organs: LabelVolume
-            if let dataset = region.model.dataset, let reused = plan.reused, reused.dataset == dataset {
+            if let dataset = region.dataset, let reused = plan.reused, reused.dataset == dataset {
                 organs = reused.labels
                 reusedSource = reused.source
-            } else if let dataset = region.model.dataset {
-                step(MLXPresetStep(index: next, count: plan.count, purpose: .locatingRegion, task: region.model.task))
+            } else if let dataset = region.dataset {
+                step(MLXPresetStep(index: next, count: plan.count, purpose: .locatingRegion, task: region.task))
                 next += 1
                 organs = try await model(source, try bundle(dataset), stage, progress).restored(cancellation: cancellation)
             } else {
                 // Two stages: the region comes from another task's whole preset (`teeth` upstream).
-                switch try await execute(source: source, task: region.model.task, profile: region.model.profile,
+                switch try await execute(source: source, task: region.task, profile: region.profile,
                                          plan: plan, next: &next, bundle: bundle, cancellation: cancellation,
                                          step: step, stage: stage, progress: progress, model: model) {
                 case let .segmented(labels, _): organs = labels
@@ -211,7 +271,7 @@ public actor MLXPresetPipeline {
             crop = box
         }
         var working: CompactWorkingLabels
-        if let parts = settings.parts {
+        if let parts = Self.parts(settings, roiSubset: roiSubset) {
             // Parts share the input, so they share its working grid, where upstream combines them.
             let finalLabels = Dictionary(record.labels.map { ($0.value, $0.key) }, uniquingKeysWith: { first, _ in first })
             var combination: CompactPartCombination?
@@ -260,6 +320,9 @@ public actor MLXPresetPipeline {
             let bodies = try await model(source, try bundle(dataset), stage, progress).restored(cancellation: cancellation)
             try cancellation.check()
             labels = try CompactPostprocessing.refined(labels, bodies: bodies, cancellation: cancellation)
+        }
+        if let roiSubset {
+            labels = try labels.keeping(names: roiSubset)
         }
         return .segmented(labels, crop: crop)
     }

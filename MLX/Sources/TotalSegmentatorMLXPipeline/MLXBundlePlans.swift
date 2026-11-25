@@ -1,3 +1,13 @@
+//
+//  MLXBundlePlans.swift
+//  TotalSegmentatorMLXPipeline
+//
+//  The network and grid a bundle's own `plans.json` declares for its configuration, in either
+//  nnU-Net plan format, so the store can check the manifest against it (IsiX issue #2754).
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorMLX
 

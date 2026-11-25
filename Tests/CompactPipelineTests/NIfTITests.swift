@@ -1,3 +1,13 @@
+//
+//  NIfTITests.swift
+//  CompactPipelineTests
+//
+//  Tests NIfTI round trips, scalar types, axis ordering, voxel spacing, and oblique affine
+//  metadata.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 @testable import TotalSegmentatorCore
 import XCTest
 

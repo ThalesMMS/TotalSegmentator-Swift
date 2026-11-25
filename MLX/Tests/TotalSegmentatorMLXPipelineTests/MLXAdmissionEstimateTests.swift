@@ -1,3 +1,12 @@
+//
+//  MLXAdmissionEstimateTests.swift
+//  TotalSegmentatorMLXPipelineTests
+//
+//  The panel warns before a run that may not fit this process's memory (IsiX issues #2506, #2761).
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorCore
 @testable import TotalSegmentatorMLXPipeline
@@ -56,6 +65,8 @@ final class MLXAdmissionEstimateTests: XCTestCase {
 
     /// Issues #2767, #2768: a profile that failed the equivalence against upstream is refused with its reason.
     func test_profileThatFailedTheEquivalence_isRefusedWithItsReason() throws {
+        // Without the bundle the estimate skips; that skip must not count as the refusal.
+        _ = try bundle()
         XCTAssertThrowsError(try estimate([512, 512, 234], [0.5, 0.5, 1], profile: .fastest)) { error in
             XCTAssertTrue("\(error)".contains("not equivalent to upstream"), "\(error)")
         }

@@ -1,3 +1,13 @@
+//
+//  Runner.swift
+//  TSMLXVolumeValidate
+//
+//  Runs volume segmentation validation, checks model stores, and exports outputs and performance
+//  evidence.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorCore
 import TotalSegmentatorMLXPipeline
@@ -15,13 +25,14 @@ struct Runner {
             return
         }
         guard args.count >= 3, (args.count - 3).isMultiple(of: 2) else {
-            throw TSError.invalid("Usage: ts-mlx-volume-validate MODEL_BUNDLE INPUT.nii.gz OUTPUT_DIRECTORY [--patch D,H,W | --patch-scale S] [--channels-per-group N] [--task NAME --profile standard|fast|fastest [--crop-bundle BUNDLE [--crop-labels LABELS.u8]] [--bundles-root DIR] [--remove-small-blobs MM3]] | --store-check BUNDLE...")
+            throw TSError.invalid("Usage: ts-mlx-volume-validate MODEL_BUNDLE INPUT.nii.gz OUTPUT_DIRECTORY [--patch D,H,W | --patch-scale S] [--channels-per-group N] [--task NAME --profile standard|fast|fastest [--crop-bundle BUNDLE [--crop-labels LABELS.u8]] [--bundles-root DIR] [--remove-small-blobs MM3] [--roi-subset NAME,NAME...]] | --store-check BUNDLE...")
         }
         var patchSize: [Int]?
         var patchScale: Double?
         var channelsPerGroup = 4
         var task: String?, profile: TaskCatalog.ProfileName?, cropBundle: URL?, cropLabels: URL?, bundlesRoot: URL?
         var smallBlobs: Double?
+        var roiSubset: Set<String>?
         for index in stride(from: 3, to: args.count, by: 2) {
             switch args[index] {
             case "--patch":
@@ -51,6 +62,8 @@ struct Runner {
             case "--remove-small-blobs":
                 guard let value = Double(args[index + 1]), value > 0 else { throw TSError.invalid("Expected mm³") }
                 smallBlobs = value
+            // `--roi_subset` upstream: structures of total or total_mr (TotalSegmentator-Swift #18).
+            case "--roi-subset": roiSubset = Set(args[index + 1].split(separator: ",").map(String.init))
             default: throw TSError.invalid("Unknown option: \(args[index])")
             }
         }
@@ -93,10 +106,11 @@ struct Runner {
             presetReport["estimatedAdmissionBytes"] = try MLXPresetPipeline.estimatedAdmissionBytes(
                 dimensionsXYZ: source.dimensions.xyz, spacingXYZ: source.affine.spacing, task: task,
                 profile: profile ?? .standard, catalog: TaskCatalog.bundled(), bundle: bundleOf,
-                reusedRegionDataset: reused?.dataset, smallBlobCubicMillimeters: smallBlobs, options: options)
+                reusedRegionDataset: reused?.dataset, roiSubset: roiSubset, smallBlobCubicMillimeters: smallBlobs,
+                options: options)
             let outcome = try await MLXPresetPipeline.shared.run(
                 source: source, task: task, profile: profile ?? .standard, catalog: TaskCatalog.bundled(),
-                bundle: bundleOf, reusedRegion: reused, smallBlobCubicMillimeters: smallBlobs,
+                bundle: bundleOf, reusedRegion: reused, roiSubset: roiSubset, smallBlobCubicMillimeters: smallBlobs,
                 cancellation: CancellationToken(), options: options,
                 step: { clock.step(); print("model=\($0.index + 1)/\($0.count) \($0.purpose) \($0.task) region=\($0.reusedRegionSource ?? "run")") },
                 stage: { clock.stage($0); print("stage=\($0.rawValue)") },
@@ -104,7 +118,7 @@ struct Runner {
             switch outcome {
             case let .segmented(labels, crop):
                 result = labels
-                presetReport.merge(["task": task, "cropLowerXYZ": crop?.lower as Any,
+                presetReport.merge(["task": task, "roiSubset": roiSubset?.sorted() as Any, "cropLowerXYZ": crop?.lower as Any,
                                     "cropUpperXYZ": crop?.upper as Any]) { _, new in new }
             case let .regionNotFound(region):
                 result = try LabelVolume(dimensions: source.dimensions, affine: source.affine,

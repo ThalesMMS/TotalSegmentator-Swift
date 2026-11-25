@@ -1,3 +1,13 @@
+//
+//  BenchmarkTelemetry.swift
+//  BenchmarkApp
+//
+//  Samples benchmark stages, process footprint, and Metal allocation metrics for performance
+//  reports.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Darwin
 import Foundation
 import Metal

@@ -33,11 +33,13 @@ código removido continua no histórico do Git, e a descrição da última entre
   (origem `bundled`, `hosted` ou `imported`, licença `open` ou `licensed` tirada do catálogo de tarefas, e o
   endereço do release), e `publish_mlx_bundles.py` publica os bundles `hosted` em [ThalesMMS/TotalSegmentator-MLX](https://github.com/ThalesMMS/TotalSegmentator-MLX), com os
   textos de `tools/model_repository/`.
-- `scripts/`: medições no iPhone/iPad com o Isis.
+- `scripts/`: medições no iPhone com o Isis: host isolado (`ios_device_benchmark.py`), protocolo e cenários do viewer
+  (`ios_device_isis_protocol.py`, `ios_device_isis_summarize.py`) e trace de alocações (`ios_device_allocations.py`).
 - `BenchmarkApp/` e `DeviceUITests/`: sondas de desempenho no aparelho.
 - `validation/mlx/`: registros datados das execuções MLX.
 
-Veja [implementação, limites e evidências](docs/MLX_IOS_IMPLEMENTATION.md) e
+Veja [implementação, limites e evidências](docs/MLX_IOS_IMPLEMENTATION.md), a
+[validação física no iPhone 13 Pro Max](docs/IPHONE_VALIDATION.md), a [matriz de entrega](docs/MLX_DELIVERY_MATRIX.md) e
 [conversão dos pesos](docs/MLX_MODEL_CONVERSION.md). O ambiente Python offline está fixado em
 `requirements-mlx-export.txt`.
 

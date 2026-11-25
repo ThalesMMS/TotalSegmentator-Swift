@@ -1,0 +1,465 @@
+{
+  "app": "IsiX Release (-O) with device-test hooks, signed for development; model total fast Dataset297 FP16 included in the app",
+  "device": "iPhone 13 Pro Max (iPhone14,3), iOS 27.2.1 (24B156)",
+  "format": "ts-iphone-isis-gates-v1",
+  "parity": {
+    "cenovixTotalFastVsPyTorch": {
+      "clinicalValidation": false,
+      "deviceLabelsSHA256": "c738ff20c1e93974f2d59812dbcbcac50801cd7ed13bb97f5015f5d1aeb97116",
+      "deviceStructures": 51,
+      "differingVoxels": 22450,
+      "format": "ts-device-label-comparison-v1",
+      "gates": {
+        "eligibleVoxels": 100,
+        "labelAgreement": 0.995,
+        "minimumEligibleDice": 0.99
+      },
+      "labelAgreement": 0.9997627702115975,
+      "minimumEligibleDice": 0.996938025638932,
+      "passed": true,
+      "precision": "fp16",
+      "referenceLabelsSHA256": "6caa1421bb82da258ecaf13a40e6874b260fd2b5c2989d72b293a57fd1f7febb",
+      "referenceStructures": 51,
+      "shapeXYZ": [
+        512,
+        512,
+        361
+      ],
+      "vanishedStructures": [],
+      "voxels": 94633984,
+      "worstEligibleLabels": [
+        117,
+        114,
+        20,
+        3,
+        31
+      ]
+    },
+    "cenovixTotalStandardVsUpstream": {
+      "agreement": 0.9999482321276889,
+      "device": "iPhone 13 Pro Max, IsiX Release, FP16",
+      "format": "ts-device-label-comparison-v1",
+      "minimumDice": 0.9983677910772579,
+      "missingStructures": [],
+      "passed": true,
+      "reference": "upstream nnUNet_predict_image on CPU, no TTA",
+      "series": "Cenovix CT (public OsiriX sample), 512x512x361",
+      "task": "total standard (1.5 mm, 5 parts)"
+    },
+    "melanixTotalFastVsPyTorch": {
+      "clinicalValidation": false,
+      "deviceLabelsSHA256": "fe932ceced244eb08d5935dc5d2eab6a06eb0a350d8f19a44e5c3fce4581d4d8",
+      "deviceStructures": 114,
+      "differingVoxels": 10214,
+      "format": "ts-device-label-comparison-v1",
+      "gates": {
+        "eligibleVoxels": 100,
+        "labelAgreement": 0.995,
+        "minimumEligibleDice": 0.99
+      },
+      "labelAgreement": 0.9999676115395918,
+      "minimumEligibleDice": 0.9970845481049563,
+      "passed": true,
+      "precision": "fp16",
+      "referenceLabelsSHA256": "cba2e274d4e9cf50b7ea5da62d7f8c2e4fda0fd24c48e102e8ab088bfab907b9",
+      "referenceStructures": 114,
+      "shapeXYZ": [
+        512,
+        512,
+        1203
+      ],
+      "vanishedStructures": [],
+      "voxels": 315359232,
+      "worstEligibleLabels": [
+        59,
+        19,
+        60,
+        117,
+        7
+      ]
+    }
+  },
+  "privacy": "Aggregates only; screenshots, labels and logs stay in the private .mlx-validation directory.",
+  "recordedOn": "2026-11-25",
+  "regionsAtPeak": {
+    "byTag": [
+      {
+        "dirtyMiB": 1457.9,
+        "kind": "IOAccelerator (GPU buffers)",
+        "largestRegionMiB": 703.0,
+        "regions": 1367,
+        "tag": 100,
+        "virtualMiB": 1555.3
+      },
+      {
+        "dirtyMiB": 131.5,
+        "kind": "malloc large",
+        "largestRegionMiB": 64.2,
+        "regions": 5,
+        "tag": 3,
+        "virtualMiB": 146.6
+      },
+      {
+        "dirtyMiB": 72.2,
+        "kind": "malloc small",
+        "largestRegionMiB": 4.0,
+        "regions": 450,
+        "tag": 2,
+        "virtualMiB": 284.0
+      },
+      {
+        "dirtyMiB": 28.6,
+        "kind": "IOSurface",
+        "largestRegionMiB": 11.2,
+        "regions": 5,
+        "tag": 88,
+        "virtualMiB": 28.6
+      },
+      {
+        "dirtyMiB": 12.3,
+        "kind": "untagged (reserved virtual ranges)",
+        "largestRegionMiB": 51526.3,
+        "regions": 209,
+        "tag": 0,
+        "virtualMiB": 59270.5
+      },
+      {
+        "dirtyMiB": 1.6,
+        "kind": "unshared pmap",
+        "largestRegionMiB": 32.0,
+        "regions": 4,
+        "tag": 35,
+        "virtualMiB": 91.0
+      },
+      {
+        "dirtyMiB": 0.7,
+        "kind": "stack",
+        "largestRegionMiB": 1.0,
+        "regions": 40,
+        "tag": 30,
+        "virtualMiB": 11.4
+      },
+      {
+        "dirtyMiB": 0.1,
+        "kind": "skywalk",
+        "largestRegionMiB": 72.0,
+        "regions": 16,
+        "tag": 87,
+        "virtualMiB": 74.3
+      },
+      {
+        "dirtyMiB": 0.0,
+        "kind": "",
+        "largestRegionMiB": 64.0,
+        "regions": 1,
+        "tag": 22,
+        "virtualMiB": 64.0
+      },
+      {
+        "dirtyMiB": 0.0,
+        "kind": "guard",
+        "largestRegionMiB": 393216.0,
+        "regions": 2,
+        "tag": 31,
+        "virtualMiB": 394240.0
+      }
+    ],
+    "footprintAtInventoryMiB": 2454.0,
+    "largestRegions": [
+      {
+        "dirtyMiB": 0.0,
+        "tag": 31,
+        "virtualMiB": 393216.0
+      },
+      {
+        "dirtyMiB": 0.0,
+        "tag": 0,
+        "virtualMiB": 51526.3
+      },
+      {
+        "dirtyMiB": 0.0,
+        "tag": 31,
+        "virtualMiB": 1024.0
+      },
+      {
+        "dirtyMiB": 703.0,
+        "tag": 100,
+        "virtualMiB": 703.0
+      },
+      {
+        "dirtyMiB": 0.0,
+        "tag": 0,
+        "virtualMiB": 663.6
+      },
+      {
+        "dirtyMiB": 0.0,
+        "tag": 0,
+        "virtualMiB": 601.5
+      },
+      {
+        "dirtyMiB": 0.0,
+        "tag": 0,
+        "virtualMiB": 440.6
+      },
+      {
+        "dirtyMiB": 196.0,
+        "tag": 100,
+        "virtualMiB": 196.0
+      },
+      {
+        "dirtyMiB": 0.0,
+        "tag": 0,
+        "virtualMiB": 187.6
+      },
+      {
+        "dirtyMiB": 0.0,
+        "tag": 0,
+        "virtualMiB": 125.2
+      }
+    ],
+    "run": "gate-visual2 first run (MELANIX total fast)",
+    "sampledPeakFootprintMiB": 3017.9,
+    "volumeSizedBuffersFor512x512x1203": {
+      "float32MiB": 1203.0,
+      "float64MiB": 2406.0,
+      "uint8LabelsMiB": 300.8
+    }
+  },
+  "scenarios": {
+    "gate-background": [
+      "first run: Failed: Not enough memory for the selected profile (2272 MiB needed, 2186 MiB free) saved=3",
+      "second run: Segmenting 2/40",
+      "background now",
+      "background worker ended outcome=cancelled(ViewerUI.NativeSegmentationCancellationReason.leftForeground) status=Cancelled: left the foreground running=false saved=3",
+      "background after return outcome=cancelled(ViewerUI.NativeSegmentationCancellationReason.leftForeground) status=Cancelled: left the foreground running=false saved=3",
+      "view after-background frame=0/1203",
+      "protocol finished"
+    ],
+    "gate-cancel": [
+      "first run: Completed · total fast · 117 labels · MLX Swift · 111 s · Saved in this study as “TotalSegmentator total fast (experimental)” saved=2",
+      "second run: Segmenting 2/40",
+      "cancel acknowledged status=Cancelling publishedMs=0.13829166709911078 nextFrameMs=24.31658333807718",
+      "cancel worker ended ms=157.3200833372539 outcome=cancelled(ViewerUI.NativeSegmentationCancellationReason.user) status=Cancelled running=false saved=2",
+      "view after-cancel frame=0/1203",
+      "protocol finished"
+    ],
+    "gate-series": [
+      "first run: Completed · total fast · 117 labels · MLX Swift · 136 s · Saved in this study as “TotalSegmentator total fast (experimental)” saved=3",
+      "second run: Failed: Not enough memory for the selected profile (2272 MiB needed, 2149 MiB free)",
+      "series switched ms=1177.1661666716682 active=true overlayOnOther=false outcome=failed(reason: \"Not enough memory: the run needs 2.22 GB and 2.1 GB is free. Close other studies.\") status=Failed: Not enough memory for the selected profile (2272 MiB needed, 2149 MiB free) running=false saved=0",
+      "view other-series frame=0/838",
+      "series back outcome=failed(reason: \"Not enough memory: the run needs 2.22 GB and 2.1 GB is free. Close other studies.\") status=Failed: Not enough memory for the selected profile (2272 MiB needed, 2149 MiB free) running=false saved=3",
+      "view original-series frame=0/1203",
+      "protocol finished"
+    ],
+    "gate-series2": [
+      "first run: Completed · total fast · 117 labels · MLX Swift · 137 s · Saved in this study as “TotalSegmentator total fast (experimental)” saved=1",
+      "second run: Segmenting 2/40",
+      "series switched ms=1491.8885833321838 active=true overlayOnOther=false outcome=cancelled(ViewerUI.NativeSegmentationCancellationReason.seriesChanged) status=Cancelled: series changed running=false saved=0",
+      "view other-series frame=0/838",
+      "series back outcome=cancelled(ViewerUI.NativeSegmentationCancellationReason.seriesChanged) status=Cancelled: series changed running=false saved=1",
+      "view original-series frame=0/1203",
+      "protocol finished"
+    ],
+    "gate-visual2": [
+      "first run: Completed · total fast · 117 labels · MLX Swift · 133 s · Saved in this study as “TotalSegmentator total fast (experimental)” saved=1",
+      "view first frame=0/1203",
+      "view last frame=1202/1203",
+      "view middle frame=601/1203",
+      "view lower-third frame=801/1203",
+      "view zoom-2x frame=801/1203",
+      "view zoom-2x-pan frame=801/1203",
+      "view rotate-90 frame=801/1203",
+      "view flip-horizontal frame=801/1203",
+      "view flip-vertical frame=801/1203",
+      "view reset frame=801/1203",
+      "protocol finished"
+    ],
+    "screenshots": "gate-visual2: first, last, middle, lower-third, zoom-2x, zoom-2x-pan, rotate-90, flip-horizontal, flip-vertical, reset; captured with devicectl device capture screenshot (real composed screen) and inspected: the overlay stays on the anatomy in every view."
+  },
+  "scrollDuringInference": {
+    "melanix-scroll": {
+      "frames": {
+        "format": "isis-native-segmentation-frames-v1",
+        "frameCount": 31162,
+        "framesOver100Milliseconds": 124,
+        "hitchCount": 482,
+        "hitchThresholdMilliseconds": 25.001500005600974,
+        "hitchTimeMilliseconds": 32522.909289960808,
+        "maxIntervalMilliseconds": 1332.523624994792,
+        "medianIntervalMilliseconds": 16.66766667040065,
+        "p95IntervalMilliseconds": 16.66783333348576,
+        "p99IntervalMilliseconds": 47.783833331777714,
+        "refreshMilliseconds": 16.66766667040065,
+        "run": 1,
+        "scrollSteps": 14880
+      },
+      "run": [
+        {
+          "availableAtStartMiB": 3331.2,
+          "footprintAtStartMiB": 764.8,
+          "largestSampleGapMs": 56.4,
+          "peakFootprintMiB": 3193.2,
+          "seconds": 562.9,
+          "status": "Completed · total fast · 117 labels · MLX Swift · 551 s",
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        }
+      ]
+    },
+    "melanix-scroll2": {
+      "frames": {
+        "format": "isis-native-segmentation-frames-v1",
+        "frameCount": 33932,
+        "framesOver100Milliseconds": 252,
+        "hitchCount": 4476,
+        "hitchThresholdMilliseconds": 25.001500005600974,
+        "hitchTimeMilliseconds": 155102.1969415815,
+        "longIntervalsAtRunStart": [
+          285,
+          997
+        ],
+        "longIntervalsOver200ms": 34,
+        "longIntervalsOver300ms": 7,
+        "maxIntervalAfterRunStartMs": 405,
+        "maxIntervalMilliseconds": 997.2790833344334,
+        "medianIntervalMilliseconds": 16.66766667040065,
+        "p95IntervalMilliseconds": 47.96891666774172,
+        "p99IntervalMilliseconds": 90.34979166608537,
+        "refreshMilliseconds": 16.66766667040065,
+        "run": 1,
+        "scrollSteps": 16494
+      },
+      "run": [
+        {
+          "availableAtStartMiB": 3089.8,
+          "footprintAtStartMiB": 1006.2,
+          "largestSampleGapMs": 52.5,
+          "peakFootprintMiB": 3326.1,
+          "seconds": 733.0,
+          "status": "Completed · total fast · 117 labels · MLX Swift · 724 s",
+          "task": "total fast",
+          "thermalStates": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "melanix-scroll3": {
+      "frames": {
+        "format": "isis-native-segmentation-frames-v1",
+        "frameCount": 5252,
+        "framesOver100Milliseconds": 13,
+        "hitchCount": 282,
+        "hitchThresholdMilliseconds": 25.001499994687038,
+        "hitchTimeMilliseconds": 8980.37733433739,
+        "maxIntervalMilliseconds": 463.7922499969136,
+        "medianIntervalMilliseconds": 16.66766667040065,
+        "p95IntervalMilliseconds": 27.273375002550893,
+        "p99IntervalMilliseconds": 59.285333336447366,
+        "refreshMilliseconds": 16.66766666312469,
+        "run": 1,
+        "scrollSteps": 2419
+      },
+      "run": [
+        {
+          "availableAtStartMiB": 2617.2,
+          "footprintAtStartMiB": 1478.8,
+          "largestSampleGapMs": 51.2,
+          "peakFootprintMiB": 3567.8,
+          "seconds": 96.9,
+          "status": "Failed: Not enough memory for the selected profile (1070 MiB needed, 906 MiB free)",
+          "task": "total fast",
+          "thermalStates": [
+            2
+          ]
+        }
+      ]
+    },
+    "note": "Scripted scrolling of ~30 slices per second through the 1203-slice series while total fast runs; frame intervals from a CADisplayLink on the main run loop (60 Hz). melanix-scroll3 ran after the source-frame geometry moved off the main actor."
+  },
+  "series": "MELANIX CT WB_Native_2mm, 512x512x1203 (public OsiriX sample); Cenovix CT 512x512x361 (public OsiriX sample)",
+  "totalStandard1p5mm": {
+    "cenovix": [
+      {
+        "availableAtStartMiB": 3700.0,
+        "footprintAtStartMiB": 396.0,
+        "largestSampleGapMs": 51.0,
+        "peakFootprintMiB": 1756.3,
+        "seconds": 76.1,
+        "status": "Completed · total standard · 117 labels · MLX Swift · 74 s",
+        "task": "total standard",
+        "thermalStates": [
+          2
+        ]
+      }
+    ],
+    "cenovixTotalFast": [
+      {
+        "availableAtStartMiB": 3674.5,
+        "footprintAtStartMiB": 421.5,
+        "largestSampleGapMs": 50.9,
+        "peakFootprintMiB": 1546.8,
+        "seconds": 4.0,
+        "status": "Completed · total fast · 117 labels · MLX Swift · 3 s",
+        "task": "total fast",
+        "thermalStates": [
+          2
+        ]
+      }
+    ],
+    "melanix": [
+      {
+        "availableAtStartMiB": 2627.7,
+        "footprintAtStartMiB": 1468.3,
+        "largestSampleGapMs": 50.9,
+        "peakFootprintMiB": 2542.2,
+        "seconds": 3.3,
+        "status": "Failed: Not enough memory for the selected profile (3253 MiB needed, 1553 MiB free)",
+        "task": "total standard",
+        "thermalStates": [
+          2
+        ]
+      }
+    ]
+  },
+  "uiTests": {
+    "note": "XCUITest on the physical iPhone, Release (-O) IsiX with device-test hooks; each run needs the on-device 'Enable UI Automation' confirmation.",
+    "lifecycle": {
+      "test": "test_totalSegmentator_deviceGateCancelSeriesSwitchAndBackground",
+      "result": "passed",
+      "seconds": 391,
+      "steps": [
+        "completed run",
+        "panel cancel keeps the saved result",
+        "series opened from the list during a run: run ends, no overlay on the other series",
+        "Home button during a run: back in the foreground with no active run, saved result kept"
+      ]
+    },
+    "offline": {
+      "test": "test_totalSegmentator_deviceGateOfflineOverlayGesturesAndFilesImport",
+      "radios": "Airplane Mode on and Wi-Fi off through Settings after the study opened; original state restored and checked by the teardown",
+      "offlineRun": {
+        "result": "completed",
+        "secondsReportedByTheApp": 229,
+        "structuresSaved": 114,
+        "savedAs": "DICOM SEG series"
+      },
+      "gestures": [
+        "swipe up x3",
+        "swipe down x3",
+        "pinch 2x",
+        "drag",
+        "double tap"
+      ],
+      "filesImport": {
+        "result": "not completed on the device",
+        "reached": "Files picker under Advanced, Browse > On My iPhone, folder shared by BenchmarkApp",
+        "detail": "The picker's folder is a cell identified '<name>, Container'; the gate now taps that cell. The rerun with this change did not start because the on-device automation confirmation was not given."
+      }
+    }
+  }
+}

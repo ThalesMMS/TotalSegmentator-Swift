@@ -1,3 +1,13 @@
+//
+//  MLXReusedRegion.swift
+//  TotalSegmentatorMLXPipeline
+//
+//  A saved result of a preset's crop model on the same volume (IsiX issue #2758): its labels on the
+//  source grid replace a run of the crop model.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorCore
 

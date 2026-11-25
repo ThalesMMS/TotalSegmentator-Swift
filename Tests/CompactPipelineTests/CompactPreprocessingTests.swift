@@ -1,3 +1,13 @@
+//
+//  CompactPreprocessingTests.swift
+//  CompactPipelineTests
+//
+//  Tests Compact Preprocessing behavior. Covers prepare uses crop ct normalization and preserves
+//  geometry, pairwise sum matches numpy float32, reduction runs follow numpy buffered rows.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 

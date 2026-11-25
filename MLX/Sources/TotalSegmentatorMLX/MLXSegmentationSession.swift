@@ -1,3 +1,13 @@
+//
+//  MLXSegmentationSession.swift
+//  TotalSegmentatorMLX
+//
+//  Owns MLX model state, execution streams, and segmentation arrays within a serialized inference
+//  session.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import Metal
 import MLX
@@ -7,9 +17,14 @@ public enum MLXPrecision: String, Codable, Sendable { case float32, mixedFloat16
 public struct MLXSessionConfiguration: Codable, Sendable {
     public var precision: MLXPrecision
     public var cacheLimitBytes: Int
-    public init(precision: MLXPrecision = .float32, cacheLimitBytes: Int = 64 * 1_048_576) {
+    /// Whether the session bounds and clears MLX's buffer cache while its weights are loaded. A host whose other
+    /// MLX models share the allocator passes false, or true only while it holds exclusive GPU ownership for the
+    /// run: the session restores the host's cache limit when it unloads.
+    public var managesSharedAllocator: Bool
+    public init(precision: MLXPrecision = .float32, cacheLimitBytes: Int = 64 * 1_048_576, managesSharedAllocator: Bool = true) {
         self.precision = precision
         self.cacheLimitBytes = cacheLimitBytes
+        self.managesSharedAllocator = managesSharedAllocator
     }
 }
 
@@ -40,7 +55,7 @@ public struct MLXLoadReport: Codable, Sendable {
     public let memory: MLXMemoryMetrics
 }
 
-/// The single process-wide owner of MLX arrays, stream, and allocator settings.
+/// Owns segmentation arrays/stream. Shared hosts disable allocator mutations.
 /// No GPU work runs on MainActor. Public values contain no MLXArray references.
 public actor MLXSegmentationSession {
     public static let shared = MLXSegmentationSession()
@@ -49,6 +64,8 @@ public actor MLXSegmentationSession {
     private var executionStream: MLX.Stream?
     private var busy = false
     private var configuration = MLXSessionConfiguration()
+    /// The host's cache limit, put back at unload when the session managed the allocator.
+    private var hostCacheLimit: Int?
     private init() {}
 
     func stream() throws -> MLX.Stream {
@@ -79,11 +96,15 @@ public actor MLXSegmentationSession {
         let started = Date()
         let manifest = try MLXModelManifest.read(from: bundleURL)
         let weightsURLs = try manifest.verifyWeights(in: bundleURL)
+        self.configuration = configuration
         models = []
         stream.synchronize()
-        Memory.clearCache()
-        Memory.cacheLimit = configuration.cacheLimitBytes
-        Memory.peakMemory = 0
+        if configuration.managesSharedAllocator {
+            Memory.clearCache()
+            hostCacheLimit = hostCacheLimit ?? Memory.cacheLimit
+            Memory.cacheLimit = configuration.cacheLimitBytes
+            Memory.peakMemory = 0
+        }
         do {
             models = try weightsURLs.map { url in
                 try withError {
@@ -94,10 +115,9 @@ public actor MLXSegmentationSession {
         } catch {
             models = []
             stream.synchronize()
-            Memory.clearCache()
+            restoreHostAllocator()
             throw error
         }
-        self.configuration = configuration
         stream.synchronize()
         return MLXLoadReport(gpu: MTLCreateSystemDefaultDevice()?.name ?? "unknown", revision: MLXBackendInfo.revision,
                              precision: configuration.precision, weightsSHA256: manifest.weightsSHA256,
@@ -108,13 +128,20 @@ public actor MLXSegmentationSession {
         try requireIdle()
         executionStream?.synchronize()
         models = []
+        restoreHostAllocator()
+    }
+
+    private func restoreHostAllocator() {
+        guard configuration.managesSharedAllocator else { return }
         Memory.clearCache()
+        if let hostCacheLimit { Memory.cacheLimit = hostCacheLimit }
+        hostCacheLimit = nil
     }
 
     public func trimCache() throws -> MLXMemoryMetrics {
         try requireIdle()
         executionStream?.synchronize()
-        Memory.clearCache()
+        if configuration.managesSharedAllocator { Memory.clearCache() }
         return .current()
     }
 
@@ -175,7 +202,7 @@ public actor MLXSegmentationSession {
         var output: MLXArray?
         defer {
             output = nil
-            if Memory.cacheMemory > configuration.cacheLimitBytes { Memory.clearCache() }
+            if configuration.managesSharedAllocator && Memory.cacheMemory > configuration.cacheLimitBytes { Memory.clearCache() }
             busy = false
         }
         let started = Date()
@@ -240,7 +267,7 @@ public actor MLXSegmentationSession {
         }
         busy = true
         defer {
-            if Memory.cacheMemory > configuration.cacheLimitBytes { Memory.clearCache() }
+            if configuration.managesSharedAllocator && Memory.cacheMemory > configuration.cacheLimitBytes { Memory.clearCache() }
             busy = false
         }
         let gpu = try stream()
@@ -324,7 +351,7 @@ public actor MLXSegmentationSession {
         var features: [MLXArray] = []
         defer {
             features = []
-            if Memory.cacheMemory > configuration.cacheLimitBytes { Memory.clearCache() }
+            if configuration.managesSharedAllocator && Memory.cacheMemory > configuration.cacheLimitBytes { Memory.clearCache() }
             busy = false
         }
         try cancellationCheck()

@@ -1,71 +1,60 @@
 # Matriz de entrega e suporte
 
 Esta matriz acompanha o [roadmap #1](https://github.com/ThalesMMS/TotalSegmentator-Swift/issues/1).
-O marco anatômico é `total/fast`, Dataset297, fold 0, 3 mm, 117 estruturas, sem TTA.
-O modelo de 1,5 mm em cinco partes é a extensão posterior #18.
+O marco anatômico é `total/fast`, Dataset297, fold 0, 3 mm, 117 estruturas, sem TTA; a extensão #18 cobre o
+`total` standard de 1,5 mm em cinco partes e a seleção de estruturas.
+
+Desde 25/11/2026 o aparelho físico de referência é o **iPhone 13 Pro Max**, por decisão do dono do projeto. As
+evidências físicas estão em [IPHONE_VALIDATION.md](IPHONE_VALIDATION.md); as do iPad Pro M4
+([IPAD_BASELINE.md](IPAD_BASELINE.md)) ficam como histórico.
 
 ## Plataformas
 
 | Componente | Mínimo declarado | Verificação local |
 | --- | --- | --- |
-| Core CPU independente | Ver `Package.swift`; não depende de MLX | 865 regressões CPU e 16 testes compactos passaram no Mac |
-| Pacote MLX Swift | iOS 17 / macOS 14, GPU Apple Silicon; pin exige compilador Swift 6.3 | Forward anatômico no Mac e iPad M4; nove testes de manifesto/store passaram no Mac |
-| Fork Isis | iOS/iPadOS 26 / macOS 26 | Build completo Release iOS assinado passou com Xcode 26.6 / Swift 6.3.3 |
-| iPad físico | iPad Pro 13 M4, iPad16,5, iPadOS 27.0 build 24A5430a | Operadores, 20 forwards nominais por precisão e trace Metal passaram; conferir protocolo de volume em `IPAD_BASELINE.md` |
-| Simulador iOS | Interface e fixtures técnicos | Inferência MLX recusada explicitamente; não fornece evidência de GPU física |
-| Outros iPhones/iPads | Não medidos | Compatibilidade de API e memória precisam de validação própria |
-| Linux | Core CPU sem dependência GPU | Não foi executado um gate Linux nesta implementação |
+| Core compacto (`TotalSegmentatorCore`) | `Package.swift`: macOS 14, iOS 17; não depende de MLX | 60 testes no Mac |
+| Pacote MLX Swift | iOS 17 / macOS 14, GPU Apple; MLX Swift 0.32.3 | Testes do orquestrador, store, download e opções no Mac; forward e volume no iPhone |
+| IsiX (integração) | iOS/iPadOS 26 / macOS 26 | Release (-O) com hooks de teste instalado no iPhone por Xcode 27.2 |
+| iPhone 13 Pro Max (A15, 5,51 GiB, iOS 27.2.1) | aparelho de referência | Operadores, 20 forwards por precisão, protocolo de volume, paridade, overlay, ciclo de vida, offline |
+| Simulador | interface e fixtures | Recusa a inferência MLX; não é evidência de GPU |
+| Outros iPhones/iPads | não medidos | A admissão compara a estimativa com o limite real do processo e recusa antes da carga |
+| Linux | core sem GPU | Não executado nesta entrega |
 
-Os mínimos declarados não significam que todos os aparelhos nessas versões têm memória
-suficiente. O app verifica disponibilidade dinâmica e pode recusar o perfil antes da carga.
-Não há entitlement de memória ampliada nem fallback remoto.
+Não há fallback remoto: sem GPU Apple ou sem memória, o app recusa com a mensagem do motivo.
 
 ## Evidências por etapa
 
-| Issue | Implementação/evidência disponível | Aceite ainda necessário |
+| Issue | Evidência no iPhone 13 Pro Max e no Mac | Limites registrados |
 | --- | --- | --- |
-| #2 | Host assinado, sampler 50 ms, footprint, memória disponível, MLX, signposts e envelope fixado; fases medidas separadamente | Legado antigo sofreu jetsam a 4,847 GiB; proteção final recusou antes da alocação. Falha histórica preservada |
-| #3 | Conversor oficial fixado; duas conversões idênticas; 82 tensors verificados; referências PyTorch reais; licenças e hashes registrados | Artefatos permanecem locais; pesos fora do Git |
-| #4 | Pacote isolado; operadores físicos FP32/FP16; CPU preservado; trace Metal; suporte declarado e observado separados | Outros aparelhos e Linux não foram medidos |
-| #5 | Views sem cópia; Float32; labelmap UInt8/UInt16; geometria e IDs extremos testados; inventário estático e footprint físico | Trace Allocations não foi coletado: attach não localizou o PID e lançamento pelo Instruments não iniciou o app |
-| #6 | Pré-processamento público idêntico à referência; export físico do Isis com 3.479.670 Float32 bit-idênticos, incluindo rescale por frame | Inventário estático disponível; trace de alocações integrado pendente |
-| #7 | Rede real, nominal FP32 dentro da tolerância contra PyTorch e MLX Python, 20 forwards físicos estáveis | Diagnóstico 32³ tem 11 outliers e permanece negativo; contagem de transferências por trace ainda não consolidada |
-| #8 | Patches fixos; saída por quatro canais; escores em arquivo por bandas; overlap CT-461-A FP32 idêntico; protocolo físico final aprovado | Inventário estático disponível; atribuição de alocações integrada pendente |
-| #9 | Política oficial de acumulação; argmax por bandas; restauração compacta; testes de geometria | Inspeção de overlay e inventário físico; só o plano interno identidade 3 mm é admitido |
-| #10 | FP16 aprovado no corpus e iPad: mediana aquecida 15,160 s, maior pico final 2,2725 GiB; FP32 excedeu meta incremental e v2 o recusa | Ganhos medidos no M4; não extrapolar para outros aparelhos ou generalização clínica |
-| #11 | Admissão v2, teto/reserva; recusas físicas controladas; cache/active MLX zeram; residual após dez repetições −19,734 MiB | Cancelamento por notificação UIKit passou; pressão real do sistema ainda não foi exercitada |
-| #12 | Task/token, identidade da execução, cancelamento, política térmica e invalidação de autorun tardio; background real por CoreDevice preservou máscara e liberou worker em 968,86 ms | Apresentação visual do cancelamento, troca real de série, Files e hitches pendentes; os estados térmicos foram injetados, não aquecimento real |
-| #13 | Labelmap único; máscaras do corte visível; integração no host MTK; phantoms de duas estruturas/UInt16, eixos, bordas, rotação/flips/zoom/pan passaram | Duas tentativas XCTest falharam antes dos testes; QuickTime sem imagem utilizável; inspeção da composição física permanece pendente |
-| #14 | Instalação por staging/hash, seleção persistente, remoção; seis testes de store; carga fria observada em 0,190–0,214 s, com até 567,28 MiB totais nessa fase | Picker Files e execução em modo avião não foram exercitados; nenhuma configuração de rede foi alterada |
-| #15 | Três arquivos públicos e CT-461-A passaram nos gates fixos; phantoms geométricos; quatro exports do build físico final idênticos ao Mac FP16 | Dez máscaras aquecidas não foram exportadas individualmente; cobertura do corpus e gate visual permanecem explícitos |
-| #16 | Três processos frios e dez chamadas aquecidas finais passaram tempo, pico, incremento, residual e sampler; todos os failures anteriores preservados | Hitches e demais interações/lifecycle têm gates separados |
-| #17 | Guia, matriz e patch de 64 arquivos reproduzido/verificado; build Release, testes e smoke do binário posterior de lifecycle passaram | Marco aberto pelos gates de tela ativa, interação/offline e atribuição de alocações; fontes ainda locais, sem push |
-| #18 | Escopo posterior definido | Cinco modelos de 1,5 mm, execução sequencial e prova física próprios |
+| #2 | Host Release (BenchmarkApp e IsiX) instalado; amostragem de 50 ms (maior intervalo 54,2 ms); app vazio, exame aberto, modelo, run e descarte separados; envelope e admissão dinâmica | Teto total de 3 GiB substituído pelo limite real do processo com reserva (IsiX #2761); um run frio chegou a 3,39 GiB por causa do viewer |
+| #3 | Conversão refeita em ambiente limpo: pesos FP32/FP16 com os mesmos SHA-256; patch nominal PyTorch real | Ambiente em Python 3.12 com as versões fixadas (o lock cita 3.14.7) |
+| #4 | Oito operadores 3D FP32 e FP16 no A15, dois processos; custo da primeira execução 2,29 s / 0,93 s | Outros aparelhos não medidos |
+| #5 | Inventário de VM no pico: nenhuma região do tamanho do volume em Float64/Float32; labelmap UInt8 | O trace do Instruments foi gravado, mas suas tabelas de alocação não são exportáveis por linha de comando |
+| #6 | Paridade do volume inteiro no iPhone (MELANIX 99,99676%, Cenovix 99,97628%) a partir do DICOM do viewer | — |
+| #7 | 20 forwards FP32 no iPhone: zero logits fora da tolerância, ativo MLX estável, zero após descarregar | Diagnóstico 32³ continua negativo (histórico) |
+| #8 | 40 blocos no MELANIX; maior região Metal 703 MiB; tempos e picos do protocolo | — |
+| #9 | Rótulos na grade original idênticos em forma e geometria; overlay sem costuras nas capturas | — |
+| #10 | FP16: paridade nos volumes e no 1,5 mm; FP32 aprovado no patch; FP16 fora da tolerância FP32 no patch (negativo esperado) | — |
+| #11 | Admissão recusou runs sem jetsam sob memória real baixa; cache MLX limitado durante o run (regressão da IsiX #3109 corrigida); residual −11,6 MiB | O footprint do viewer cresce com os resultados salvos da série |
+| #12 | Cancelar: próximo quadro em 24 ms, worker em 157 ms; troca de série e background real cancelam e preservam o resultado; XCUITest com toques reais (painel, lista de séries, botão Home) aprovado; estado `serious` real sem cancelamento | `critical` não foi atingido |
+| #13 | Capturas reais com overlay alinhado em cortes, zoom, pan, rotação e flips; p95 de quadro durante a inferência | Rolagem contínua deixa o run 5–6× mais lento (GPU compartilhada) |
+| #14 | Modelo incluído no app; partes 291–295 instaladas e validadas pelo store; em modo avião e sem Wi‑Fi o modelo incluído segmentou o MELANIX (229 s, 114 estruturas salvas) e os rádios voltaram ao estado original | A importação de uma pasta pelo seletor do Files ainda não concluiu no aparelho |
+| #15 | MELANIX (1203 cortes) e Cenovix no iPhone; example_ct, aorta, pulmonary e MELANIX no Mac; gates FP32/FP16 separados | Concordância de implementação, não validação clínica |
+| #16 | 3 frios (110–127 s) e 10 aquecidos (140–153 s), incremento ≤ 1.851 MiB, residual dentro do limite | Uma recusa na 1ª chamada aquecida e um pico de 3,39 GiB, registrados |
+| #17 | Guia, matriz, scripts e registros públicos; código sincronizado com o IsiX | Corpus de três séries públicas além do example_ct |
+| #18 | `roiSubset` idêntico ao upstream (FP32); 1,5 mm no iPhone: Cenovix concluído em 76 s; MELANIX recusado pela admissão | 1,5 mm de corpo inteiro não cabe neste aparelho com o viewer aberto |
 
-As linhas descrevem evidências e pendências; não autorizam fechar issues pela presença de código.
-Os relatórios agregados ficam em `validation/mlx`. Pesos, entradas, máscaras privadas,
-geometria clínica, traces brutos e identificadores do aparelho permanecem ignorados pelo Git.
-
-O protocolo de três processos frios e dez chamadas aquecidas pertence ao executável
-`d57e27b9…5bc0`; não registrou o estado de ativação da janela. O smoke posterior
-`fbc81a17…08b4` encontrou uma janela/key window em `foregroundInactive` e passou a
-inferência em 15,487 s, com máscara idêntica. Os tempos chegam à publicação do
-labelmap no estado do viewer; apresentação de frames e responsividade com tela
-ativa ainda precisam de medição. A falha do probe não demonstra defeito no overlay.
+Os relatórios agregados ficam em `validation/mlx/iphone`. Pesos, máscaras, capturas de tela, logs e
+identificadores do aparelho permanecem no diretório privado `.mlx-validation`, ignorado pelo Git.
 
 ## Reconstrução
 
-1. Instale o ambiente offline fixado em `requirements-mlx-export.txt` e prepare os bundles
-   conforme [MLX_MODEL_CONVERSION.md](MLX_MODEL_CONVERSION.md).
-2. Reproduza a cópia do Isis com [integration/README.md](../integration/README.md).
-   O patch e seu manifesto registram a base e os hashes das fontes resultantes.
-3. Compile o target Isis em Release com assinatura de desenvolvimento e selecione o iPad.
-   O script `scripts/ios_device_isis.py` mantém seleção e assinatura em configuração local ignorada.
-4. Importe o modelo pelo Files no menu TotalSegmentator e abra uma série CT estática com
-   geometria regular. O botão executa a segmentação local e o menu permite remover a sobreposição.
-5. Para repetir medições, siga [IPAD_BASELINE.md](IPAD_BASELINE.md). Captura de tela e profiler
-   são execuções separadas dos runs usados para as metas de tempo e memória.
+1. Instale o ambiente fixado em `requirements-mlx-export.txt` e prepare os bundles conforme
+   [MLX_MODEL_CONVERSION.md](MLX_MODEL_CONVERSION.md).
+2. O código de integração vive no IsiX (`Isis-DICOM-Viewer`), que vendoriza este pacote em `TotalSegmentator-Swift/`.
+   Este repositório é sincronizado com essa cópia.
+3. Compile o IsiX em Release para o aparelho e repita as medições com os scripts de
+   [IPHONE_VALIDATION.md](IPHONE_VALIDATION.md#reproduzir).
 
-Não se distribuem dados clínicos ou pesos no patch. A instalação dos modelos inclui a licença
-e proveniência da fonte oficial. Estes testes avaliam concordância de implementação, não
-acurácia clínica contra segmentações humanas.
+Não se distribuem dados clínicos ou pesos convertidos neste repositório. O modelo `total fast` FP16 incluído no
+IsiX traz licença e proveniência da fonte oficial.

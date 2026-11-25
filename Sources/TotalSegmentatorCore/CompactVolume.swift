@@ -1,3 +1,12 @@
+//
+//  CompactVolume.swift
+//  TotalSegmentatorCore
+//
+//  XYZ dimensions; samples are contiguous in X (the viewer's native layout).
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 /// XYZ dimensions; samples are contiguous in X (the viewer's native layout).
@@ -258,6 +267,23 @@ public struct LabelVolume: Sendable {
             return try LabelVolume(dimensions: dimensions, affine: affine, labels: labels, storage: .uint8(paste(values)))
         case .uint16(let values):
             return try LabelVolume(dimensions: dimensions, affine: affine, labels: labels, storage: .uint16(paste(values)))
+        }
+    }
+
+    /// The labels named in `names`, every other voxel set to background (`--roi_subset` upstream keeps only the
+    /// requested structures of the combined result).
+    public func keeping(names: Set<String>) throws -> LabelVolume {
+        let kept = labels.filter { names.contains($0.value) }
+        var allowed = [Bool](repeating: false, count: 65536)
+        for key in kept.keys { allowed[key] = true }
+        func filter<Label: FixedWidthInteger>(_ values: [Label]) -> [Label] {
+            values.map { allowed[Int($0)] ? $0 : 0 }
+        }
+        switch storage {
+        case .uint8(let values):
+            return try LabelVolume(dimensions: dimensions, affine: affine, labels: kept, storage: .uint8(filter(values)))
+        case .uint16(let values):
+            return try LabelVolume(dimensions: dimensions, affine: affine, labels: kept, storage: .uint16(filter(values)))
         }
     }
 

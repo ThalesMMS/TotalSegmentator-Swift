@@ -1,3 +1,12 @@
+//
+//  CompactVolumeTests.swift
+//  CompactPipelineTests
+//
+//  Tests volume coordinate preservation, scalar validation, label masks, and UInt16 boundaries.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 

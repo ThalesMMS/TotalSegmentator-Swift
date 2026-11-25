@@ -1,3 +1,14 @@
+//
+//  HalfPrecisionTests.swift
+//  CompactPipelineTests
+//
+//  Tests Half Precision behavior. Covers software conversion matches binary16 known values, every
+//  finite binary16 pattern round trips exactly, software conversion matches native rounding at
+//  every finite boundary.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 

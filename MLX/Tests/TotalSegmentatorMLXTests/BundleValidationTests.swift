@@ -1,3 +1,13 @@
+//
+//  BundleValidationTests.swift
+//  TotalSegmentatorMLXTests
+//
+//  Tests model manifest validation, weight integrity, permitted paths, and network-compatible patch
+//  shapes.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import CryptoKit
 import Foundation
 import Testing

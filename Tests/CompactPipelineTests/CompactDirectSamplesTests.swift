@@ -1,3 +1,13 @@
+//
+//  CompactDirectSamplesTests.swift
+//  CompactPipelineTests
+//
+//  The viewer hands stored scalars to preprocessing; results must match the closure view that reads
+//  the same modality values one voxel at a time.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 

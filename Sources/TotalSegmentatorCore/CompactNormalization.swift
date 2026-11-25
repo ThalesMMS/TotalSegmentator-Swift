@@ -1,3 +1,14 @@
+//
+//  CompactNormalization.swift
+//  TotalSegmentatorCore
+//
+//  nnU-Net's `CTNormalization` and `ZScoreNormalization` on the nonzero crop, in Float32 (IsiX
+//  issue #2756). ZScore statistics repeat numpy's Float32 reductions, including their summation
+//  order, so the prepared input matches the reference bit for bit.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 // Native adaptation of nnU-Net's intensity normalization and nonzero mask (see NOTICE and docs/SOURCES.md).
 import Foundation
 

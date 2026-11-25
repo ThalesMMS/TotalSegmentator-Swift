@@ -1,3 +1,13 @@
+//
+//  DiskScoreAccumulator.swift
+//  TotalSegmentatorCore
+//
+//  Channel-major scores on disk. Only one bounded band is resident while merging a patch; MLX never
+//  has to send all channels back to the CPU simultaneously.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 #if canImport(Darwin)
 import Darwin

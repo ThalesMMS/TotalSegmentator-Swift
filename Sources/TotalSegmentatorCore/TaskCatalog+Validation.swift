@@ -1,3 +1,12 @@
+//
+//  TaskCatalog+Validation.swift
+//  TotalSegmentatorCore
+//
+//  Validates TotalSegmentator task profiles, label mappings, crop settings, and dataset references.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 extension TaskCatalog {

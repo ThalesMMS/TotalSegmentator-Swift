@@ -1,3 +1,16 @@
+//
+//  CompactEllipsoid.swift
+//  TotalSegmentatorCore
+//
+//  Upstream's ellipsoid structuring element (`get_ellipsoid_structuring_element`, IsiX issue
+//  #2760), in its Float32 arithmetic: per axis, `np.ogrid[-r:r+1]` for the radius `r` in voxels,
+//  which starts at `-r` and need not be centered, and the voxels where the sum of `(g / r)²` is at
+//  most 1. `binary_dilation` centers the element at `size // 2`, so the offsets are relative to
+//  that voxel.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 // Native adaptation of TotalSegmentator's postprocessing (see NOTICE and docs/SOURCES.md).
 import Foundation
 

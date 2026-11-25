@@ -1,4 +1,14 @@
 // swift-tools-version: 5.9
+
+//
+//  Package.swift
+//  TotalSegmentator
+//
+//  Declares the TotalSegmentator package products, dependencies, and build targets.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import PackageDescription
 
 let package = Package(

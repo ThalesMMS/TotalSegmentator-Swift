@@ -1,3 +1,12 @@
+//
+//  CompactLabelRestoration.swift
+//  TotalSegmentatorCore
+//
+//  Restores predicted labels from preprocessed model coordinates to the original volume grid.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 public enum CompactLabelRestoration {

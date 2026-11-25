@@ -1,3 +1,12 @@
+//
+//  SHA256.swift
+//  TotalSegmentatorCore
+//
+//  SHA-256 for provenance and exported artifact integrity. No external process is launched.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 #if canImport(CryptoKit)
 import CryptoKit

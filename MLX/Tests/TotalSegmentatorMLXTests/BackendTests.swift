@@ -1,3 +1,12 @@
+//
+//  BackendTests.swift
+//  TotalSegmentatorMLXTests
+//
+//  Tests MLX GPU operator execution and mixed-precision normalization accuracy.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Testing
 @testable import TotalSegmentatorMLX
 

@@ -1,3 +1,12 @@
+//
+//  SlidingWindow.swift
+//  TotalSegmentatorCore
+//
+//  Validates sliding-window configuration and calculates patch origins for padded volumes.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 public struct SlidingWindow {

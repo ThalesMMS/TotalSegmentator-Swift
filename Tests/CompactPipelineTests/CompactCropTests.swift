@@ -1,3 +1,12 @@
+//
+//  CompactCropTests.swift
+//  CompactPipelineTests
+//
+//  TotalSegmentator's crop to the crop model's region and its undo (IsiX issue #2757).
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 

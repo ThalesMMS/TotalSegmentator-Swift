@@ -1,3 +1,13 @@
+//
+//  MLXPresetPipelineTests.swift
+//  TotalSegmentatorMLXPipelineTests
+//
+//  The preset orchestrator with small synthetic models and no weights (IsiX issues #2757, #2759 and
+//  #2760).
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorCore
 @testable import TotalSegmentatorMLXPipeline
@@ -248,6 +258,55 @@ final class MLXPresetPipelineTests: XCTestCase {
         XCTAssertEqual(labels.label(at: dimensions.index(x: 3, y: 3, z: 3)), 0, "an unmapped local label is dropped")
         XCTAssertEqual(labels.labels[25], "sacrum")
         XCTAssertEqual(labels.labels.count, catalog.record("total")!.labels.count)
+    }
+
+    func test_roiSubset_cropsByTheFastModelRunsOnlyThePertinentPartsAndKeepsOnlyTheSubset() async throws {
+        // TotalSegmentator-Swift #18, `--roi_subset` upstream: spleen is in part 291 (organs), sacrum in 292.
+        let calls = Calls()
+        let steps = LockedSteps()
+        let names = (1...200).reduce(into: [Int: String]()) { $0[$1] = "local \($1)" }
+        let result = try await MLXPresetPipeline().run(
+            source: source, task: "total", profile: .standard, catalog: catalog, bundle: Self.bundle,
+            roiSubset: ["spleen", "sacrum"],
+            cancellation: CancellationToken(), step: { steps.append($0) }, stage: { _ in }, progress: { _, _ in }
+        ) { source, url, _, _ in
+            await calls.record(url, source)
+            switch url.lastPathComponent {
+            case "297":
+                return try Self.labels(source, [[10, 10, 10]: 1, [12, 12, 12]: 25],
+                                       names: Self.catalog.record("total")!.labels).onItsGrid
+            // Spleen (1) and liver (5) on the box's grid, which starts at [6, 6, 6].
+            case "291": return try Self.labels(source, [[4, 4, 4]: 1, [5, 5, 5]: 5], names: names).onItsGrid
+            case "292": return try Self.labels(source, [[6, 6, 6]: 1], names: names).onItsGrid
+            default: throw Failure.unexpected
+            }
+        }
+        let models = await calls.models
+        XCTAssertEqual(models.map(\.dataset), [297, 291, 292], "only the parts that predict the subset run")
+        XCTAssertEqual(models[1].dimensions, [11, 11, 11])
+        XCTAssertEqual(steps.values.map(\.purpose), [.locatingRegion, .segmenting, .segmenting])
+        XCTAssertTrue(steps.values.allSatisfy { $0.count == 3 })
+        guard case let .segmented(labels, crop) = result else { return XCTFail("Expected labels") }
+        XCTAssertEqual(crop, try CompactCrop(lower: [6, 6, 6], upper: [17, 17, 17]))
+        let dimensions = labels.dimensions
+        XCTAssertEqual(labels.label(at: dimensions.index(x: 10, y: 10, z: 10)), 1, "spleen")
+        XCTAssertEqual(labels.label(at: dimensions.index(x: 12, y: 12, z: 12)), 25, "sacrum")
+        XCTAssertEqual(labels.label(at: dimensions.index(x: 11, y: 11, z: 11)), 0, "liver is outside the subset")
+        XCTAssertEqual(labels.labels, [1: "spleen", 25: "sacrum"])
+    }
+
+    func test_roiSubset_refusesUnknownStructuresAndOtherTasks() async throws {
+        for (task, subset) in [("total", Set(["not_a_structure"])), ("pleural_pericard_effusion", ["pleural_effusion"])] {
+            do {
+                _ = try await MLXPresetPipeline().run(
+                    source: source, task: task, profile: .standard, catalog: catalog, bundle: Self.bundle,
+                    roiSubset: subset, cancellation: CancellationToken(), step: { _ in }, stage: { _ in },
+                    progress: { _, _ in }) { _, _, _, _ in throw Failure.unexpected }
+                XCTFail("\(task) with \(subset) must be refused")
+            } catch is Failure {
+                XCTFail("\(task) ran a model")
+            } catch {}
+        }
     }
 
     func test_body_keepsTheLargestTrunkAndDropsSmallExtremitiesOnTheWorkingGrid() async throws {

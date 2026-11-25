@@ -1,3 +1,13 @@
+//
+//  MLXVolumePipeline.swift
+//  TotalSegmentatorMLXPipeline
+//
+//  Coordinates complete volume segmentation runs, memory admission, patch inference, and label
+//  restoration.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorCore
 import TotalSegmentatorMLX
@@ -96,7 +106,8 @@ public actor MLXVolumePipeline {
             try Self.checkMemory(requiredAdditionalBytes: budget.runBytes)
             stage(.loadWeights)
             _ = try await model.load(bundleURL: bundleURL,
-                                     configuration: .init(precision: config.dtype == "float16" ? .mixedFloat16 : .float32))
+                                     configuration: .init(precision: config.dtype == "float16" ? .mixedFloat16 : .float32,
+                                                          managesSharedAllocator: options.managesSharedAllocator))
             let plan = try MLXSlidingWindowPlan(inputXYZ: prepared.image.dimensions.xyz, paddedXYZ: geometry.padded.xyz,
                                                 beforeXYZ: geometry.beforeXYZ, patchDHW: patchSize,
                                                 startsDHW: geometry.startsDHW,

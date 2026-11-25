@@ -1,4 +1,7 @@
-# Physical iPad validation
+# Physical iPad validation (historical)
+
+Since 2026-11-25 the reference device is the iPhone 13 Pro Max; current evidence is in
+[IPHONE_VALIDATION.md](IPHONE_VALIDATION.md). This page keeps the earlier iPad Pro M4 measurements.
 
 Related issues: [baseline #2](https://github.com/ThalesMMS/TotalSegmentator-Swift/issues/2) and [MLX operators #4](https://github.com/ThalesMMS/TotalSegmentator-Swift/issues/4).
 

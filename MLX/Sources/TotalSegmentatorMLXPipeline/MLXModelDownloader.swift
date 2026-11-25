@@ -1,3 +1,13 @@
+//
+//  MLXModelDownloader.swift
+//  TotalSegmentatorMLXPipeline
+//
+//  Downloads a hosted bundle of the app's catalog and installs it through the model store (IsiX
+//  issue #2763).
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import CryptoKit
 import Foundation
 import TotalSegmentatorCore

@@ -1,3 +1,14 @@
+//
+//  MLXInferenceOptionsTests.swift
+//  TotalSegmentatorMLXPipelineTests
+//
+//  Tests MLX Inference Options behavior. Covers original and smaller blocks preserve the trained
+//  dimensions, invalid dimensions or channels are rejected before inference, scaled blocks fit
+//  every network.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import TotalSegmentatorMLXPipeline
 import XCTest
 

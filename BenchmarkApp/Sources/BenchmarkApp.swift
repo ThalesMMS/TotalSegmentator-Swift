@@ -1,3 +1,12 @@
+//
+//  BenchmarkApp.swift
+//  BenchmarkApp
+//
+//  Launches the iOS TotalSegmentator benchmark application and installs its benchmark controller.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import os
 import UIKit
@@ -5,14 +14,24 @@ import TotalSegmentatorMLX
 
 @main
 final class BenchmarkApp: UIResponder, UIApplicationDelegate {
+    func application(_ application: UIApplication, configurationForConnecting session: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        // iOS 27 refuses apps without the scene lifecycle.
+        let configuration = UISceneConfiguration(name: nil, sessionRole: session.role)
+        configuration.delegateClass = BenchmarkSceneDelegate.self
+        return configuration
+    }
+}
+
+final class BenchmarkSceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        let window = UIWindow(frame: UIScreen.main.bounds)
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+        guard let scene = scene as? UIWindowScene else { return }
+        let window = UIWindow(windowScene: scene)
         window.rootViewController = BenchmarkController()
         window.makeKeyAndVisible()
         self.window = window
-        return true
     }
 }
 
@@ -75,13 +94,18 @@ final class BenchmarkController: UIViewController {
                 try await MLXSegmentationSession.shared.unload()
                 metadata["mlxAfterUnload"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(await MLXSegmentationSession.shared.memoryMetrics()))
             } else if benchmarkCase == "nominal" {
-                guard os_proc_available_memory() >= 4 * 1_073_741_824 else {
+                let precision: MLXPrecision = arguments.contains("--mixed-float16") ? .mixedFloat16 : .float32
+                // Admission v2 estimates (2.2 GiB FP16, 2.85 GiB FP32) plus the 256 MiB reserve, compared with the
+                // process limit the system reports, not with installed RAM.
+                let required: UInt64 = (precision == .float32 ? 2_918 : 2_253) * 1_048_576 + 256 * 1_048_576
+                metadata["admissionRequiredBytes"] = required
+                metadata["availableBytesAtAdmission"] = UInt64(os_proc_available_memory())
+                guard UInt64(os_proc_available_memory()) >= required else {
                     throw NSError(domain: "Benchmark", code: 4, userInfo: [NSLocalizedDescriptionKey: "Not enough available memory for the bounded nominal-patch gate."])
                 }
                 telemetry.transition(to: .loadWeights)
                 status.text = "Checking the trained patch on the physical GPU…"
                 let bundle = URL.documentsDirectory.appendingPathComponent("Model")
-                let precision: MLXPrecision = arguments.contains("--mixed-float16") ? .mixedFloat16 : .float32
                 let load = try await MLXSegmentationSession.shared.load(bundleURL: bundle, configuration: .init(precision: precision))
                 metadata["loadReport"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(load))
                 let golden = URL.documentsDirectory.appendingPathComponent("Golden")

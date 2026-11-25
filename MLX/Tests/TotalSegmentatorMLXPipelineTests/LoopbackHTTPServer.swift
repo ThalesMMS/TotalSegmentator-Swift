@@ -1,3 +1,13 @@
+//
+//  LoopbackHTTPServer.swift
+//  TotalSegmentatorMLXPipelineTests
+//
+//  A GET server on 127.0.0.1 for the downloader's tests: it serves `files` by path, honours a
+//  single `Range: bytes=a-b`, answers one request per connection and records every request.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import Network
 

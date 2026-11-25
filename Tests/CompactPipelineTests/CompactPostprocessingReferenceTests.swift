@@ -1,3 +1,13 @@
+//
+//  CompactPostprocessingReferenceTests.swift
+//  CompactPipelineTests
+//
+//  IsiX issue #2760: every rule against upstream's `postprocessing.py` on the synthetic volumes of
+//  `tools/mlx_postprocessing_reference.py`.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import XCTest
 @testable import TotalSegmentatorCore

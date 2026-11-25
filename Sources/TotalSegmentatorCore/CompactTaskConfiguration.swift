@@ -1,3 +1,14 @@
+//
+//  CompactTaskConfiguration.swift
+//  TotalSegmentatorCore
+//
+//  CPU pipeline contract carried by an MLX bundle (`ts-mlx-bundle-v2`, IsiX issue #2754). Weight
+//  validation belongs to the backend; this contract describes what the bundle predicts and how its
+//  input is prepared.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 /// CPU pipeline contract carried by an MLX bundle (`ts-mlx-bundle-v2`, Isis issue #2754). Weight validation

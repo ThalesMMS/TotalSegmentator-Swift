@@ -1,3 +1,13 @@
+//
+//  DeviceUIProbe.swift
+//  DeviceUITests
+//
+//  Executes device UI probe plans and captures accessibility trees, screenshots, and
+//  network-control results.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import XCTest
 

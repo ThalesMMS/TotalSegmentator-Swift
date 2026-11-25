@@ -1,3 +1,15 @@
+//
+//  CompactComponents.swift
+//  TotalSegmentatorCore
+//
+//  The 6-connected components of a label volume's nonzero voxels (IsiX issue #2760), numbered as
+//  `scipy.ndimage.label` numbers them: by the first voxel of each in the raster order of NumPy's X,
+//  Y, Z array, Z fastest. Numbers decide upstream's ties (the first largest blob, equal centroids),
+//  so they are kept.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 // Native adaptation of TotalSegmentator's postprocessing (see NOTICE and docs/SOURCES.md).
 import Foundation
 

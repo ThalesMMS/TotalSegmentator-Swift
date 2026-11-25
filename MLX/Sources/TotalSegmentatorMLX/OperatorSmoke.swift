@@ -1,3 +1,13 @@
+//
+//  OperatorSmoke.swift
+//  TotalSegmentatorMLX
+//
+//  Exercises MLX GPU operators against synthetic reference values and reports precision and memory
+//  metrics.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import MLX
 import Metal

@@ -1,3 +1,12 @@
+//
+//  Tensor.swift
+//  TotalSegmentatorCore
+//
+//  Dense C-order storage. The last axis is contiguous, matching NumPy's default order.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 /// Dense C-order storage. The last axis is contiguous, matching NumPy's default order.

@@ -1,3 +1,13 @@
+//
+//  MLXModelDownloaderTests.swift
+//  TotalSegmentatorMLXPipelineTests
+//
+//  IsiX issue #2763: the Dataset297 bundle served from a loopback server as a hosted bundle of the
+//  catalog.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import CryptoKit
 import Foundation
 import TotalSegmentatorCore

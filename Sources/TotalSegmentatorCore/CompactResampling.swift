@@ -1,3 +1,16 @@
+//
+//  CompactResampling.swift
+//  TotalSegmentatorCore
+//
+//  nnU-Net's `resample_data_or_seg` on channel-major `[C][D][H][W]` volumes, X fastest (IsiX issue
+//  #2756): skimage `resize` (`scipy.ndimage.zoom` with `grid_mode=True`, edge extension, output
+//  clipped to the input range), and, when one axis is much coarser, in-plane resizing per slice
+//  followed by `map_coordinates` along that axis. Samples are interpolated in Double, as upstream
+//  converts them to float64.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 // Native adaptation of nnU-Net's data and probability resampling (see NOTICE and docs/SOURCES.md).
 import Foundation
 

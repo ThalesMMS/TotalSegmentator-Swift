@@ -62,7 +62,7 @@ def main() -> int:
     build = PRIVATE / "build"
     if not args.skip_build:
         print("Building isolated benchmark in Release…", flush=True)
-        run(["xcodebuild", "-project", "BenchmarkApp/TotalSegmentatorBenchmark.xcodeproj", "-scheme", "TotalSegmentatorBenchmark", "-configuration", "Release", "-destination", f"id={device}", "-derivedDataPath", str(build), "-allowProvisioningUpdates", f"DEVELOPMENT_TEAM={team}", "build"], PRIVATE / "build.log", 1800)
+        run(["xcodebuild", "-project", "BenchmarkApp/TotalSegmentatorBenchmark.xcodeproj", "-scheme", "TotalSegmentatorBenchmark", "-configuration", "Release", "-destination", f"id={device}", "-derivedDataPath", str(build), "-allowProvisioningUpdates", f"DEVELOPMENT_TEAM={team}", f"SYMROOT={build / 'Build/Products'}", f"OBJROOT={build / 'Build/Intermediates.noindex'}", "build"], PRIVATE / "build.log", 1800)
     if not args.skip_install:
         print("Installing on selected physical device…", flush=True)
         run(["xcrun", "devicectl", "device", "install", "app", "--device", device, str(build / "Build/Products/Release-iphoneos/TotalSegmentatorBenchmark.app")], PRIVATE / "install.log")

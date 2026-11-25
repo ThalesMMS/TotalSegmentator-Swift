@@ -1,3 +1,13 @@
+//
+//  CompactPartCombinationTests.swift
+//  CompactPipelineTests
+//
+//  Parts of a task combine as upstream's lookup table and `np.copyto(..., where=mapped != 0)` (IsiX
+//  issue #2759).
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 
@@ -30,5 +40,16 @@ final class CompactPartCombinationTests: XCTestCase {
         XCTAssertThrowsError(try small.add(try LabelVolume(dimensions: VolumeDimensions([2, 1, 1]), affine: .identity,
                                                             labels: [1: "a"], storage: .uint8([1, 0])),
                                            finalLabels: [1: 1]))
+    }
+
+    func test_keeping_setsStructuresOutsideTheSubsetToBackground() throws {
+        // `--roi_subset` keeps only the requested structures of the combined result (TotalSegmentator-Swift #18).
+        let dimensions = try VolumeDimensions([4, 1, 1])
+        let volume = try LabelVolume(dimensions: dimensions, affine: Affine.identity,
+                                     labels: [1: "spleen", 5: "liver", 300: "sacrum"],
+                                     storage: .uint16([1, 5, 300, 0]))
+        let kept = try volume.keeping(names: ["spleen", "sacrum"])
+        XCTAssertEqual(kept.labels, [1: "spleen", 300: "sacrum"])
+        XCTAssertEqual((0..<4).map(kept.label(at:)), [1, 0, 300, 0])
     }
 }

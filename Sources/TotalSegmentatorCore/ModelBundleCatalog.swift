@@ -1,3 +1,16 @@
+//
+//  ModelBundleCatalog.swift
+//  TotalSegmentatorCore
+//
+//  The MLX bundles the app trusts (IsiX issue #2754): per dataset and precision, the SHA-256 and
+//  size of every file. A bundle is accepted, whether included, downloaded or imported, only when
+//  all its files match one entry. A hosted entry can be downloaded from the published release (IsiX
+//  issue #2763), whose address is part of this catalog and not of any remote index.
+//  `tools/register_mlx_bundle.py` writes the entries.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 /// The MLX bundles the app trusts (Isis issue #2754): per dataset and precision, the SHA-256 and size of every

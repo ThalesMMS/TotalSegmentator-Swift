@@ -1,3 +1,12 @@
+//
+//  MLXModelStoreTests.swift
+//  TotalSegmentatorMLXPipelineTests
+//
+//  Tests model bundle integrity checks, trusted manifests, and read-only access to bundled models.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import CryptoKit
 import Foundation
 import TotalSegmentatorCore

@@ -1,3 +1,12 @@
+//
+//  NIfTI.swift
+//  TotalSegmentatorCore
+//
+//  Reads and writes NIfTI volume data while preserving scalar types and affine geometry.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 #if canImport(FoundationXML)
 import FoundationXML

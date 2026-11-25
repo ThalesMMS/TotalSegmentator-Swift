@@ -1,3 +1,13 @@
+//
+//  MLXModelStore.swift
+//  TotalSegmentatorMLXPipeline
+//
+//  Serializes local imports and commits a verified, immutable directory only after every copy
+//  succeeds. No GPU allocation or network access occurs here.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import CryptoKit
 import Foundation
 import TotalSegmentatorCore

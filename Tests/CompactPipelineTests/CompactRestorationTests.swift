@@ -1,3 +1,13 @@
+//
+//  CompactRestorationTests.swift
+//  CompactPipelineTests
+//
+//  Tests label restoration across cropping, LPS orientation, nearest-neighbor resampling, and
+//  UInt16 output.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import XCTest
 @testable import TotalSegmentatorCore

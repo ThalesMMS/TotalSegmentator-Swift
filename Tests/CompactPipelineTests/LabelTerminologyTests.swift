@@ -1,3 +1,13 @@
+//
+//  LabelTerminologyTests.swift
+//  CompactPipelineTests
+//
+//  IsiX issues #2503 and #2765: every label of the supported tasks resolves to SNOMED CT codes, a
+//  display name and a colour distinct within its task; unknown labels get local codes.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 

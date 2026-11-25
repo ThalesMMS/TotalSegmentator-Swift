@@ -1,3 +1,12 @@
+//
+//  PreprocessingPlan.swift
+//  TotalSegmentatorCore
+//
+//  Models the preprocessing parameters required by supported nnU-Net plans.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 // The nnU-Net preprocessing plan of a task; semantic references listed in docs/SOURCES.md.
 import Foundation
 

@@ -1,3 +1,12 @@
+//
+//  BinaryIO.swift
+//  TotalSegmentatorCore
+//
+//  Reads and writes bounded binary values used by volume and model artifacts.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 #if canImport(Darwin)
 import zlib

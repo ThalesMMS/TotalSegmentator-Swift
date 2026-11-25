@@ -1,3 +1,13 @@
+//
+//  RunMonitor.swift
+//  TSMLXVolumeValidate
+//
+//  Block time and the process footprint of each stage over every model of a run, sampled every 50
+//  ms, for the memory table (IsiX issue #2761).
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorMLXPipeline
 

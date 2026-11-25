@@ -1,3 +1,12 @@
+//
+//  MLXPresetResult.swift
+//  TotalSegmentatorMLXPipeline
+//
+//  Records the result and completion status of a TotalSegmentator preset run.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorCore
 

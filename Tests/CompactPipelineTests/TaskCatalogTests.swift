@@ -1,3 +1,12 @@
+//
+//  TaskCatalogTests.swift
+//  CompactPipelineTests
+//
+//  IsiX issue #2752: the task catalog generated from the pinned upstream commit.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import XCTest
 @testable import TotalSegmentatorCore
 

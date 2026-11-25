@@ -1,3 +1,15 @@
+//
+//  CompactPartCombination.swift
+//  TotalSegmentatorCore
+//
+//  The labels of a task predicted in parts (`nnunet.py`, IsiX issue #2759): each part's local
+//  labels map to the task's final ones, and a later part's nonzero voxels overwrite earlier parts.
+//  A local label without a final one is dropped. Parts are added one at a time, so only the
+//  combined volume stays in memory.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 // Native adaptation of TotalSegmentator's combination of model parts (see NOTICE and docs/SOURCES.md).
 import Foundation
 

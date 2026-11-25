@@ -1,3 +1,12 @@
+//
+//  HalfPrecision.swift
+//  TotalSegmentatorCore
+//
+//  IEEE 754 binary16 storage, including Intel macOS where Swift.Float16 is unavailable.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 /// IEEE 754 binary16 storage, including Intel macOS where Swift.Float16 is unavailable.
 enum HalfPrecision {
     static func bits(_ value: Double) -> UInt16 {

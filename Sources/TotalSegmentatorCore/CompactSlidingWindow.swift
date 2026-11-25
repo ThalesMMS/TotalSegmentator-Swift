@@ -1,3 +1,12 @@
+//
+//  CompactSlidingWindow.swift
+//  TotalSegmentatorCore
+//
+//  Zero padding to at least one patch, centered as upstream, and the patch origins in DHW order.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 
 public typealias CompactScoreConsumer = @Sendable (Range<Int>, [Float]) async throws -> Void

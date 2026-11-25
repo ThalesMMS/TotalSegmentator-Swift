@@ -1,0 +1,223 @@
+{
+  "cases": {
+    "emptyHost": {
+      "maxSampleGapMs": 51.122333330567926,
+      "peakFootprintMiB": [
+        17.7,
+        17.7,
+        17.6
+      ],
+      "processes": 3,
+      "status": [
+        "passed",
+        "passed",
+        "passed"
+      ]
+    },
+    "nominalFP32": {
+      "appExecutableSHA256": "f86e226eedef18133d6280702f462fb5b4c37bbb92e0bd27dc5e8e983540c196",
+      "forwards": 20,
+      "labelAgreement": [
+        1
+      ],
+      "logitsPerForward": 189464576,
+      "maxAbsoluteError": 0.000102996826,
+      "maxSampleGapMs": 51.04566666705068,
+      "mlxActiveMiBAfterEachForward": [
+        63.2
+      ],
+      "mlxAfterUnload": {
+        "activeBytes": 0,
+        "cacheBytes": 0,
+        "peakBytes": 1563569000
+      },
+      "mlxCacheBytesAfterEachForward": [
+        0
+      ],
+      "patchDHW": [
+        112,
+        112,
+        128
+      ],
+      "peakFootprintMiB": 1462.0,
+      "secondsPerForwardIncludingComparison": {
+        "first": 5.25,
+        "median": 3.23
+      },
+      "status": "passed",
+      "tolerance": "|d| <= 1e-4 + 1e-3*|reference|",
+      "toleranceFailuresPerForward": [
+        0
+      ],
+      "weightsLoadSeconds": 0.091,
+      "weightsSHA256": "036b0def6204266e07d87dfb81a31633f98295313b5700436e3a1c909637f25e"
+    },
+    "nominalMixedFP16": {
+      "appExecutableSHA256": "f86e226eedef18133d6280702f462fb5b4c37bbb92e0bd27dc5e8e983540c196",
+      "forwards": 20,
+      "labelAgreement": [
+        0.9997197365274235
+      ],
+      "logitsPerForward": 189464576,
+      "maxAbsoluteError": 0.111465454,
+      "maxSampleGapMs": 51.08983333047945,
+      "mlxActiveMiBAfterEachForward": [
+        31.6
+      ],
+      "mlxAfterUnload": {
+        "activeBytes": 0,
+        "cacheBytes": 0,
+        "peakBytes": 785460860
+      },
+      "mlxCacheBytesAfterEachForward": [
+        0
+      ],
+      "patchDHW": [
+        112,
+        112,
+        128
+      ],
+      "peakFootprintMiB": 817.8,
+      "secondsPerForwardIncludingComparison": {
+        "first": 4.75,
+        "median": 3.58
+      },
+      "status": "failed",
+      "tolerance": "|d| <= 1e-4 + 1e-3*|reference|",
+      "toleranceFailuresPerForward": [
+        88144417
+      ],
+      "weightsLoadSeconds": 0.077,
+      "weightsSHA256": "f883c389fb26b8af06583e8fd40097ecbf0c71c4a046c98f8809005c973dc6e4"
+    },
+    "operators": {
+      "operators": [
+        "channel_concatenation",
+        "conv3d_padding1",
+        "conv3d_stride2",
+        "convTransposed3d_stride2",
+        "instanceNorm3d_fp32_reduction",
+        "leakyReLU",
+        "spatial_mean",
+        "strideTwoTransposeGEMM_multichannel"
+      ],
+      "processes": 2,
+      "runs": [
+        {
+          "condition": "first-in-process-for-precision",
+          "passed": true,
+          "precision": "float32",
+          "seconds": 2.2846
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "float32",
+          "seconds": 0.0038
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "float32",
+          "seconds": 0.0035
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "float32",
+          "seconds": 0.0037
+        },
+        {
+          "condition": "first-in-process-for-precision",
+          "passed": true,
+          "precision": "mixedFloat16",
+          "seconds": 0.9306
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "mixedFloat16",
+          "seconds": 0.0035
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "mixedFloat16",
+          "seconds": 0.0038
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "mixedFloat16",
+          "seconds": 0.0037
+        },
+        {
+          "condition": "first-in-process-for-precision",
+          "passed": true,
+          "precision": "float32",
+          "seconds": 0.0262
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "float32",
+          "seconds": 0.0059
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "float32",
+          "seconds": 0.0053
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "float32",
+          "seconds": 0.0056
+        },
+        {
+          "condition": "first-in-process-for-precision",
+          "passed": true,
+          "precision": "mixedFloat16",
+          "seconds": 0.0139
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "mixedFloat16",
+          "seconds": 0.0059
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "mixedFloat16",
+          "seconds": 0.0054
+        },
+        {
+          "condition": "warm",
+          "passed": true,
+          "precision": "mixedFloat16",
+          "seconds": 0.0057
+        }
+      ],
+      "status": [
+        "passed",
+        "passed"
+      ]
+    }
+  },
+  "device": "iPhone 13 Pro Max (iPhone14,3), Apple A15 GPU",
+  "environment": {
+    "configuration": "Release",
+    "hostXcode": "Xcode 27.2\nBuild version 27B52",
+    "metalDevice": "Apple A15 GPU",
+    "metalHasUnifiedMemory": true,
+    "metalRecommendedMaxWorkingSetBytes": 4294983680,
+    "mlxRevision": "ab924c82ead3b970caaa1c0ac11171de23f0305a",
+    "osVersion": "Version 27.2.1 (Build 24B156)",
+    "physicalMemoryBytes": 5913853952
+  },
+  "format": "ts-iphone-benchmark-summary-v1",
+  "note": "Isolated Release host (BenchmarkApp) built from this repository; physical device, no profiler. Device identifiers are not recorded.",
+  "recordedOn": "2026-11-25"
+}

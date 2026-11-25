@@ -1,3 +1,13 @@
+//
+//  MLXScoreWindow.swift
+//  TotalSegmentatorMLX
+//
+//  Geometry of one Gaussian sliding-window pass. XYZ values have X fastest; the padded volume holds
+//  the input at `beforeXYZ`, as in upstream nnU-Net padding.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import MLX
 
 /// Geometry of one Gaussian sliding-window pass. XYZ values have X fastest; the

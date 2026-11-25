@@ -1,3 +1,13 @@
+//
+//  GPUScoreWindowTests.swift
+//  TotalSegmentatorMLXPipelineTests
+//
+//  The GPU window must reproduce the disk accumulator's Float16 rounding and first-maximum argmax
+//  exactly, including padding and circular Z slots.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorCore
 import TotalSegmentatorMLX

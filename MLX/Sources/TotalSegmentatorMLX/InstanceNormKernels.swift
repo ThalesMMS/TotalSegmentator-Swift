@@ -1,3 +1,15 @@
+//
+//  InstanceNormKernels.swift
+//  TotalSegmentatorMLX
+//
+//  InstanceNorm and LeakyReLU of `convolution + bias` in three Metal passes: per-channel Float32
+//  sums, sums of squared deviations, then normalization and activation written directly in the
+//  output type. The unfused graph held a Float32 copy, the centered values and their squares of the
+//  whole tensor at once, several times the size of the Float16 activation it produces.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import MLX
 
 /// InstanceNorm and LeakyReLU of `convolution + bias` in three Metal passes:

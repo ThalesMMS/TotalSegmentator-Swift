@@ -1,3 +1,12 @@
+//
+//  BenchmarkNominal.swift
+//  BenchmarkApp
+//
+//  Compares benchmark logits and labels with reference outputs and records numerical error metrics.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import TotalSegmentatorMLX
 

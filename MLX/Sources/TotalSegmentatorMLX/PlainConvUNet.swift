@@ -1,3 +1,13 @@
+//
+//  PlainConvUNet.swift
+//  TotalSegmentatorMLX
+//
+//  Implements the MLX 3D convolutional U-Net used by segmentation sessions, including weight
+//  loading and shape validation.
+//
+//  Thales Matheus Mendonça Santos — September 2026
+//
+
 import Foundation
 import MLX
 

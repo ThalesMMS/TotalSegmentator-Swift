@@ -1,0 +1,48 @@
+{
+  "format": "ts-mlx-roi-subset-comparison-v1",
+  "task": "total",
+  "profile": "standard",
+  "roiSubset": [
+    "kidney_left",
+    "kidney_right",
+    "liver",
+    "sacrum",
+    "spleen"
+  ],
+  "input": "example_ct (public upstream test file)",
+  "cropModel": 297,
+  "partsRun": [
+    291,
+    292
+  ],
+  "boxXYZ": [
+    [
+      4,
+      111
+    ],
+    [
+      5,
+      93
+    ],
+    [
+      4,
+      112
+    ]
+  ],
+  "reference": "upstream nnUNet_predict_image with roi_subset on CPU, no TTA, --robust_crop",
+  "isis": {
+    "float32": {
+      "agreement": 1.0,
+      "minimumDice": 1.0,
+      "missingStructures": [],
+      "passed": true
+    },
+    "float16": {
+      "agreement": 0.9999963769796183,
+      "minimumDice": 0.9998334998334998,
+      "missingStructures": [],
+      "passed": true
+    }
+  },
+  "clinicalValidation": false
+}
