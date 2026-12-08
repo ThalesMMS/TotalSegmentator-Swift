@@ -1,7 +1,7 @@
 {
  "format": "isis-totalsegmentator-model-bundles-v1",
  "download": {
-  "baseURL": "https://github.com/ThalesMMS/TotalSegmentator-MLX/releases/download/models-2026-09-25-d75c48d/"
+  "baseURL": "https://github.com/ThalesMMS/TotalSegmentator-MLX/releases/download/models-2026-12-08-d75c48d/"
  },
  "bundles": [
   {
@@ -391,7 +391,7 @@
   {
    "dataset": 297,
    "dtype": "float16",
-   "origin": "bundled",
+   "origin": "hosted",
    "license": "open",
    "files": {
     "LICENSE-TotalSegmentator.txt": {

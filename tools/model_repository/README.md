@@ -1,9 +1,9 @@
 # TotalSegmentator MLX
 
 MLX bundles of the open [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) tasks, converted for
-the Isis DICOM Viewer and downloaded by it on demand. The networks, their training and their weights are the
-work of Jakob Wasserthal and the TotalSegmentator contributors. This repository only redistributes the
-converted weights of the open (Apache-2.0) tasks, with attribution.
+the Isis DICOM Viewer and the IsiX TotalSegmentator plug-in, which download them on demand. The networks, their
+training and their weights are the work of Jakob Wasserthal and the TotalSegmentator contributors. This
+repository only redistributes the converted weights of the open (Apache-2.0) tasks, with attribution.
 
 **Not a clinically validated product.** The conversion is compared with the official checkpoints on public
 CT; that comparison is not a clinical validation.
@@ -16,9 +16,8 @@ CT; that comparison is not a clinical validation.
   Each file can be downloaded, resumed and verified on its own.
 - `LICENSE`: the Apache License 2.0 of TotalSegmentator, unchanged. `NOTICE`: attribution.
 
-The task catalog follows upstream commit `{{UPSTREAM}}`. The Dataset297 bundle (`total fast`) ships inside
-the app and is not published here. Datasets of supported tasks left out of a release are listed under
-`deferred` in `index.json`, with the reason.
+The task catalog follows upstream commit `{{UPSTREAM}}`. Datasets of supported tasks left out of a release
+are listed under `deferred` in `index.json`, with the reason.
 
 ## Trust
 

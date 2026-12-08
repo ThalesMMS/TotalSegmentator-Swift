@@ -105,7 +105,7 @@ final class MLXModelStoreTests: XCTestCase {
         XCTAssertEqual(model.precision, managed.precision)
         XCTAssertEqual(model.bytes, managed.bytes)
         XCTAssertEqual(model.sourceRevision, managed.sourceRevision)
-        XCTAssertEqual(model.origin, .bundled, "the catalog says how the bundle is trusted (issue #2764)")
+        XCTAssertEqual(model.origin, .hosted, "the catalog says how the bundle is trusted (issue #2764)")
         XCTAssertEqual(model.license, .open)
         do {
             try await MLXModelStore.shared.remove(model.directory, from: root)

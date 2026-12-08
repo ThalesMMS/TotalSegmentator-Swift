@@ -2,8 +2,7 @@
 """Publish the converted MLX bundles of the open tasks to ThalesMMS/TotalSegmentator-MLX (Isis issue #2762).
 
 Every dataset a supported task of the catalog runs, including crop models and the vertebral-body refinement, is
-published once per precision, except the Dataset297 bundle the app already includes. Before anything leaves the
-Mac, each bundle must match its entry in `ModelBundles.json`, the catalog the app trusts, file by file, pass the
+published once per precision, unless `--defer` leaves it out with a reason. Before anything leaves the Mac, each bundle must match its entry in `ModelBundles.json`, the catalog the app trusts, file by file, pass the
 app's own model store (`ts-mlx-volume-validate --store-check`, built after the bundles were registered), and have
 a passing equivalence report (`validation/mlx/conversion/<dataset>-<dtype>-equivalence.json`) of the same
 manifest. The script refuses otherwise.
@@ -33,7 +32,6 @@ RESOURCES = PACKAGE / "Sources/TotalSegmentatorCore/Resources"
 TEMPLATES = Path(__file__).resolve().parent / "model_repository"
 REPOSITORY = "ThalesMMS/TotalSegmentator-MLX"
 FORMAT = "totalsegmentator-mlx-index-v1"
-INCLUDED = {297}
 
 
 def sha256(path: Path) -> str:
@@ -122,7 +120,7 @@ def build(bundles_root: Path, dtype: str, date: str, deferred: dict[int, str]) -
         sys.exit(f"ModelBundles.json must download from {base}: register with --download-base {base}")
     records, assets = [], {}
     for dataset, roles in sorted(uses(catalog).items()):
-        if dataset in INCLUDED or dataset in deferred:
+        if dataset in deferred:
             continue
         record, bundle = bundle_record(dataset, dtype, bundles_root, trusted, catalog, pins, tag, roles)
         records.append(record)
@@ -151,11 +149,12 @@ def store_check(validator: Path, bundles: list[Path]) -> None:
         sys.exit(f"The model store refused a bundle:\n{output.stdout}{output.stderr}")
 
 
-def write_repository(directory: Path, index: dict) -> None:
+def write_repository(directory: Path, index: dict, assets: dict[str, Path]) -> None:
     (directory / "index.json").write_text(json.dumps(index, indent=1, sort_keys=True) + "\n")
     shutil.copyfile(TEMPLATES / "NOTICE", directory / "NOTICE")
-    shutil.copyfile(PACKAGE.parent / "Packages/Binaries/TotalSegmentator/total-fast-fp16/LICENSE-TotalSegmentator.txt",
-                    directory / "LICENSE")
+    # Every bundle carries the upstream license unchanged, so the repository takes it from the first one.
+    license_file = next(path for name, path in sorted(assets.items()) if name.endswith("-LICENSE-TotalSegmentator.txt"))
+    shutil.copyfile(license_file, directory / "LICENSE")
     rows = "\n".join(
         f"| {record['dataset']} | {record['datasetName']} | "
         f"{', '.join(sorted({use['task'] for use in record['usedBy']}))} | {record['dtype']} | "
@@ -245,7 +244,7 @@ def main() -> None:
     deferred = {int(item.split("=", 1)[0]): item.split("=", 1)[1] for item in args.defer}
     index, assets = build(args.bundles_root, args.dtype, args.date, deferred)
     store_check(args.validator, sorted({path.parent for path in assets.values()}))
-    write_repository(args.repo_dir, index)
+    write_repository(args.repo_dir, index, assets)
     print(f"{index['release']}: {len(index['bundles'])} bundles, {len(assets)} files, "
           f"{sum(path.stat().st_size for path in assets.values()) / 1_048_576:.1f} MiB")
     if args.publish:
