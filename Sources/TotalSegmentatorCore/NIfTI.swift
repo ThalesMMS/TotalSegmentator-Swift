@@ -16,30 +16,10 @@ public enum NIfTI {
     public static func read(_ url: URL) throws -> Volume { try decode(BinaryIO.read(url)) }
     public static func decode(_ bytes: Data) throws -> Volume {
         let data = bytes.starts(with: [0x1f,0x8b]) ? try BinaryIO.gunzip(bytes) : bytes
-        guard data.count >= 352 else { throw TSError.io("Truncated NIfTI-1 header") }
-        let little = try BinaryIO.integer(data,0,4) == 348
-        guard try little || BinaryIO.integer(data,0,4,littleEndian:false) == 348 else {
-            throw TSError.unsupported("Only single-file NIfTI-1 (.nii/.nii.gz) is supported")
-        }
-        guard Array(data[344..<347]) == [110,43,49] else { throw TSError.unsupported("NIfTI pair/Analyze format") }
-        func uint(_ offset: Int, _ size: Int = 2) throws -> UInt64 { try BinaryIO.integer(data,offset,size,littleEndian:little) }
-        func float(_ offset: Int) throws -> Double { try BinaryIO.float(data,offset,littleEndian:little) }
-        let rank = Int(try uint(40))
-        guard (1...7).contains(rank) else { throw TSError.io("Invalid NIfTI dimension count") }
-        let shape = try (0..<rank).map { Int(try uint(42 + $0*2)) }
-        let count = try checkedCount(shape)
-        let code = Int(try uint(70)); let bitpix = Int(try uint(72))
-        let widths = [2:1,4:2,8:4,16:4,64:8,256:1,512:2,768:4,1024:8,1280:8]
-        guard let width = widths[code], bitpix == width*8 else { throw TSError.unsupported("NIfTI datatype \(code)/bitpix \(bitpix)") }
-        let rawOffset = try float(108)
-        guard rawOffset.isFinite, rawOffset >= 352, rawOffset < Double(Int.max), rawOffset.rounded() == rawOffset else {
-            throw TSError.io("Invalid NIfTI voxel offset")
-        }
-        let offset = Int(rawOffset)
-        guard offset <= data.count, count <= (data.count-offset)/width else { throw TSError.io("Truncated NIfTI pixel data") }
-        var slope = try float(112); var intercept = try float(116)
-        if slope == 0 || !slope.isFinite { slope = 1; intercept = 0 }
-        if !intercept.isFinite { intercept = 0 }
+        let header = try Header(data)
+        let (shape, count, width, offset, little) = (header.shape, header.count, header.width, header.offset, header.little)
+        let (slope, intercept) = (header.slope, header.intercept)
+        let rank = shape.count
         var tensor = try Tensor(shape: shape)
         // The file is F-ordered (first axis fastest) and the tensor C-ordered: walk the file in order and step the
         // tensor index by its strides, carrying like an odometer. A per-voxel coordinate array made a whole-body CT
@@ -49,7 +29,7 @@ public enum NIfTI {
             return little ? T(littleEndian: value) : T(bigEndian: value)
         }
         let decode: (UnsafeRawBufferPointer, Int) -> Double
-        switch code {
+        switch header.code {
         case 2: decode = { Double($0[$1]) }
         case 4: decode = { Double(Int16(bitPattern: load($0, $1, UInt16.self))) }
         case 8: decode = { Double(Int32(bitPattern: load($0, $1, UInt32.self))) }
@@ -81,53 +61,136 @@ public enum NIfTI {
                 }
             }
         }
-        var affine = Affine.identity
-        let sform = try uint(254); let qform = try uint(252)
-        if sform > 0 {
-            for row in 0..<3 { for col in 0..<4 { affine[row,col] = try float(280+row*16+col*4) } }
-        } else if qform > 0 {
-            var b = try float(256), c = try float(260), d = try float(264)
-            let sum = b*b+c*c+d*d
-            let a: Double
-            if sum > 1 {
-                let norm = sqrt(sum); b /= norm; c /= norm; d /= norm; a = 0
-            } else { a = sqrt(max(0,1-sum)) }
-            let rotation = [a*a+b*b-c*c-d*d, 2*(b*c-a*d), 2*(b*d+a*c),
-                            2*(b*c+a*d), a*a+c*c-b*b-d*d, 2*(c*d-a*b),
-                            2*(b*d-a*c), 2*(c*d+a*b), a*a+d*d-c*c-b*b]
-            let qfac = try float(76) < 0 ? -1.0 : 1.0
-            let pixdim = try (0..<3).map { max(abs(try float(80+$0*4)),1e-12) * ($0 == 2 ? qfac : 1) }
-            for row in 0..<3 {
-                for col in 0..<3 { affine[row,col] = rotation[row*3+col] * pixdim[col] }
-                affine[row,3] = try float(268+row*4)
-            }
-        } else {
-            // Match nibabel's Analyze-compatible centered LAS fallback.
-            for axis in 0..<3 {
-                let spacing = abs(try float(80+axis*4))
-                affine[axis,axis] = (spacing > 0 ? spacing : 1) * (axis == 0 ? -1 : 1)
-                affine[axis,3] = -Double((axis < shape.count ? shape[axis] : 1)-1) / 2 * affine[axis,axis]
-            }
-        }
-        affine = try Affine(affine.values)
-        var labels = [Int:String]()
-        if data[348] != 0 {
-            var extensionOffset = 352
-            while extensionOffset + 8 <= offset {
-                let size = Int(try uint(extensionOffset,4))
-                let code = Int(try uint(extensionOffset+4,4))
-                guard size >= 8, size % 16 == 0, size <= offset-extensionOffset else { throw TSError.io("Invalid NIfTI extension") }
-                if code == 0 || code == 6 {
-                    let content = Data(data[(extensionOffset+8)..<(extensionOffset+size)].prefix { $0 != 0 })
-                    let parser = XMLParser(data: content)
-                    let delegate = LabelXMLDelegate(); parser.delegate = delegate
-                    if parser.parse() { labels.merge(delegate.labels) { _,new in new } }
-                }
-                extensionOffset += size
-            }
-        }
-        return Volume(data: tensor, affine: affine, labels: labels)
+        return Volume(data: tensor, affine: try header.affine(data), labels: try header.labels(data))
     }
+
+    /// A 3D volume read without decoding its samples. Int16, UInt16, Float32 and Float64 data become, as stored, the
+    /// buffer of a `ScalarVolumeView` with the header's scaling, which the view applies as `decode` does; the file's
+    /// first axis is the fastest, as the buffer's X is. Preparation then resamples the volume in parallel, as it
+    /// does a viewer's volume. Other types are decoded and then copied.
+    public static func readScalars(_ url: URL) throws -> ScalarVolumeView {
+        let bytes = try BinaryIO.read(url)
+        let data = bytes.starts(with: [0x1f,0x8b]) ? try BinaryIO.gunzip(bytes) : bytes
+        let header = try Header(data)
+        guard header.shape.count == 3 else { throw TSError.invalid("Expected a three-dimensional volume") }
+        let formats: [Int: ScalarSampleBuffer.Format] = [4: .int16, 512: .uint16, 16: .float32, 64: .float64]
+        guard let format = formats[header.code] else { return try ScalarVolumeView(decode(data)) }
+        let dimensions = try VolumeDimensions(header.shape)
+        let width = header.width
+        var samples = data.withUnsafeBytes { raw in
+            Data(UnsafeRawBufferPointer(rebasing: raw[header.offset ..< header.offset + header.count * width]))
+        }
+        if !header.little {
+            samples.withUnsafeMutableBytes { raw in
+                for start in stride(from: 0, to: raw.count, by: width) {
+                    var low = start, high = start + width - 1
+                    while low < high { raw.swapAt(low, high); low += 1; high -= 1 }
+                }
+            }
+        }
+        return try ScalarVolumeView(dimensions: dimensions, affine: try header.affine(data),
+                                    samples: ScalarSampleBuffer(
+                                        data: samples, format: format,
+                                        slopes: [Double](repeating: header.slope, count: dimensions.depth),
+                                        intercepts: [Double](repeating: header.intercept, count: dimensions.depth)))
+    }
+
+    /// The fields of a single-file NIfTI-1 header that place and scale its samples.
+    private struct Header {
+        let little: Bool
+        let shape: [Int]
+        let count: Int
+        let code: Int
+        let width: Int
+        /// The first sample's byte offset.
+        let offset: Int
+        let slope: Double
+        let intercept: Double
+
+        init(_ data: Data) throws {
+            guard data.count >= 352 else { throw TSError.io("Truncated NIfTI-1 header") }
+            let little = try BinaryIO.integer(data,0,4) == 348
+            guard try little || BinaryIO.integer(data,0,4,littleEndian:false) == 348 else {
+                throw TSError.unsupported("Only single-file NIfTI-1 (.nii/.nii.gz) is supported")
+            }
+            guard Array(data[344..<347]) == [110,43,49] else { throw TSError.unsupported("NIfTI pair/Analyze format") }
+            func uint(_ offset: Int) throws -> UInt64 { try BinaryIO.integer(data,offset,2,littleEndian:little) }
+            func float(_ offset: Int) throws -> Double { try BinaryIO.float(data,offset,littleEndian:little) }
+            let rank = Int(try uint(40))
+            guard (1...7).contains(rank) else { throw TSError.io("Invalid NIfTI dimension count") }
+            let shape = try (0..<rank).map { Int(try uint(42 + $0*2)) }
+            let count = try checkedCount(shape)
+            let code = Int(try uint(70)); let bitpix = Int(try uint(72))
+            let widths = [2:1,4:2,8:4,16:4,64:8,256:1,512:2,768:4,1024:8,1280:8]
+            guard let width = widths[code], bitpix == width*8 else { throw TSError.unsupported("NIfTI datatype \(code)/bitpix \(bitpix)") }
+            let rawOffset = try float(108)
+            guard rawOffset.isFinite, rawOffset >= 352, rawOffset < Double(Int.max), rawOffset.rounded() == rawOffset else {
+                throw TSError.io("Invalid NIfTI voxel offset")
+            }
+            let offset = Int(rawOffset)
+            guard offset <= data.count, count <= (data.count-offset)/width else { throw TSError.io("Truncated NIfTI pixel data") }
+            var slope = try float(112); var intercept = try float(116)
+            if slope == 0 || !slope.isFinite { slope = 1; intercept = 0 }
+            if !intercept.isFinite { intercept = 0 }
+            self.little = little; self.shape = shape; self.count = count; self.code = code; self.width = width
+            self.offset = offset; self.slope = slope; self.intercept = intercept
+        }
+
+        func affine(_ data: Data) throws -> Affine {
+            func uint(_ offset: Int) throws -> UInt64 { try BinaryIO.integer(data,offset,2,littleEndian:little) }
+            func float(_ offset: Int) throws -> Double { try BinaryIO.float(data,offset,littleEndian:little) }
+            var affine = Affine.identity
+            let sform = try uint(254); let qform = try uint(252)
+            if sform > 0 {
+                for row in 0..<3 { for col in 0..<4 { affine[row,col] = try float(280+row*16+col*4) } }
+            } else if qform > 0 {
+                var b = try float(256), c = try float(260), d = try float(264)
+                let sum = b*b+c*c+d*d
+                let a: Double
+                if sum > 1 {
+                    let norm = sqrt(sum); b /= norm; c /= norm; d /= norm; a = 0
+                } else { a = sqrt(max(0,1-sum)) }
+                let rotation = [a*a+b*b-c*c-d*d, 2*(b*c-a*d), 2*(b*d+a*c),
+                                2*(b*c+a*d), a*a+c*c-b*b-d*d, 2*(c*d-a*b),
+                                2*(b*d-a*c), 2*(c*d+a*b), a*a+d*d-c*c-b*b]
+                let qfac = try float(76) < 0 ? -1.0 : 1.0
+                let pixdim = try (0..<3).map { max(abs(try float(80+$0*4)),1e-12) * ($0 == 2 ? qfac : 1) }
+                for row in 0..<3 {
+                    for col in 0..<3 { affine[row,col] = rotation[row*3+col] * pixdim[col] }
+                    affine[row,3] = try float(268+row*4)
+                }
+            } else {
+                // Match nibabel's Analyze-compatible centered LAS fallback.
+                for axis in 0..<3 {
+                    let spacing = abs(try float(80+axis*4))
+                    affine[axis,axis] = (spacing > 0 ? spacing : 1) * (axis == 0 ? -1 : 1)
+                    affine[axis,3] = -Double((axis < shape.count ? shape[axis] : 1)-1) / 2 * affine[axis,axis]
+                }
+            }
+            return try Affine(affine.values)
+        }
+
+        func labels(_ data: Data) throws -> [Int:String] {
+            var labels = [Int:String]()
+            if data[348] != 0 {
+                var extensionOffset = 352
+                while extensionOffset + 8 <= offset {
+                    let size = Int(try BinaryIO.integer(data,extensionOffset,4,littleEndian:little))
+                    let code = Int(try BinaryIO.integer(data,extensionOffset+4,4,littleEndian:little))
+                    guard size >= 8, size % 16 == 0, size <= offset-extensionOffset else { throw TSError.io("Invalid NIfTI extension") }
+                    if code == 0 || code == 6 {
+                        let content = Data(data[(extensionOffset+8)..<(extensionOffset+size)].prefix { $0 != 0 })
+                        let parser = XMLParser(data: content)
+                        let delegate = LabelXMLDelegate(); parser.delegate = delegate
+                        if parser.parse() { labels.merge(delegate.labels) { _,new in new } }
+                    }
+                    extensionOffset += size
+                }
+            }
+            return labels
+        }
+    }
+
     public static func encode(_ volume: Volume, datatype: String = "float32") throws -> Data {
         let types = ["uint8":(2,1),"int16":(4,2),"int32":(8,4),"float32":(16,4),"float64":(64,8),"int8":(256,1),"uint16":(512,2),"uint32":(768,4)]
         guard let (code,width) = types[datatype], volume.data.shape.allSatisfy({ $0 <= 32767 }) else {

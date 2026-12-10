@@ -143,6 +143,41 @@ public struct ScalarVolumeView: Sendable {
 }
 
 extension ScalarVolumeView {
+    /// A 3D volume as `NIfTI.read` returns it, with Z fastest, copied into a stored buffer with X fastest, so that
+    /// preparation resamples it through the parallel direct path, as it does a viewer's volume, instead of one
+    /// closure call per corner on one thread. Values are kept exactly: Float32 when every value is one, Float64
+    /// otherwise.
+    public init(_ volume: Volume) throws {
+        guard volume.data.shape.count == 3 else { throw TSError.invalid("Expected a three-dimensional volume") }
+        let dimensions = try VolumeDimensions(volume.data.shape)
+        let values = volume.data.values
+        let float32 = values.allSatisfy { Double(Float($0)) == $0 }
+        let width = dimensions.width, height = dimensions.height, depth = dimensions.depth
+        var data = Data(count: dimensions.count * (float32 ? 4 : 8))
+        values.withUnsafeBufferPointer { values in
+            data.withUnsafeMutableBytes { raw in
+                let values = values.baseAddress!
+                func copy<T>(_ output: UnsafeMutablePointer<T>, _ convert: @escaping (Double) -> T) {
+                    DispatchQueue.concurrentPerform(iterations: depth) { z in
+                        for y in 0..<height {
+                            let row = output + (z * height + y) * width
+                            for x in 0..<width { row[x] = convert(values[(x * height + y) * depth + z]) }
+                        }
+                    }
+                }
+                if float32 {
+                    copy(raw.bindMemory(to: Float.self).baseAddress!) { Float($0) }
+                } else {
+                    copy(raw.bindMemory(to: Double.self).baseAddress!) { $0 }
+                }
+            }
+        }
+        try self.init(dimensions: dimensions, affine: volume.affine,
+                      samples: ScalarSampleBuffer(data: data, format: float32 ? .float32 : .float64,
+                                                  slopes: [Double](repeating: 1, count: depth),
+                                                  intercepts: [Double](repeating: 0, count: depth)))
+    }
+
     /// The voxels of `crop` with the origin moved to its first voxel. Values are cast to Int32, as
     /// TotalSegmentator stores the cropped image (Isis issue #2757); a value beyond Int32 reads as NaN.
     public func cropped(_ crop: CompactCrop) throws -> ScalarVolumeView {

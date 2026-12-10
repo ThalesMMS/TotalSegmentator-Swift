@@ -28,6 +28,76 @@ final class NIfTITests: XCTestCase {
         }
     }
 
+    /// Reading the stored samples gives the same values and affine as decoding them: int16, uint16, float32 and
+    /// float64 through the scaled buffer, in either byte order, and the other types through the decoded copy.
+    func test_readScalars_matchesDecodeForEachTypeAndByteOrder() throws {
+        let shape = [5, 4, 3], count = 60
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let affine = try Affine([0, -2, 0, 20, 3, 0, 0, 10, 0, 0, -4, 30, 0, 0, 0, 1])
+        func float32(_ value: Float, bigEndian: Bool) -> [UInt8] {
+            withUnsafeBytes(of: bigEndian ? value.bitPattern.bigEndian : value.bitPattern.littleEndian) { Array($0) }
+        }
+        func check(_ bytes: Data, _ name: String, format: ScalarSampleBuffer.Format) throws {
+            let url = folder.appendingPathComponent("\(name).nii")
+            try bytes.write(to: url)
+            let decoded = try NIfTI.decode(bytes), view = try NIfTI.readScalars(url)
+            XCTAssertEqual(view.affine.values, decoded.affine.values, name)
+            XCTAssertEqual(view.dimensions.xyz, shape, name)
+            XCTAssertEqual(view.direct?.samples.format, format, name)
+            for z in 0..<shape[2] {
+                for y in 0..<shape[1] {
+                    for x in 0..<shape[0] {
+                        XCTAssertEqual(view[x, y, z], decoded.data.values[(x * shape[1] + y) * shape[2] + z], name)
+                    }
+                }
+            }
+        }
+        // The types the buffer stores as they are; the others are decoded and copied as Float32.
+        let stored: [String: ScalarSampleBuffer.Format] = ["int16": .int16, "uint16": .uint16, "float32": .float32,
+                                                           "float64": .float64, "uint8": .float32, "int32": .float32]
+        for (datatype, format) in stored {
+            let values = (0..<count).map { Double(datatype == "uint16" || datatype == "uint8" ? $0 * 3 : $0 * 3 - 90)
+                * (datatype.hasPrefix("float") ? 0.25 : 1) }
+            var bytes = try NIfTI.encode(Volume(data: try Tensor(shape: shape, values: values), affine: affine),
+                                         datatype: datatype)
+            try check(bytes, datatype, format: format)
+            // The header's scaling, which the buffer keeps per plane and the decoder applies per voxel.
+            bytes.replaceSubrange(112..<116, with: float32(2.5, bigEndian: false))
+            bytes.replaceSubrange(116..<120, with: float32(-1024.25, bigEndian: false))
+            try check(bytes, "\(datatype) scaled", format: format)
+        }
+        // A big-endian int16 file, written by hand: no sform or qform, scaled, with the pixdim fallback affine.
+        var header = Data(count: 352)
+        func put(_ value: some FixedWidthInteger, at offset: Int) {
+            withUnsafeBytes(of: value.bigEndian) { header.replaceSubrange(offset..<offset + $0.count, with: $0) }
+        }
+        put(Int32(348), at: 0)
+        for (axis, value) in ([3] + shape + [1, 1, 1, 1]).enumerated() { put(Int16(value), at: 40 + 2 * axis) }
+        put(Int16(4), at: 70); put(Int16(16), at: 72)
+        for (axis, spacing) in [1.0, 1, 0.75, 2.5].enumerated() {
+            header.replaceSubrange(76 + 4 * axis ..< 80 + 4 * axis, with: float32(Float(spacing), bigEndian: true))
+        }
+        header.replaceSubrange(108..<112, with: float32(352, bigEndian: true))
+        header.replaceSubrange(112..<116, with: float32(0.5, bigEndian: true))
+        header.replaceSubrange(116..<120, with: float32(-3, bigEndian: true))
+        header.replaceSubrange(344..<348, with: [110, 43, 49, 0])
+        for index in 0..<count { withUnsafeBytes(of: Int16(index * 7 - 200).bigEndian) { header.append(contentsOf: $0) } }
+        try check(header, "int16 big-endian", format: .int16)
+        XCTAssertThrowsError(try NIfTI.readScalars(folder.appendingPathComponent("missing.nii")))
+    }
+
+    /// Label names travel in the header extension and come back with the volume.
+    func test_labelExtension_roundTrips() throws {
+        let labels = [1: "spleen", 2: "kidney_right", 117: "costal_cartilages"]
+        let volume = Volume(data: try Tensor(shape: [3, 2, 2], values: [0, 1, 2, 117, 0, 0, 1, 1, 2, 2, 117, 0]),
+                            affine: .identity, labels: labels)
+        let decoded = try NIfTI.decode(NIfTI.encode(volume, datatype: "uint8"))
+        XCTAssertEqual(decoded.labels, labels)
+        XCTAssertEqual(decoded.data.values, volume.data.values)
+    }
+
     func test_firstAxis_isTheFastestInTheFile() throws {
         let tensor = try Tensor(shape: [2, 3, 1], values: [0, 1, 2, 3, 4, 5])
         let bytes = try NIfTI.encode(Volume(data: tensor, affine: .identity, labels: [:]), datatype: "uint8")

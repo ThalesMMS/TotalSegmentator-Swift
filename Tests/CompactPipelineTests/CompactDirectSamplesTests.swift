@@ -74,6 +74,43 @@ final class CompactDirectSamplesTests: XCTestCase {
         }
     }
 
+    /// A NIfTI volume (Z fastest) copied into a stored buffer prepares exactly as the closure that reads it in place,
+    /// as Float32 when its values are integers and as Float64 when one of them is not a Float32.
+    func test_niftiVolumeBuffer_matchesClosureView() throws {
+        let planJSON = """
+        {"spacing":[3,3,3],"transpose_forward":[2,0,1],"patch_size":[16,16,16],
+        "normalizations":[{"scheme":"CTNormalization","use_mask":false,"mean":20,"std":90,"lower":-500,"upper":900}],
+        "data_resampling":{"order":3,"order_z":0,"separate_z":"auto","anisotropy_threshold":3},
+        "logits_resampling":{"order":1,"order_z":0,"separate_z":"auto","anisotropy_threshold":3},
+        "mirror_axes":[],"step_fraction":0.5,"gaussian":true}
+        """
+        let plan = try JSONDecoder().decode(PreprocessingPlan.self, from: Data(planJSON.utf8))
+        let integers = (0..<dimensions.count).map { Double(($0 * 37) % 1500) - 1024 }
+        let fractions = integers.map { $0 + 0.1 }
+        for (values, format) in [(integers, ScalarSampleBuffer.Format.float32), (fractions, .float64)] {
+            let volume = Volume(data: try Tensor(shape: dimensions.xyz, values: values), affine: affine)
+            let direct = try ScalarVolumeView(volume)
+            let closure = try ScalarVolumeView(dimensions: dimensions, affine: affine) { [dimensions] x, y, z in
+                values[(x * dimensions.height + y) * dimensions.depth + z]
+            }
+            XCTAssertEqual(direct.direct?.samples.format, format)
+            XCTAssertEqual(direct.dimensions, closure.dimensions)
+            for z in 0..<dimensions.depth {
+                for y in 0..<dimensions.height {
+                    for x in 0..<dimensions.width { XCTAssertEqual(direct[x, y, z], closure[x, y, z]) }
+                }
+            }
+            for outerSpacing in [[3.0, 3, 3], [1.5, 2, 2.5]] {
+                let preparedDirect = try CompactPreprocessing.prepare(direct, plan: plan, outerSpacing: outerSpacing)
+                let preparedClosure = try CompactPreprocessing.prepare(closure, plan: plan, outerSpacing: outerSpacing)
+                XCTAssertEqual(preparedDirect.image.samples, preparedClosure.image.samples, "\(format) \(outerSpacing)")
+                XCTAssertEqual(preparedDirect.image.dimensions, preparedClosure.image.dimensions)
+                XCTAssertEqual(preparedDirect.cropOriginXYZ, preparedClosure.cropOriginXYZ)
+            }
+        }
+        XCTAssertThrowsError(try ScalarVolumeView(Volume(data: Tensor(shape: [4, 4], values: .init(repeating: 0, count: 16)))))
+    }
+
     func test_directSamples_rejectNonfiniteValuesAndMismatchedBuffers() throws {
         var stored = [Float](repeating: 1, count: dimensions.count)
         stored[17] = .nan

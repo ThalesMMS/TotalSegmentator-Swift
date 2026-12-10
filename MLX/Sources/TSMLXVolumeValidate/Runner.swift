@@ -74,12 +74,9 @@ struct Runner {
         let resolvedPatch = try options.resolvedPatchSize(trainedPatchSize: configuration.patchSize,
                                                           downsampling: configuration.downsampling)
         try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
-        // Validation-only NIfTI reader; the viewer supplies its existing scalar bytes.
-        let input = try NIfTI.read(inputURL)
-        let dimensions = try VolumeDimensions(input.data.shape)
-        let source = try ScalarVolumeView(dimensions: dimensions, affine: input.affine) { x, y, z in
-            input.data.values[(x * dimensions.height + y) * dimensions.depth + z]
-        }
+        // Validation-only NIfTI reader. The viewer supplies its existing scalar bytes; the file's samples are read as
+        // stored in the same way, so preparation takes the app's parallel path and the volume is not held as Float64.
+        let source = try NIfTI.readScalars(inputURL)
                 let before = MLXProcessMemory.current()
         let clock = RunMonitor()
         let started = Date()
